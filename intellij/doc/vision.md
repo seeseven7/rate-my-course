@@ -1,27 +1,26 @@
 
-# NextGen Point Of Sale system - Vision document 
+# Rate My Course - Vision document 
 
 ## 1. Introduction
 
-We envision a robust Point-Of-Sale (POS) application, NextGen POS, with the flexibility to support multiple terminal and user interface mechanisms, and integrate with multiple third- party support systems.
+We envision a mobile application that will allow students to obtain a better grasp of the classes they wish to take, through a system of reviews moderated by students, filters, and administrators.
 
 ## 2. Business case
-Our POS software addresses customer needs that other products do not:
-1. It can continue processing sales even when external services fail.
-2. It integrates with accounting and inventory systems to simplify stocking logistics.
+Our RateMyCourse application addresses student needs that other programs do not:
+1. It can create a clear distinction between courses taught between different professors, and the quality therein.
+2. It provides superior usability and customer satisfaction through clear and concise search functions.
+3. It offers easy accessibility to obtain information about available courses.
 
 ## 3. Key functionality
-- Sales capture and auditing.
-- Multiple payment method support (credit, debit, check, cash).
-- System administration for users, security, discount rules, etc.
-- Real time inventory updating through 3rd party system connection.
-- Automatic offline sales processing support when external systems fail.
+- Students can create reviews
+- Students can read other student reviews
+- Students can rate, report, or flag reviews
+- Students can filter review searches using tag system or instructors
 
 ## 4. Stakeholder goals summary
-- **Cashier**: process sales, handle returns, cash in, cash out
+- **Student**: create, read, rate, etc. reviews 
 - **Administrator**: manage users, configure system
-- **Sales activity system**: analyze sales data
-- **Tax agency**: collect correct amount of tax for each sale
+
 
 
 ## Use case diagram
