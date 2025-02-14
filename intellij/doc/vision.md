@@ -30,43 +30,41 @@ skin rose
 
 ' human actors
 actor "Administrator" as admin
-actor "Cashier" as cashier
+actor "Student" as student
 
 ' system actors
-actor "Accounting system" <<system>> as accountingSystem
-actor "Inventory system" <<system>> as inventorySystem
+actor "College Course Catalogue" <<system>> as courseCatalogue
 
 ' list all use cases in package
-package NextGenPOS{
-    usecase "Authenticate" as authenticate
+package RateMyCourse{
     usecase "Start admin session" as administerSystem
-    usecase "Start cashier session" as startCashierSession
+    usecase "Start student session" as startStudentSession
     
+    usecase "Write review" as writeReview
+    usecase "Review feedback" as reviewFeedback
+    usecase "Delete review" as deleteReview
     usecase "Manage users" as manageUsers
-    usecase "Configure settings" as configureSettings
-    usecase "Process sale" as processSale
-    usecase "Process return" as processReturn
-    usecase "Look up item" as lookUpItem
+    usecase "Search function" as searchFunction
+    usecase "Access reviews" as accessReviews
+    usecase "Update database" as updateDatabase
 }
 
 ' list relationships between actors and use cases
 admin --> administerSystem
-cashier --> startCashierSession
+student --> startStudentSession
 
-startCashierSession --> authenticate : <<includes>>
-administerSystem --> authenticate : <<includes>>
 administerSystem <|-- manageUsers : <<extends>>
-administerSystem <|-- configureSettings : <<extends>>
+administerSystem <|-- deleteReview : <<extends>>
+administerSystem <|-- updateDatabase : <<extends>>
 
-processSale -right-|> lookUpItem : <<extends>>
-processReturn -left-|> lookUpItem : <<extends>>
 
-startCashierSession <|-- processSale : <<extends>>
-startCashierSession <|-- processReturn : <<extends>>
+startStudentSession --> searchFunction : <<includes>> 
+accessReviews <|-- reviewFeedback : <<extends>>
+accessReviews <|-- writeReview : <<extends>>
+startStudentSession <|-- accessReviews : <<extends>>
 
 ' system actors
-processSale --> accountingSystem
-processSale --> inventorySystem
-processReturn --> accountingSystem
-processReturn --> inventorySystem
+courseCatalogue --> searchFunction
+courseCatalogue --> updateDatabase
+
 ```
