@@ -14,7 +14,7 @@ __Student__: wants to obtain information about college classes and the instructo
 
 ## 4. Postconditions
 * Review is flagged for Administrator action OR
-* Review recieves a like and the count on the review is increased
+* Review receives a like and the count on the review is increased
 
 ## 5. Workflow
 
