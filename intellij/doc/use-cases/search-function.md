@@ -37,31 +37,37 @@ start
 :Select Search Method;
 
 |Application|
-if (Search Method) then (Course Code)
-    |Student|
-    :Enter in Course Code;
+if (Search by Instructor?) then (No)
+    if (Search Method) then (Write Search)
+        |Student|
+        :Enter in Course Code;
+        |Application|
+        :Application Matches Code with Database;
+        :Course Found;
+    else (Major List)
+        |Student|
+        :Scroll Through Major List;
+        |Application|
+        :Select Major;
+        |Student|
+        :Scroll Through Course List;
+        |Application|
+        :Course Found;
+    endif
     |Application|
-    :Application Matches Code with Database;
-    :Course Found;
-else (Major List)
-    |Student|
-    :Scroll Through Major List;
+    :Course Page;
+    if (Does Class Have One Instructor?) then (No)
+        :System Displays Instructors for Course;
+        |Student|
+        :Choose Instructor;
+    else (Yes)
+    endif
+else (Yes)
     |Application|
-    :Select Major;
-    |Student|
-    :Scroll Through Course List;
-    |Application|
-    :Course Found;
+    :List courses taught by Instructor;
+    :Select Course;
 endif
 
-|Application|
-:Course Page;
-if (Does Class Have One Instructor?) then (No)
-    :System Displays Instructors for Course;
-    |Student|
-    :Choose Instructor;
-else (Yes)
-endif
 
 |Application|
 :Reviews Appear;

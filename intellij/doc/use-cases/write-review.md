@@ -12,6 +12,7 @@ __Student__: wants to obtain information about college classes and the instructo
 * Student is identified and logged in
 * Student has chosen their school
 * Student has searched for the chosen course
+* Student has selected the desired Instructor
 
 ## 4. Postconditions
 * Review is successfully posted
@@ -32,14 +33,6 @@ title Write Review (casual level)
 
 |Application|
 Start
-if (Does Class have one Instructor) then (No)
-  :System displays Instructors for Course;
-  |Student|
-  :Choose Instructor;
-else (Yes)
-endif
-
-|Application|
 :Reviews Appear;
 :Open __Write Review__ menu;
 :Choose __Tags__;

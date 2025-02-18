@@ -64,7 +64,7 @@ accessReviews <|-- writeReview : <<extends>>
 startStudentSession <|-- accessReviews : <<extends>>
 
 ' system actors
-courseCatalogue --> searchFunction
+courseCatalogue <-- searchFunction
 courseCatalogue --> updateDatabase
 
 ```

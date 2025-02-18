@@ -11,6 +11,7 @@ __Student__: wants to obtain information about college classes and the instructo
 * Student is identified and logged in
 * Student has chosen their School
 * Student has searched for the chosen course
+* Student has found the desired Review
 
 ## 4. Postconditions
 * Review is flagged for Administrator action OR
@@ -31,24 +32,6 @@ title Review Feedback (casual level)
 
 |Application|
 start
-if (Does Class have one Instructor) then (No)
-  :System displays Instructors for Course;
-  |Student|
-  :Choose Instructor;
-else (Yes)
-endif
-|Application|
-:Reviews Appear;
-
-if (User Searches for a Review) then
-  |Student|
-  :Scrolls through Reviews;
-else ()
-  |Application|
-  :Student enters Review Search Function;
-  :Search by Tags;
-endif
-
 :Review Found;
 
 if (What is Feedback?) then (Flag Review)

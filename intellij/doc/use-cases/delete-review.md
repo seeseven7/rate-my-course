@@ -1,16 +1,13 @@
 # Use case name: Delete Review
 
 ## 1. Primary actor and goals
-__Student__: wishes to delete a review they had previously written and posted for 
-various reasons.
+__Administrator__: Wishes to delete a review that a user made. Wants the app to not get cluttered with outdated reviews.
 
 ## 2. Other stakeholders and their goals
-* __Administrator__: wants the app to not get cluttered with outdated reviews.
+* __Student__: Do not want to see unhelpful reviews.
 
 ## 3. Preconditions
-* Student is identified and logged in
-* Student has chosen their School
-* Student has searched for the chosen course
+* Administrator has searched for Student profile
 * Student has written a review at least once before
 
 ## 4. Postconditions
@@ -27,17 +24,18 @@ skin rose
 title Delete Review
 
 'define the lanes
-|#application|Student|
+|#application|Administrator|
 |#implementation|Application|
 
-|Student|
+|Administrator|
 start
 :Select Student Profile;
 
 |Application|
+:Select __Delete User Review__;
 if (Does User have one Review) then (No)
   :System displays Reviews for User;
-  |Student|
+  |Administrator|
   :Select Review;
 else (Yes)
 endif
@@ -45,7 +43,7 @@ endif
 |Application|
 :Review Accessed;
 
-|Student|
+|Administrator|
 :Select Delete Review Option;
 
 |Application|

@@ -12,6 +12,7 @@ through the application to achieve such a goal.
 ## 3. Preconditions
 * Student is identified and logged in
 * Student has chosen their school
+* Student has gone through Search function and selected their course
 
 ## 4. Postconditions
 * Review is successfully accessed and read
