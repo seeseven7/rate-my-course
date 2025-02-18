@@ -25,4 +25,3 @@ Subject to changes as the project develops. We will be using the **(F)URPS+** mo
 
 ## External Interfaces
 1. Software will fetch data from college course catalogue website every semester for a usable database.
-2. Reviews added, rated, deleted, reported, etc., will be updated in the database.
