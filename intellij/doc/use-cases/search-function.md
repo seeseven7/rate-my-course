@@ -86,3 +86,26 @@ stop
 
 @enduml
 ```
+
+
+## Sequence Diagram : Search by CourseId or Instructor
+
+```plantuml
+@startuml
+actor User as Student
+
+participant " : UserUI" as display
+participant " : Course" as course
+participant " : Instructor" as instructor
+
+display -> Student : Display search bar
+Student -> display : Enter __Search Bar__
+Student -> display : Enter courseID or Instructor
+
+display -> course : showCourse(id)
+course -> display : Shows Course Page
+display -> instructor : showInstructor(name)
+instructor -> display : Shows Instructor Page
+
+@enduml
+```

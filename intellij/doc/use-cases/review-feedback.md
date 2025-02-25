@@ -49,3 +49,38 @@ endif
 stop
 @enduml
 ```
+
+## Sequence Diagram : Review Feedback
+
+```plantuml
+@startuml
+actor User as Student
+
+participant " : UserUI" as display
+participant " : Course" as course
+participant " : Review" as review
+
+display -> Student : Display Course Reviews
+
+Student -> display : Select __Thumbs Up__
+display -> review : addLike()
+review -> course : updateReview()
+course -> display : updateUi(_)
+display -> Student : Show update likes
+
+Student -> display : Select __Flag__
+display -> review : addFlag()
+review -> course : updateReview()
+course -> display : updateUi(_)
+display -> Student : Show flagged
+
+@enduml
+```
+
+Note:
+- Add controller class in class diagram + sequence diagrams
+  - Example: direct methods for updating into the controller and then update the representative classes
+  - 
+- Add "Message for flag"
+- Add banned words field in Admin
+- Add filter in admin class

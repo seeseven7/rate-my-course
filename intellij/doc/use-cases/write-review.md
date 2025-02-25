@@ -63,3 +63,22 @@ endwhile (Yes)
 stop
 @enduml
 ```
+
+## Sequence Diagram : Write Review
+
+```plantuml
+@startuml
+actor User as Student
+
+participant " : UserUI" as display
+participant " : Course" as course
+participant " : Review" as review
+
+display -> Student : Display Course Reviews
+Student -> display : Select __Add Review__
+
+display -> course : createReview()
+course -> review : createReview()
+
+@enduml
+```
