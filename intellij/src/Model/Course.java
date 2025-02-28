@@ -17,9 +17,9 @@ public class Course {
         this.instructor = instructor;
     }
 
-    public String getKey (String department, int courseCode){ return department + "_" + courseCode; }
+    public String getKey (){ return department + "-" + courseCode; }
 
-    
-
-
+    public String toString (){
+        return getKey() + ": " + title + "\n" + instructor + "\n" + days + ": " + time;
+    }
 }
