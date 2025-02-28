@@ -80,7 +80,6 @@ display -> Student : Show flagged
 Note:
 - Add controller class in class diagram + sequence diagrams
   - Example: direct methods for updating into the controller and then update the representative classes
-  - 
 - Add "Message for flag"
 - Add banned words field in Admin
 - Add filter in admin class
