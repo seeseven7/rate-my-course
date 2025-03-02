@@ -12,5 +12,4 @@ public class Controller {
     private Course currCourse;
     private Review currReview;
 
-
 }
