@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Review {
+    String header;
     int likes;
     boolean flagged;
     String message;
@@ -13,14 +14,13 @@ public class Review {
         this.likes = 0;
         this.flagged = false;
         this.message = "";
+        this.header = "";
     }
 
 
     public void addLikes() {this.likes++;}
 
-    public void setFlagged(boolean flag) {
-        this.flagged = flag;
-    }
+    public void flagReview() {this.flagged = true;}
 
     public void addTag(String tag){
         if (tags.size() < 20) {
@@ -33,8 +33,10 @@ public class Review {
 
     public void setMessage(String m){message = m;}
 
+    public void setHeader(String h){header = h;}
+
     @Override
     public String toString() {
-        return message + "\n\n Tags:" + tags;
+        return "-----------------------\n" + header + "\n" + message + "\n\n Tags:" + tags + "Likes: " + likes + "-----------------------\n";
     }
 }
