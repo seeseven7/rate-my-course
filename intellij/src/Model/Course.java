@@ -24,7 +24,10 @@ public class Course {
 
     public String getKey (){ return department + "-" + courseCode; }
 
-    public void addReview(Review review) { this.reviews.add(review); }
+    public void addReview(String header, String message, List<String> tags) {
+        Review review = new Review(header, message, tags);
+        this.reviews.add(review);
+    }
 
     public List<Review> getReviews() { return this.reviews; }
 

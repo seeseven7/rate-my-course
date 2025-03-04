@@ -29,7 +29,7 @@ public class Controller implements UserUI.Listener{
     private Controller(UserUI ui) {
         this.ui = ui;
         this.courses = new HashMap<>();
-        // sample courses
+        // sample courses, subject to change
         this.courses.put("CMPU-240-53", new Course("CMPU", 240, "Theory of Computation", "MWF", "10:30-11:45", "Luke Hunsberger"));
         this.courses.put("ART-106-52", new Course("ART", 106, "Introduction to Art History", "MWF", "12:00-12:50", "Brian Lukacher"));
     }
@@ -37,13 +37,7 @@ public class Controller implements UserUI.Listener{
     // initializes all review objects
     @Override
     public void onWriteReview(String header, String message, List<String> tags) {
-        if (this.currCourse == null) {
-            System.out.println("No course selected!");
-            return;
-        }
-        this.currReview = new Review();
-        this.currCourse.addReview(this.currReview);
-        System.out.println("Review added!");
+        this.currCourse.addReview(header, message, tags);
     }
 
     // on exit
