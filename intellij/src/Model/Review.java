@@ -8,13 +8,14 @@ public class Review {
     int likes;
     boolean flagged;
     String message;
-    List<String> tags = new ArrayList<>(20);
+    List<String> tags;
 
-    public Review() {
+    public Review(String header, String message, List<String> tags) {
         this.likes = 0;
         this.flagged = false;
-        this.message = "";
-        this.header = "";
+        this.header = header;
+        this.message = message;
+        this.tags = tags;
     }
 
     public void addLikes() {this.likes++;}
