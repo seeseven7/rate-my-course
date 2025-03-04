@@ -15,7 +15,6 @@ public class Review {
         this.message = "";
     }
 
-
     public void addLikes() {this.likes++;}
 
     public void setFlagged(boolean flag) {

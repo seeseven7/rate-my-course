@@ -7,9 +7,7 @@ public class Instructor {
     Course presCourse;
     List<Course> coursesTaught;
 
-
     public Instructor(String name) {
         this.name = name;
     }
-
 }
