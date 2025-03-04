@@ -4,6 +4,8 @@ import Model.Review;
 import Model.Course;
 
 import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -63,5 +65,25 @@ public class CmdLineUI implements UserUI {
      * @return the string read
      */
     private String readInputString() { return this.iscanner.nextLine().toLowerCase(Locale.ROOT); }
+
+    public void writeReview() {
+        this.ostream.println();
+        final String reviewHead = this.readInputString();
+
+        this.ostream.println();
+        final String reviewMessage = this.readInputString();
+
+        List<String> tags = new ArrayList<>(20);
+        while (tags.size() <= 20) {
+            this.ostream.println();
+            final String reviewTags = this.readInputString();
+            tags.add(reviewTags);
+            if (reviewTags.isEmpty()){
+                break;
+            }
+        }
+        if (listener != null) this.listener.onAddReview(reviewHead, reviewMessage, tags);
+    }
+
 
 }
