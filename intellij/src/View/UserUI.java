@@ -12,6 +12,9 @@ public interface UserUI {
 
     void setListener(final Listener listener);
 
+    void runMainMenu();
+
     void updateReviewDisplay(final Review review);
 
+    void updateCourseDisplay(final Course course);
 }

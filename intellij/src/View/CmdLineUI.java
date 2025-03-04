@@ -1,6 +1,7 @@
 package View;
 
 import Model.Review;
+import Model.Course;
 
 import java.io.PrintStream;
 import java.util.Locale;
@@ -48,6 +49,12 @@ public class CmdLineUI implements UserUI {
     public void updateReviewDisplay(final Review review) {
         this.ostream.println("~~~ Current Reviews ~~~");
         this.ostream.println(review.toString());
+    }
+
+    @Override
+    public void updateCourseDisplay(final Course course) {
+        this.ostream.println("~~~ Current Courses ~~~");
+        this.ostream.println(course.toString());
     }
 
     /**

@@ -22,21 +22,17 @@ public class Course {
         this.reviews = new ArrayList<>();
     }
 
-    // getKey for hashmap for department and course code
-    public String getKey () { return department + "-" + courseCode; }
+    public String getKey (){ return department + "-" + courseCode; }
 
-    // adding a review to the course
     public void addReview(Review review) { this.reviews.add(review); }
 
-    // getting reviews
-    public List<Review> getReviews() { return reviews; }
+    public List<Review> getReviews() { return this.reviews; }
 
-    // building string info for each course
     @Override
-    public String toString () {
+    public String toString (){
         StringBuilder sb = new StringBuilder();
         sb.append(getKey()).append(": ").append(title).append("\n");
-        sb.append("Instrutor: ").append(instructor).append("\n");
+        sb.append("Instructor: ").append(instructor).append("\n");
         sb.append("Schedule: ").append(days).append(" ").append(time).append("\n");
         sb.append("Reviews:\n");
         for (Review review : reviews) {

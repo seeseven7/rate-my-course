@@ -4,8 +4,8 @@ import java.util.List;
 
 public class Instructor {
     String name;
-    Course presCourse;
-    List<Course> coursesTaught;
+    List<Course> presCourses;
+    List<Course> pastCourses;
 
     public Instructor(String name) {
         this.name = name;
