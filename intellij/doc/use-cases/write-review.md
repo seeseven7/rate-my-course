@@ -87,8 +87,8 @@ student -> display : Select __Add Review__
 student -> display : Enter review information
 
 display -> controller : writeReview()
-controller -> course : onWriteReview(header, message, tags)
-course -> review : addReview(header, message, tags)
+controller -> course : onWriteReview(header, score, message, tags)
+course -> review : addReview(header, score, message, tags)
 
 display -> student : updateReviewDisplay()
 

@@ -8,7 +8,7 @@ public interface UserUI {
     interface Listener {
         void onSearchByCourseCode(String courseCode);
         void onSearchByDepartment(String department);  // New method
-        void onAddReview(String header, String message, List<String> tags);
+        void onAddReview(String header, int score, String message, List<String> tags);
         void onExit();
     }
 

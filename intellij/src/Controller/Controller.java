@@ -31,12 +31,12 @@ public class Controller implements UserUI.Listener{
 
         // sample courses with reviews
         Course cmpu240 = new Course("CMPU", 240, "Theory of Computation", "MWF", "10:30-11:45", "Luke Hunsberger");
-        cmpu240.addReview("Challenging but rewarding", "The automata theory section was tough but eye-opening.", List.of("theoretical", "proof-heavy"));
-        cmpu240.addReview("Great professor", "Dr. Hunsberger makes complex topics approachable.", List.of("engaging", "clear-lectures"));
+        cmpu240.addReview("Challenging but rewarding", 9, "The automata theory section was tough but eye-opening.", List.of("theoretical", "proof-heavy"));
+        cmpu240.addReview("Great professor", 8, "Dr. Hunsberger makes complex topics approachable.", List.of("engaging", "clear-lectures"));
 
         Course art106 = new Course("ART", 106, "Introduction to Art History", "MWF", "12:00-12:50", "Brian Lukacher");
-        art106.addReview("Fantastic overview", "Loved the Rococo art deep dive!", List.of("visual-learning", "historical"));
-        art106.addReview("Too much reading", "Interesting content but workload was heavy.", List.of("reading-intensive", "time-consuming"));
+        art106.addReview("Fantastic overview", 10,"Loved the Rococo art deep dive!", List.of("visual-learning", "historical"));
+        art106.addReview("Too much reading", 5,"Interesting content but workload was heavy.", List.of("reading-intensive", "time-consuming"));
 
         this.courses.put(cmpu240.getKey(), cmpu240);
         this.courses.put(art106.getKey(), art106);
@@ -70,9 +70,9 @@ public class Controller implements UserUI.Listener{
 
     // adds a new review to the current course and delegates review creation to addReview
     @Override
-    public void onAddReview(String header, String message, List<String> tags) {
+    public void onAddReview(String header, int score, String message, List<String> tags) {
         if (currCourse != null) {
-            currCourse.addReview(header, message, tags);
+            currCourse.addReview(header, score, message, tags);
             ui.updateCourseDisplay(currCourse);
         }
     }
