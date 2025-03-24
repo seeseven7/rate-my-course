@@ -16,31 +16,68 @@ public class Controller implements UserUI.Listener{
     private Course currCourse;
     private Review currReview;
 
-    // bootstraps the program
+    // bootstraps the program. connects View to the Controller by setting the Listener
     public static void main(String[] args){
-
         final UserUI ui = new CmdLineUI();
         final Controller controller = new Controller(ui);
-
         ui.setListener(controller); // connect ui to controller
         ui.runMainMenu(); // run top-level ui
     }
 
+    // initializes the controller with dependencies and sample data
     private Controller(UserUI ui) {
         this.ui = ui;
         this.courses = new HashMap<>();
-        // sample courses, subject to change
-        this.courses.put("CMPU-240-53", new Course("CMPU", 240, "Theory of Computation", "MWF", "10:30-11:45", "Luke Hunsberger"));
-        this.courses.put("ART-106-52", new Course("ART", 106, "Introduction to Art History", "MWF", "12:00-12:50", "Brian Lukacher"));
+
+        // sample courses with reviews
+        Course cmpu240 = new Course("CMPU", 240, "Theory of Computation", "MWF", "10:30-11:45", "Luke Hunsberger");
+        cmpu240.addReview("Challenging but rewarding", "The automata theory section was tough but eye-opening.", List.of("theoretical", "proof-heavy"));
+        cmpu240.addReview("Great professor", "Dr. Hunsberger makes complex topics approachable.", List.of("engaging", "clear-lectures"));
+
+        Course art106 = new Course("ART", 106, "Introduction to Art History", "MWF", "12:00-12:50", "Brian Lukacher");
+        art106.addReview("Fantastic overview", "Loved the Rococo art deep dive!", List.of("visual-learning", "historical"));
+        art106.addReview("Too much reading", "Interesting content but workload was heavy.", List.of("reading-intensive", "time-consuming"));
+
+        this.courses.put(cmpu240.getKey(), cmpu240);
+        this.courses.put(art106.getKey(), art106);
     }
 
-    // initializes all review objects
+    // looks up the course in the courses map using the provided key
     @Override
-    public void onWriteReview(String header, String message, List<String> tags) {
-        this.currCourse.addReview(header, message, tags);
+    public void onSearchByCourseCode(String courseCode) {
+        this.currCourse = courses.get(courseCode);
+        if (currCourse != null) {
+            ui.updateCourseDisplay(currCourse);
+            ui.runReviewMenu(currCourse);
+        } else {
+            System.out.println("Course not found!");
+        }
     }
 
-    // on exit
+    // looks up the course by department
+    @Override
+    public void onSearchByDepartment(String department) {
+        List<Course> deptCourses = courses.values().stream()
+                .filter(c -> c.department.equalsIgnoreCase(department))
+                .toList();
+
+        if (deptCourses.isEmpty()) {
+            System.out.println("No courses found in " + department + "!");
+        } else {
+            ui.displayDepartmentCourses(department, deptCourses);
+        }
+    }
+
+    // adds a new review to the current course and delegates review creation to addReview
+    @Override
+    public void onAddReview(String header, String message, List<String> tags) {
+        if (currCourse != null) {
+            currCourse.addReview(header, message, tags);
+            ui.updateCourseDisplay(currCourse);
+        }
+    }
+
+    // handles application exit
     @Override
     public void onExit() {
         System.out.println("Goodbye!");

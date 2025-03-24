@@ -4,14 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Course {
-    String department;
+    public String department;
     int courseCode;
-    String title;
+    public String title;
     String days;
     String time;
-    String instructor;
+    public String instructor;
     List<Review> reviews;
 
+    // initializes a new course object
     public Course(String department, int courseCode, String title, String days, String time, String instructor) {
         this.department = department;
         this.courseCode = courseCode;
@@ -22,24 +23,30 @@ public class Course {
         this.reviews = new ArrayList<>();
     }
 
+    // generates a unique identifier for the course
     public String getKey (){ return department + "-" + courseCode; }
 
+    // creates a Review object from the provided header, message, and tags
     public void addReview(String header, String message, List<String> tags) {
         Review review = new Review(header, message, tags);
         this.reviews.add(review);
     }
 
+    // returns the list of reviews for the course
     public List<Review> getReviews() { return this.reviews; }
 
+    // generates a formatted string representation of the course
     @Override
-    public String toString (){
+    public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append(getKey()).append(": ").append(title).append("\n");
         sb.append("Instructor: ").append(instructor).append("\n");
         sb.append("Schedule: ").append(days).append(" ").append(time).append("\n");
-        sb.append("Reviews:\n");
-        for (Review review : reviews) {
-            sb.append(review.toString()).append("\n");
+        if (!reviews.isEmpty()) {
+            sb.append("\n--- Reviews ---\n");
+            for (Review review : reviews) {
+                sb.append(review.toString()).append("\n");
+            }
         }
         return sb.toString();
     }
