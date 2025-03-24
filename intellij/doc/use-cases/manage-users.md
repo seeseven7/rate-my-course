@@ -33,33 +33,23 @@ start
 :Navigates to User Information;
 |Application|
 :Access User Database;
-
-if (Create User?) then (Yes)
-  :Create New User Id;
-  :Process New User;
-  |Administrator|
-  if (Admin continue?) then (No)
-    :Admin exit application;
-    stop
-  else (Yes)
-  endif
-else (No)
-endif
+:List Existing Users;
 
 |Application|
-switch (User Search Method)
- case (User List)
-  :Navigate List;
-  :Select Desired User;
- case (By Review)
-  :Search by __Course__;
-  :Select Instructor;
-  :Select Review;
- case (By User Id)
-  while (Search by unique __User Id__) is (Invalid)
-    :Send message //User Id invalid//;
-  endwhile(Valid)
-endswitch
+while (Filter Users)
+  switch (Add Search/Filter)
+    case()
+      :Search by unique __User Id__;
+    case ()
+      :Filter by School;
+    case ()
+      :Filter by most recent posts;
+    case ()
+      :Filter by highest rated reviews;
+    case ()
+      :Other Filter methods;
+  endswitch
+endwhile (Select User)
 
 :Enter User Profile;
 

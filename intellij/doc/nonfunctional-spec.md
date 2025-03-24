@@ -25,3 +25,4 @@ Subject to changes as the project develops. We will be using the **(F)URPS+** mo
 
 ## External Interfaces
 1. Software will fetch data from college course catalogue website every semester for a usable database.
+   1. For Vassar College specifically, data concerning course information will be pulled from Ask Banner

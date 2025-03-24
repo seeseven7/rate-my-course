@@ -3,7 +3,7 @@
 
 ## 1. Introduction
 
-We envision a mobile application that will allow students to obtain a better grasp of the classes they wish to take, through a system of reviews moderated by students, filters, and administrators.
+We envision a mobile application that will allow students to obtain a better grasp of the classes they wish to take, through a system of reviews moderated by students, filters, and administrators. This application is fully intended to apply to any College in the United States of America.
 
 ## 2. Business case
 Our RateMyCourse application addresses student needs that other programs do not:
@@ -20,12 +20,14 @@ Our RateMyCourse application addresses student needs that other programs do not:
 ## 4. Stakeholder goals summary
 - **Student**: create, read, rate, etc. reviews 
 - **Administrator**: manage users, configure system
+- **Instructor**: receive feedback on teaching, ensure reviews are not fake or made maliciously
 
 
 
 ## Use case diagram
 
 ```plantuml
+@startuml
 skin rose
 
 ' human actors
@@ -34,6 +36,7 @@ actor "Student" as student
 
 ' system actors
 actor "College Course Catalogue" <<system>> as courseCatalogue
+actor "Update Database" <<script>> as updateDatabase
 
 ' list all use cases in package
 package RateMyCourse{
@@ -42,11 +45,9 @@ package RateMyCourse{
     
     usecase "Write review" as writeReview
     usecase "Review feedback" as reviewFeedback
-    usecase "Delete review" as deleteReview
+    usecase "Manage reviews" as deleteReview
     usecase "Manage users" as manageUsers
     usecase "Search function" as searchFunction
-    usecase "Access reviews" as accessReviews
-    usecase "Update database" as updateDatabase
 }
 
 ' list relationships between actors and use cases
@@ -55,16 +56,15 @@ student --> startStudentSession
 
 administerSystem <|-- manageUsers : <<extends>>
 administerSystem <|-- deleteReview : <<extends>>
-administerSystem <|-- updateDatabase : <<extends>>
 
 
-startStudentSession --> searchFunction : <<includes>> 
-accessReviews <|-- reviewFeedback : <<extends>>
-accessReviews <|-- writeReview : <<extends>>
-startStudentSession <|-- accessReviews : <<extends>>
+startStudentSession <|-- searchFunction : <<extends>>
+searchFunction <|-- reviewFeedback : <<extends>>
+searchFunction <|-- writeReview : <<extends>>
+
 
 ' system actors
-courseCatalogue <-- searchFunction
+updateDatabase <-- searchFunction
 courseCatalogue --> updateDatabase
-
+@enduml
 ```

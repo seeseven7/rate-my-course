@@ -21,7 +21,6 @@ __Student__: wants to obtain information about college classes and the instructo
 
 ```plantuml
 @startuml
-
 skin rose
 
 title Review Feedback (casual level)
@@ -42,8 +41,15 @@ if (What is Feedback?) then (Flag Review)
   :Report Processed;
   :Message Sent to Administrators;
 else (Thumbs Up)
-  :Review given Like;
-  :Like Count Increased;
+  while (User presses Like icon)
+    if (Has User liked Review previously?) then (yes)
+      :Like removed from Review;
+      :Like Count Decreased;
+    else (no)
+      :Review given Like;
+      :Like Count Increased;
+  endif
+  endwhile
 endif
 :Return to review page;
 stop
@@ -54,25 +60,31 @@ stop
 
 ```plantuml
 @startuml
-actor User as Student
+mainframe sd: ReviewFeedback
+actor User as student
 
 participant " : UserUI" as display
+participant " : Controller" as controller
 participant " : Course" as course
 participant " : Review" as review
 
-display -> Student : Display Course Reviews
+ref over controller, display, course, review
+SearchFunction
+end ref
 
-Student -> display : Select __Thumbs Up__
-display -> review : addLike()
-review -> course : updateReview()
-course -> display : updateUi(_)
-display -> Student : Show update likes
+student -> display : Select Review
+display --> controller : Get current review
+display -> student : updateReviewDisplay()
 
-Student -> display : Select __Flag__
-display -> review : addFlag()
-review -> course : updateReview()
-course -> display : updateUi(_)
-display -> Student : Show flagged
+alt Select __Thumbs Up__ 
+    display -> controller : likeReview(times_pressed)
+    controller -> review : currReview.updateLikes(times_pressed)
+    display -> student : updateReviewDisplay()
+else Select __Flag__
+    display -> controller : flagReview(times_pressed)
+    controller -> review : currReview.flagReview(times_pressed)
+    display -> student : updateReviewDisplay()
+end
 
 @enduml
 ```

@@ -35,28 +35,31 @@ title Write Review (casual level)
 Start
 :Reviews Appear;
 :Open __Write Review__ menu;
-:Choose __Tags__;
-while (Do Tags Exist?) is (No)
-  :Display Message //  Tag does not Exist//;
-  if (Create custom Tag?) then (Yes)
-    :Create Custom Tag;
-    while (Tag more than 20 characters?) is (Yes)
-    :Display Message //  Tag is more than 20 characters. Please Try again//;
-    :Create Custom Tag;
-    endwhile (No)
-    :Custom Tag Processed;
-  else (No)
-    :Continue with existing Tags;
-  endif
+while (Choose __Tags__) is (Add Tag)
+  while (Do Tags Exist?) is (No)
+    :Display Message //  Tag does not Exist//;
+    if (Create custom Tag?) then (Yes)
+      :Create Custom Tag;
+      while (Tag more than 20 characters?) is (Yes)
+        :Display Message //  Tag is more than 20 characters. Please Try again//;
+        :Create Custom Tag;
+      endwhile (No)
+      :Custom Tag Processed;
+    else (No)
+      :Continue with existing Tags;
+    endif
 
-endwhile (Yes)
+  endwhile (Yes)
+endwhile (Finsh)
 
 |Student|
 :Write Review Message;
 
 |Application|
-:Review Submitted;
-:Review Posted;
+:Review Form Displayed;
+:Finalize Review;
+:Like Count set to zero;
+:Review Submitted and Posted;
 :Return to Reviews Page;
 
 |Student|
@@ -68,17 +71,26 @@ stop
 
 ```plantuml
 @startuml
-actor User as Student
+mainframe sd: WriteReview
+actor User as student
 
 participant " : UserUI" as display
+participant " : Controller" as controller
 participant " : Course" as course
 participant " : Review" as review
 
-display -> Student : Display Course Reviews
-Student -> display : Select __Add Review__
+ref over controller, display, course, review
+SearchFunction
+end ref
 
-display -> course : createReview()
-course -> review : createReview()
+student -> display : Select __Add Review__
+student -> display : Enter review information
+
+display -> controller : writeReview()
+controller -> course : onWriteReview(header, message, tags)
+course -> review : addReview(header, message, tags)
+
+display -> student : updateReviewDisplay()
 
 @enduml
 ```

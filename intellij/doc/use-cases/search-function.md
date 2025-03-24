@@ -1,4 +1,4 @@
-# Use case name: Search Function
+# Use case name: Search Courses
 
 ## 1. Primary actor and goals
 __Student__: Wants to obtain information about specific college courses and the
@@ -14,10 +14,7 @@ through the application's search function to achieve such a goal.
 * Student has chosen their school
 
 ## 4. Postconditions
-* Administrator has successfully accessed user profile
-* Administrator deletes the student profile OR
-* Administrator edits user information OR
-* Administrator creates user
+* Student has accessed the appropriate course and is able to view the reviews for that particular course
 
 ## 5. Workflow
 
@@ -26,47 +23,36 @@ through the application's search function to achieve such a goal.
 
 skin rose
 
-title Manage Users (casual level)
+title Search Courses (casual level)
 
 'define the lanes
 |#application|Student|
 |#implementation|Application|
 
-|Student|
-start
-:Select Search Method;
 
+start
 |Application|
-if (Search by Instructor?) then (No)
-    if (Search Method) then (Write Search)
-        |Student|
-        :Enter in Course Code;
-        |Application|
-        :Application Matches Code with Database;
-        :Course Found;
-    else (Major List)
-        |Student|
-        :Scroll Through Major List;
-        |Application|
-        :Select Major;
-        |Student|
-        :Scroll Through Course List;
-        |Application|
-        :Course Found;
-    endif
-    |Application|
-    :Course Page;
-    if (Does Class Have One Instructor?) then (No)
-        :System Displays Instructors for Course;
-        |Student|
-        :Choose Instructor;
-    else (Yes)
-    endif
-else (Yes)
-    |Application|
-    :List courses taught by Instructor;
-    :Select Course;
-endif
+:System shows Search Method;
+
+|Student|
+:Select Search Method;
+while (Select Search Criteria) is (Edit)
+switch (Search Criteria)
+  case (Major)
+  :Select Major;
+  :Select Instructor;
+  case (Course code)
+  :Enter Course Code;
+  :Select Instructor;
+  case (Instructor)
+  :List courses taught by instructor;
+  :Select Course;
+endswitch
+|Application|
+:System displays results;
+endwhile (Continue)
+
+:Exit search;
 
 
 |Application|
@@ -88,6 +74,33 @@ stop
 ```
 
 
+## Sequence Diagram : Search by Course Code
+
+```plantuml
+@startuml
+mainframe sd: SearchFunction
+actor User as student
+
+participant " : UserUI" as display
+participant " : Controller" as controller
+participant " : Course" as course
+
+controller -> display : runMainMenu()
+display -> student : Show Search Options
+student -> display : Enter __Course Code__
+
+display -> controller : findCourse (code) | look at doing if-else here
+controller -> display : updateCourseDisplay (currCourse)
+display -> student : Show current course
+
+
+controller -> course : reviews = currCourse.getReviews
+controller -> display : updateReviewDisplay(reviews)
+display -> student : Show current reviews
+
+@enduml
+```
+
 ## Sequence Diagram : Search by CourseId or Instructor
 
 ```plantuml
@@ -95,8 +108,10 @@ stop
 actor User as Student
 
 participant " : UserUI" as display
+participant " : Controller" as controller
 participant " : Course" as course
 participant " : Instructor" as instructor
+
 
 display -> Student : Display search bar
 Student -> display : Enter __Search Bar__

@@ -9,6 +9,7 @@ __Administrator__: wants the app to run efficiently and for Course information t
 ## 3. Preconditions
 * Pre-registration for the school is beginning
 * Outside System Course Catalogue is updated for the following semester classes
+* Administrator has been identified and authenticated
 
 ## 4. Postconditions
 * Information from Course Catalogues are successfully transcribed and formatted
@@ -41,20 +42,13 @@ start
 
 |Application|
 :Copy information to databases;
-while (Is App data updated with new information?) is (No)
-  :Retrieve first item;
+while (Iterate through (Course Code, Instructor) pair information)
   :Compare with existing App information;
-  if (Is Course information different?) then (Yes)
-    if (Is Instructors different?) then (Yes)
-      :Update Instructors information on file;
-      :Save Instructor information for future use;
-    else (No)
-    endif
+  if (Is (Course Code, Instructor) pair up to date?) then (Yes)
     :Update app information with retrieved information;
   else (No)
   endif
-  :Iterate through copied information;
-endwhile(Yes)
+endwhile(Completed)
 :App information up to date;
 :Servers restored to functionality;
 stop

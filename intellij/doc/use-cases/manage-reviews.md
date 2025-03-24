@@ -1,7 +1,7 @@
-# Use case name: Delete Review
+# Use case name: Manage Reviews
 
 ## 1. Primary actor and goals
-__Administrator__: Wishes to delete a review that a user made. Wants the app to not get cluttered with outdated reviews.
+__Administrator__: Wishes to manage flagged reviews, primarily for purposes of deleting the review that a user made. Wants the app to not get cluttered with outdated reviews.
 
 ## 2. Other stakeholders and their goals
 * __Student__: Do not want to see unhelpful reviews.
@@ -21,24 +21,18 @@ __Administrator__: Wishes to delete a review that a user made. Wants the app to 
 
 skin rose
 
-title Delete Review
+title Manage Reviews
 
 'define the lanes
 |#application|Administrator|
 |#implementation|Application|
 
-|Administrator|
+|Application|
 start
-:Select Student Profile;
+:Display Flagged Reviews List;
 
 |Application|
-:Select __Delete User Review__;
-if (Does User have one Review) then (No)
-  :System displays Reviews for User;
-  |Administrator|
-  :Select Review;
-else (Yes)
-endif
+:Select Flagged Review;
 
 |Application|
 :Review Accessed;
@@ -50,12 +44,12 @@ endif
 if (Delete Review?) then (Yes)
     :Confirmation Screen;
     :Deletion Processed;
-    :Display Message: //Review Removed Successfully.//;
+    :Display Deletion Confirmation;
     
 else (No)
     :Return to Accessed Review;
 endif
-:Return to Student Profile Page;
+:Return to Flagged Reviews List;
 stop
 @enduml
 ```
