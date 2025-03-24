@@ -2,23 +2,20 @@ package View;
 
 import Model.Review;
 import Model.Course;
-
 import java.util.List;
 
-
 public interface UserUI {
-
     interface Listener {
-        void onAddReview(final String header, final String message, final List<String> tags);
+        void onSearchByCourseCode(String courseCode);
+        void onSearchByDepartment(String department);  // New method
+        void onAddReview(String header, String message, List<String> tags);
+        void onExit();
     }
 
-    void setListener(final Listener listener);
-
-    void runMainMenu();
-
-    void writeReview();
-
-    void updateReviewDisplay(final Review review);
-
-    void updateCourseDisplay(final Course course);
+    void setListener(Listener listener); // connects the controller
+    void runMainMenu(); // starts the main menu loop
+    void runReviewMenu(Course course); // handles review-related interactions
+    void updateCourseDisplay(Course course); // shows course details
+    void updateReviewDisplay(Review review); // shows a single review
+    void displayDepartmentCourses(String department, List<Course> courses);  // displays courses by dept
 }

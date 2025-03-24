@@ -9,81 +9,145 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
 
-
 public class CmdLineUI implements UserUI {
     private final Scanner iscanner = new Scanner(System.in);
     private final PrintStream ostream = System.out;
     private Listener listener;
 
-
-    public CmdLineUI() { }
-
+    // connects the CmdLineUI to the Controller via the Listener interface
     @Override
-    public void setListener(Listener listener) { this.listener = listener; }
+    public void setListener(Listener listener) {
+        this.listener = listener;
+    }
 
-    // Runs the main menu User Interface.
+    // run the main menu user interface and handles navigation. split into helper functions for visiblity
     @Override
     public void runMainMenu() {
-        this.ostream.println("Welcome to Rate my Course!");
+        ostream.println("Welcome to Rate my Course!");
 
         boolean running = true;
         while (running) {
-            this.ostream.println("Select a Search Options: Department, Course Code, Exit");
-            final String cmd = this.readInputString();
+            ostream.println("Select a Search Option: Course Code, Department, Exit");
+            final String cmd = readInputString();
 
-            switch (cmd) {
-                case "Department":
+            switch (cmd.toLowerCase()) {
+                case "course code":
+                    handleCourseCodeSearch();
                     break;
-                case "CourseCode":
+                case "department":
+                    handleDepartmentSearch();
                     break;
-                case "Exit":
+                case "exit":
+                    if (listener != null) listener.onExit();
                     running = false;
                     break;
                 default:
-                    this.ostream.println("Invalid command! Please try again.");
+                    ostream.println("Invalid command! Please try again.");
             }
         }
-        this.ostream.println("Goodbye!");
     }
 
-    // Updates display to reflect contents of the review as an argument.
+    // handles course code search and navigation
+    private void handleCourseCodeSearch() {
+        ostream.print("Enter Course Code (e.g., CMPU-240-53): ");
+        String code = readInputString();
+        if (listener != null) listener.onSearchByCourseCode(code);
+    }
+
+    // handles dept search and navigation
+    private void handleDepartmentSearch() {
+        ostream.print("Enter Department Code (e.g., CMPU): ");
+        String dept = readInputString().toUpperCase();
+        if (listener != null) listener.onSearchByDepartment(dept);
+    }
+
+    // displays the review menu after a course is selected
     @Override
-    public void updateReviewDisplay(final Review review) {
-        this.ostream.println("~~~ Current Reviews ~~~");
-        this.ostream.println(review.toString());
+    public void runReviewMenu(Course course) {
+        boolean reviewing = true;
+        while (reviewing) {
+            ostream.println("\nCourse: " + course.getKey() + ", Instructor: " + course.instructor);
+            ostream.println("Options:");
+            ostream.println("1. See existing reviews");
+            ostream.println("2. Write new review");
+            ostream.println("3. Back to main menu");
+
+            String choice = readInputString();
+            switch (choice) {
+                case "1":
+                    displayReviews(course);
+                    break;
+                case "2":
+                    writeReview();
+                    break;
+                case "3":
+                    reviewing = false;
+                    break;
+                default:
+                    ostream.println("Invalid choice!");
+            }
+        }
     }
 
+    // collects review details from the user
+    public void writeReview() {
+        ostream.print("\nInsert a Header for the Review: ");
+        String header = readInputString();
+
+        ostream.print("What is your Review? ");
+        String message = readInputString();
+
+        List<String> tags = new ArrayList<>();
+        ostream.print("Insert Tags (comma separated, or 'skip' for no tags): ");
+        String tagsInput = readInputString();
+        if (!tagsInput.equalsIgnoreCase("skip")) {
+            for (String tag : tagsInput.split(",")) {
+                tags.add(tag.trim());
+            }
+        }
+
+        if (listener != null) {
+            listener.onAddReview(header, message, tags);
+            ostream.println("Review added successfully!");
+        }
+    }
+
+    // displays review for a specific course
+    private void displayReviews(Course course) {
+        ostream.println("\n--- Reviews for " + course.getKey() + " ---");
+        for (Review review : course.getReviews()) {
+            updateReviewDisplay(review);
+        }
+    }
+
+    // displays courses in selected department
+    @Override
+    public void displayDepartmentCourses(String department, List<Course> courses) {
+        ostream.println("\n--- Courses in " + department + " ---");
+        courses.forEach(c -> ostream.println(c.getKey() + ": " + c.title));
+        ostream.print("\nSelect a course to view details (or 'back'): ");
+        String choice = readInputString();
+
+        if (!choice.equalsIgnoreCase("back")) {
+            if (listener != null) listener.onSearchByCourseCode(choice);
+        }
+    }
+
+    // displays a single review
+    @Override
+    public void updateReviewDisplay(Review review) {
+        ostream.println(review.toString());
+    }
+
+    // displays course details after a review
     @Override
     public void updateCourseDisplay(final Course course) {
         this.ostream.println("~~~ Current Courses ~~~");
         this.ostream.println(course.toString());
     }
 
-    /**
-     * Reads a string from the user.
-     *
-     * @return the string read
-     */
-    private String readInputString() { return this.iscanner.nextLine().toLowerCase(Locale.ROOT); }
-
-    public void writeReview() {
-        this.ostream.println();
-        final String reviewHead = this.readInputString();
-
-        this.ostream.println();
-        final String reviewMessage = this.readInputString();
-
-        List<String> tags = new ArrayList<>(20);
-        while (tags.size() <= 20) {
-            this.ostream.println();
-            final String reviewTags = this.readInputString();
-            tags.add(reviewTags);
-            if (reviewTags.isEmpty()){
-                break;
-            }
-        }
-        if (listener != null) this.listener.onAddReview(reviewHead, reviewMessage, tags);
+    // reads a string from the user (case sensitive)
+    private String readInputString() {
+        return iscanner.nextLine();
     }
-
-
 }
