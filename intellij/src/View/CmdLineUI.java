@@ -49,7 +49,7 @@ public class CmdLineUI implements UserUI {
 
     // handles course code search and navigation
     private void handleCourseCodeSearch() {
-        ostream.print("Enter Course Code (e.g., CMPU-240-53): ");
+        ostream.print("Enter Course Code (e.g., CMPU-240-51): ");
         String code = readInputString();
         if (listener != null) listener.onSearchByCourseCode(code);
     }
@@ -184,7 +184,7 @@ public class CmdLineUI implements UserUI {
                 retval = Integer.parseInt(this.iscanner.nextLine());
             } catch (NumberFormatException _) { }
 
-            if (retval <= 0 || retval > 10) this.ostream.println("The score must be between yje minimum score of 0 and the maximum score of 10. Please try again.");
+            if (retval <= 0 || retval > 10) this.ostream.println("The score must be between the minimum score of 0 and the maximum score of 10. Please try again.");
         }
         return retval;
     }

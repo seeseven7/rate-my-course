@@ -2,9 +2,8 @@
 
 ## Prototype Functionality and Features Implemented
 **Course Search**
-- By course code (e.g., `CMPU-240-53`)
+- By course code (e.g., `CMPU-240-52`)
 - By department (e.g., `CMPU`)
-- By instructor (e.g., `Luke Hunsberger`)
 
 **Review System**
 - Write reviews with headers, messages, and tags
@@ -39,9 +38,9 @@ what number or string corresponds to each option. Navigation
 is done through typing to select an option.
 
 ## Sample Courses
-- CMPU-240 (2 Reviews)
-- CMPU-145 (2 Reviews)
-- ART-106 (2 Reviews)
+- CMPU-240-51, Luke Hunsberger (2 Reviews)
+- CMPU-240-52, Thomas Wood (2 Reviews)
+- ART-106-51, Brian Lukacher (2 Reviews)
 
 The program is fairly straight forward and no additional
 arguments or instructions are needed.
