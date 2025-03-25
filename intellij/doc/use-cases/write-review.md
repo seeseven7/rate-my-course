@@ -83,14 +83,15 @@ ref over controller, display, course, review
 SearchFunction
 end ref
 
-student -> display : Select __Add Review__
+student -> display : Select __Write new review__
 student -> display : Enter review information
 
 display -> controller : writeReview()
-controller -> course : onWriteReview(header, score, message, tags)
+controller -> course : onAddReview(header, score, message, tags)
 course -> review : addReview(header, score, message, tags)
 
-display -> student : updateReviewDisplay()
+controller -> display : updateCourseDisplay(currCourse)
+display -> student : Return to runReviewMenu(course)
 
 @enduml
 ```
