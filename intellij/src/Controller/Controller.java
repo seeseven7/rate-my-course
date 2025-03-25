@@ -77,6 +77,13 @@ public class Controller implements UserUI.Listener{
         }
     }
 
+    // delegates like addition to addLike and calls to update UI
+    @Override
+    public void onLikeReview(Course course, Review review) {
+        review.addLike();
+        ui.updateCourseDisplay(course);  // Refresh view
+    }
+
     // handles application exit
     @Override
     public void onExit() {

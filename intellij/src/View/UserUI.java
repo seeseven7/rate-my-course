@@ -7,8 +7,9 @@ import java.util.List;
 public interface UserUI {
     interface Listener {
         void onSearchByCourseCode(String courseCode);
-        void onSearchByDepartment(String department);  // New method
+        void onSearchByDepartment(String department);
         void onAddReview(String header, String message, List<String> tags);
+        void onLikeReview(Course course, Review review);
         void onExit();
     }
 
@@ -17,5 +18,7 @@ public interface UserUI {
     void runReviewMenu(Course course); // handles review-related interactions
     void updateCourseDisplay(Course course); // shows course details
     void updateReviewDisplay(Review review); // shows a single review
+    void displayReviewActions(Course course, Review review);  // New method
     void displayDepartmentCourses(String department, List<Course> courses);  // displays courses by dept
+
 }

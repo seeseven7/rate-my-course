@@ -112,6 +112,7 @@ public class CmdLineUI implements UserUI {
         }
     }
 
+    /*
     // displays review for a specific course
     private void displayReviews(Course course) {
         ostream.println("\n--- Reviews for " + course.getKey() + " ---");
@@ -119,12 +120,34 @@ public class CmdLineUI implements UserUI {
             updateReviewDisplay(review);
         }
     }
+    */
+
+    // displays review for a specific course with review actions
+    public void displayReviews(Course course) {
+        ostream.println("\n--- Reviews for " + course.getKey() + " ---");
+        for (Review review : course.getReviews()) {
+            updateReviewDisplay(review);
+            displayReviewActions(course, review);
+        }
+    }
+
+    // displays review actions, in this case for likes
+    @Override
+    public void displayReviewActions(Course course, Review review) {
+        ostream.println("Actions: [Like] [Back]");
+        String action = readInputString();
+        if (action.equalsIgnoreCase("like")) {
+            if (listener != null) listener.onLikeReview(course, review);
+        }
+        // "Back" is handled by loop exit
+    }
 
     // displays courses in selected department
     @Override
     public void displayDepartmentCourses(String department, List<Course> courses) {
         ostream.println("\n--- Courses in " + department + " ---");
-        courses.forEach(c -> ostream.println(c.getKey() + ": " + c.title));
+        courses.forEach(c -> ostream.println(c.getKey() + ": " + c.title + " - " + c.instructor));
+
         ostream.print("\nSelect a course to view details (or 'back'): ");
         String choice = readInputString();
 

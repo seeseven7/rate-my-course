@@ -18,7 +18,9 @@ public class Review {
         this.tags = tags;
     }
 
-    public void addLikes() {this.likes++;}
+    public void addLike() {
+        this.likes++;
+    }
 
     public void flagReview() {this.flagged = true;}
 
@@ -37,6 +39,10 @@ public class Review {
 
     @Override
     public String toString() {
-        return "-----------------------\n" + header + "\n" + message + "\n\n Tags:" + tags + "Likes: " + likes + "-----------------------\n";
+        return "-----------------------\n"
+                + header + "\n"
+                + message + "\n\n " +
+                "Tags:" + tags + "Likes: " + likes
+                + "-----------------------\n";
     }
 }
