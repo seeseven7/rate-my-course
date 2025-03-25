@@ -94,6 +94,9 @@ public class CmdLineUI implements UserUI {
         ostream.print("\nInsert a Header for the Review: ");
         String header = readInputString();
 
+        ostream.print("\nHow would you rate the class out of 10? ");
+        int score = readInputInteger();
+
         ostream.print("What is your Review? ");
         String message = readInputString();
 
@@ -107,7 +110,7 @@ public class CmdLineUI implements UserUI {
         }
 
         if (listener != null) {
-            listener.onAddReview(header, message, tags);
+            listener.onAddReview(header, score, message, tags);
             ostream.println("Review added successfully!");
         }
     }
@@ -173,4 +176,17 @@ public class CmdLineUI implements UserUI {
     private String readInputString() {
         return iscanner.nextLine();
     }
+
+    private int readInputInteger() {
+        int retval = 0;
+        while (retval <= 0) {
+            try {
+                retval = Integer.parseInt(this.iscanner.nextLine());
+            } catch (NumberFormatException _) { }
+
+            if (retval <= 0 || retval > 10) this.ostream.println("The score must be between yje minimum score of 0 and the maximum score of 10. Please try again.");
+        }
+        return retval;
+    }
+
 }

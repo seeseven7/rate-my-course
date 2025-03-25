@@ -11,6 +11,7 @@ public class Course {
     String time;
     public String instructor;
     List<Review> reviews;
+    float avgScore;
 
     // initializes a new course object
     public Course(String department, int courseCode, String title, String days, String time, String instructor) {
@@ -27,13 +28,25 @@ public class Course {
     public String getKey (){ return department + "-" + courseCode; }
 
     // creates a Review object from the provided header, message, and tags
-    public void addReview(String header, String message, List<String> tags) {
-        Review review = new Review(header, message, tags);
+    public void addReview(String header, int score, String message, List<String> tags) {
+        Review review = new Review(header, score, message, tags);
         this.reviews.add(review);
+        setAvgScore();
     }
 
     // returns the list of reviews for the course
     public List<Review> getReviews() { return this.reviews; }
+
+    // updates the Average Score attribute of the course
+    public void setAvgScore (){
+        double total = 0;
+        double numberReviews = 0;
+        for (Review review : reviews){
+            total += review.score;
+            numberReviews ++;
+        }
+        this.avgScore = (float) (total / numberReviews);
+    }
 
     // generates a formatted string representation of the course
     @Override
@@ -41,6 +54,7 @@ public class Course {
         StringBuilder sb = new StringBuilder();
         sb.append(getKey()).append(": ").append(title).append("\n");
         sb.append("Instructor: ").append(instructor).append("\n");
+        sb.append("Average Score: ").append(avgScore).append("\n");
         sb.append("Schedule: ").append(days).append(" ").append(time).append("\n");
         if (!reviews.isEmpty()) {
             sb.append("\n--- Reviews ---\n");

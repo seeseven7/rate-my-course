@@ -84,19 +84,78 @@ actor User as student
 participant " : UserUI" as display
 participant " : Controller" as controller
 participant " : Course" as course
+participant " : Review" as review
 
 controller -> display : runMainMenu()
 display -> student : Show Search Options
 student -> display : Enter __Course Code__
 
-display -> controller : findCourse (code) | look at doing if-else here
-controller -> display : updateCourseDisplay (currCourse)
-display -> student : Show current course
+display -> controller : handleCourseCodeSearch()
+controller --> course : this.currCourse = courses.get(courseCode)
+controller -> display : onSearchByCourseCode(courseCode)
+display -> student : updateCourseDisplay(course)
+display -> student : runReviewMenu(course)
+
+alt Select __See Existing Reviews__
+    student -> display : Select __See existing reviews__
+    display -> course : displayReviews(course);
+    course -> review : course.getReviews()
+    display -> student : updateReviewDisplay(review)
+else select __Write new review__
+    ref over controller, display, course, review
+    WriteReview
+    end ref
+else Select __Back to Main Menu__
+    student --> display : Select __Back to Main Menu__
+    display --> student : Return to Main Menu
+end
+
+@enduml
+```
+
+## Sequence Diagram : Search by Department
+
+```plantuml
+@startuml
+mainframe sd: SearchFunction
+actor User as student
+
+participant " : UserUI" as display
+participant " : Controller" as controller
+participant " : Course" as course
+participant " : Review" as review
+
+controller -> display : runMainMenu()
+display -> student : Show Search Options
+student -> display : Enter __Department__
+
+display -> controller : handleDepartmentSearch();
+controller --> course : Obtain lists of courses for department
+controller -> display : onSearchByDepartment(department)
+display -> student : displayDepartmentCourses(department, courses)
+student -> display : Enter __Course Code__
+
+display -> controller : listener.onSearchByCourseCode(choice)
+controller --> course : this.currCourse = courses.get(courseCode)
 
 
-controller -> course : reviews = currCourse.getReviews
-controller -> display : updateReviewDisplay(reviews)
-display -> student : Show current reviews
+controller -> display : onSearchByCourseCode(choice)
+display -> student : updateCourseDisplay(course)
+display -> student : runReviewMenu(course)
+
+alt Select __See Existing Reviews__
+    student -> display : Select __See existing reviews__
+    display -> course : displayReviews(course);
+    course -> review : course.getReviews()
+    display -> student : updateReviewDisplay(review)
+else select __Write new review__
+    ref over controller, display, course, review
+    WriteReview
+    end ref
+else Select __Back to Main Menu__
+    student --> display : Select __Back to Main Menu__
+    display --> student : Return to Main Menu
+end
 
 @enduml
 ```

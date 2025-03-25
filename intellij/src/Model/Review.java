@@ -5,13 +5,15 @@ import java.util.List;
 
 public class Review {
     String header;
+    int score;
     int likes;
     boolean flagged;
     String message;
     List<String> tags;
 
-    public Review(String header, String message, List<String> tags) {
+    public Review(String header, int score, String message, List<String> tags) {
         this.likes = 0;
+        this.score = score;
         this.flagged = false;
         this.header = header;
         this.message = message;
