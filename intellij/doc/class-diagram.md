@@ -51,3 +51,57 @@ Course "1" -up- "1" Instructor : \tContains\t\t
 
 @enduml
 ```
+
+```plantuml
+@startuml
+'skinparam classAttributeIconSize 0
+set namespaceSeparator none
+class course{
+ +department : String
+ +courseCode : String
+ +title : String
+ +days : String
+ +time : String
+ +instructor : String
+ +reviews : List<Review>
+ +avgScore : float
+ 
+ +setAvgScore()
+}
+
+class review{
+ +header : String
+ +score : int
+ +likes : int
+ +flagged : boolean
+ +message : String
+ +tags : List<String>
+}
+
+class instructor{
+ +name : String
+ +presCourses : List<Course>
+ +pastCourses : List<Course>
+}
+
+class controller{
+
+}
+
+class CmdLineUI{
+ -isScanner : Scanner
+ -ostream : PrintStream
+ +CmdLineUI()
+}
+
+interface UserUI{
+ 
+}
+
+interface UI.Listener{
+
+}
+
+UserUI <|.. CmdLineUI
+@enduml
+```
