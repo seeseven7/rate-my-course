@@ -37,6 +37,9 @@ sure to guide the user through the options by specifying
 what number or string corresponds to each option. Navigation
 is done through typing to select an option.
 
+__Note on Seeing Existing Reviews:__ inputting anything but "like" or "back"
+will simply take the user to the following review for the course.
+
 ## Sample Courses
 - CMPU-240-51, Luke Hunsberger (2 Reviews)
 - CMPU-240-52, Thomas Wood (2 Reviews)
