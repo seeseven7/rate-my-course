@@ -115,16 +115,6 @@ public class CmdLineUI implements UserUI {
         }
     }
 
-    /*
-    // displays review for a specific course
-    private void displayReviews(Course course) {
-        ostream.println("\n--- Reviews for " + course.getKey() + " ---");
-        for (Review review : course.getReviews()) {
-            updateReviewDisplay(review);
-        }
-    }
-    */
-
     // displays review for a specific course with review actions
     public void displayReviews(Course course) {
         ostream.println("\n--- Reviews for " + course.getKey() + " ---");
@@ -132,6 +122,7 @@ public class CmdLineUI implements UserUI {
             updateReviewDisplay(review);
             displayReviewActions(course, review);
         }
+        updateCourseDisplay(course);
     }
 
     // displays review actions, in this case for likes

@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Course {
     public String department;
-    int courseCode;
+    String courseCode;
     public String title;
     String days;
     String time;
@@ -14,7 +14,7 @@ public class Course {
     float avgScore;
 
     // initializes a new course object
-    public Course(String department, int courseCode, String title, String days, String time, String instructor) {
+    public Course(String department, String courseCode, String title, String days, String time, String instructor) {
         this.department = department;
         this.courseCode = courseCode;
         this.title = title;

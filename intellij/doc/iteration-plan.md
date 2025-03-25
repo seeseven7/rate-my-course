@@ -1,4 +1,4 @@
-# Iteration Plan : Phase 2
+# Iteration Plan : Elaboration Iteration 1
 
 ## Implementation Priority
 ## 1. Search Function
@@ -16,7 +16,7 @@
 * Allows for surface level Administrator moderation
 
 
-# Iteration Plan: Phase 3
+# Iteration Plan: Elaboration Iteration 2
 
 ## Implementation Priority
 ## 1. Migrate Current text based Structure to Android Based Structure

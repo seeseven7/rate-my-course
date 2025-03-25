@@ -72,26 +72,23 @@ ref over controller, display, course, review
 SearchFunction
 end ref
 
-student -> display : Select Review
-display --> controller : Get current review
-display -> student : updateReviewDisplay()
+display -> student : displayReviewActions(course, review)
+student -> display : Read Review
 
-alt Select __Thumbs Up__ 
-    display -> controller : likeReview(times_pressed)
-    controller -> review : currReview.updateLikes(times_pressed)
-    display -> student : updateReviewDisplay()
-else Select __Flag__
-    display -> controller : flagReview(times_pressed)
-    controller -> review : currReview.flagReview(times_pressed)
-    display -> student : updateReviewDisplay()
+
+alt Write __//Like//__
+    student -> display : Write __//Like//__
+    display -> controller : displayReviewActions(course, review)
+    controller -> review : onLikeReview(course, review)
+    controller -> display : updateCourseDisplay(course)
+else Write __//Flag//__
+    student -> display : Write __//Flag//__
+    display -> controller : displayReviewActions(course, review)
+    controller -> review : onFlagReview(course, review)
+    controller -> display : updateCourseDisplay(course)
 end
 
+display -> student : Return to runReviewMenu(course)
 @enduml
 ```
-
-Note:
-- Add controller class in class diagram + sequence diagrams
-  - Example: direct methods for updating into the controller and then update the representative classes
-- Add "Message for flag"
-- Add banned words field in Admin
-- Add filter in admin class
+### Flagging Reviews will be added to the Program in Elaboration Iteration Phase 2. It is currently not implemented. though the sequence diagram does show the process that may be taken.
