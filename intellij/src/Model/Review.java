@@ -20,29 +20,18 @@ public class Review {
         this.tags = tags;
     }
 
+    // increments like count of the review
     public void addLike() {
         this.likes++;
     }
 
     public void flagReview() {this.flagged = true;}
 
-    public void addTag(String tag){
-        if (tags.size() < 20) {
-            tags.add(tag);
-        }
-        else{
-            System.out.println("A Review cannot have more than 20 tags");
-        }
-    }
-
-    public void setMessage(String m){message = m;}
-
-    public void setHeader(String h){header = h;}
-
     @Override
     public String toString() {
         return "-----------------------\n"
                 + header + "\n"
+                + score + "\n"
                 + message + "\n\n " +
                 "Tags:" + tags + "Likes: " + likes
                 + "-----------------------\n";
