@@ -47,7 +47,8 @@ if (Delete Review?) then (Yes)
     :Display Deletion Confirmation;
     
 else (No)
-    :Return to Accessed Review;
+    :Remove Review from Flagged List;
+    :Change Review Flagged Status;
 endif
 :Return to Flagged Reviews List;
 stop
