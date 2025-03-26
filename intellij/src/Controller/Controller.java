@@ -14,7 +14,6 @@ public class Controller implements UserUI.Listener{
     private final UserUI ui;
     private final Map<String, Course> courses;
     private Course currCourse;
-    private Review currReview;
 
     // bootstraps the program. connects View to the Controller by setting the Listener
     public static void main(String[] args){
@@ -56,7 +55,7 @@ public class Controller implements UserUI.Listener{
             ui.updateCourseDisplay(currCourse);
             ui.runReviewMenu(currCourse);
         } else {
-            System.out.println("Course not found!");
+            ui.displayError("Course not found: " + courseCode);
         }
     }
 
@@ -68,7 +67,7 @@ public class Controller implements UserUI.Listener{
                 .toList();
 
         if (deptCourses.isEmpty()) {
-            System.out.println("No courses found in " + department + "!");
+            ui.displayError("No courses found in " + department + "!");
         } else {
             ui.displayDepartmentCourses(department, deptCourses);
         }
@@ -87,11 +86,10 @@ public class Controller implements UserUI.Listener{
     @Override
     public void onLikeReview(Course course, Review review) {
         review.addLike();
+        // ui.updateCourseDisplay(course); // this might change something : fix later
     }
 
     // handles application exit
     @Override
-    public void onExit() {
-        System.out.println("Goodbye!");
-    }
+    public void onExit() {}
 }

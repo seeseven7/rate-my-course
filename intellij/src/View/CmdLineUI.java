@@ -111,8 +111,20 @@ public class CmdLineUI implements UserUI {
 
         if (listener != null) {
             listener.onAddReview(header, score, message, tags);
-            ostream.println("Review added successfully!");
+            displayStatus("Review added successfully!");  // UI now controls confirmation message
         }
+    }
+
+    // handles printing for error messages
+    @Override
+    public void displayError(String errorMsg) {
+        ostream.println("[!] " + errorMsg);
+    }
+
+    // handles printing for success messages
+    @Override
+    public void displayStatus(String statusMsg) {
+        ostream.println(statusMsg);
     }
 
     // displays review for a specific course with review actions
