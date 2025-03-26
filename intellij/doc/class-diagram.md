@@ -1,61 +1,21 @@
 # Class Diagram
 Slice of current system iteration!
 
-```plantuml
-@startuml
-hide circle
-hide empty methods
 
-
-' classes
-class Student{
-    Id
-    reviews
-}
-class Review{
-    likes
-    flag
-    message
-    tags
-}
-class Course{
-    department
-    courseCode
-    title
-    days
-    time
-    instructor
-}
-class Instructor{
-    name
-    currCourse
-    courses
-}
-class Admin{
-    listBannedWords
-}
-class Controller{
-    currCourse
-    currReview
-}
-
-' associations
-Student "1" - "1" Review : \tWrites\t\t
-Student "2" - "2" Review : \tLikes\t\t
-Student "3" - "3" Review : \tFlags\t\t
-Student "1" -right- "1" Course : \tSearched-for\t\t
-Student "1" -- "1" Instructor : \tSearched-for\t\t
-
-Course "1" -left- "1" Review : \tContains\t\t
-Course "1" -up- "1" Instructor : \tContains\t\t
-
-@enduml
-```
 
 ```plantuml
 @startuml
 'skinparam classAttributeIconSize 0
 set namespaceSeparator none
+
+class User{
+ +id : int
+}
+
+
+class Admin{
+ +listBannedWords : List<String>
+}
 
 class Course{
  +department : String
@@ -64,7 +24,6 @@ class Course{
  +days : String
  +time : String
  +instructor : String
- +reviews : List<Review>
  +avgScore : float
  
  +getKey() : String
@@ -73,6 +32,7 @@ class Course{
  +toString() : String
  +addReviews(header : String, score : int, message : String, tags : List<String>)
 }
+
 
 class Review{
  +header : String
@@ -89,18 +49,12 @@ class Review{
 
 class Instructor{
  +name : String
- +presCourses : List<Course>
- +pastCourses : List<Course>
 }
 
-class Controller{
- -ui : UserUI 
- -courses : Map<String, Course>
- -currCourse : Course
- -currReview : Review
 
+class Controller{
  +Controller(ui : UserUI)
- +main(args : String[])
+ {static} +main(args : String[])
 }
 
 class CmdLineUI{
@@ -110,7 +64,7 @@ class CmdLineUI{
 }
 
 interface UserUI{
- +setListener()
+ +setListener(listener : UserUI.Listener)
  +runMainMenu()
  +runReviewMenu(course : Course)
  +updateCourseDisplay(course : Course)
@@ -119,7 +73,8 @@ interface UserUI{
  +displayDepartmentCourses(department : String, courses : List<Course>)
 }
 
-interface UI.Listener{
+
+interface UserUI.Listener{
  +onExit()
  +onAddReview(header : String, score : int, message : String, tags : List<String>)
  +onSearchByDepartment(department : String)
@@ -127,6 +82,19 @@ interface UI.Listener{
  +onSearchByCourseCode(courseCode : String)
 }
 
-UserUI <|.. CmdLineUI
+User *- "(1..*)\nreviewsMade\n{List}" Review : \t\t\t\t
+
+Course "1" *-up- "(1..*)\nreviews\n{ordered, List}" Review : \t\t\t\t
+
+Instructor *- "(1..*)\npresCourses\n{ordered, List}" Course : \t\t\t\t
+Instructor *- "(1..*)\npastCourses\n{ordered, List}" Course : \t\t\t\t
+
+Controller "1" -- "(1)\nui\n" UserUI : \t\t\t\t
+Controller "1" -up- "(1..*)\ncurrCourse\n" Course : \t\t\t\t
+UserUI.Listener "(0..1)\nlistener\n" -right- "1" CmdLineUI : \t\t\t\t
+Controller "1" -- "(1..*)\ncourses\n{Map<String, Course>}" Course : \t\t\t\t
+
+UserUI <|.-right-. CmdLineUI
+UserUI.Listener <|.. Controller
 @enduml
 ```
