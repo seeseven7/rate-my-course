@@ -160,26 +160,6 @@ end
 @enduml
 ```
 
-## Sequence Diagram : Search by CourseId or Instructor
+## Sequence Diagram : Search by Instructor
 
-```plantuml
-@startuml
-actor User as Student
-
-participant " : UserUI" as display
-participant " : Controller" as controller
-participant " : Course" as course
-participant " : Instructor" as instructor
-
-
-display -> Student : Display search bar
-Student -> display : Enter __Search Bar__
-Student -> display : Enter courseID or Instructor
-
-display -> course : showCourse(id)
-course -> display : Shows Course Page
-display -> instructor : showInstructor(name)
-instructor -> display : Shows Instructor Page
-
-@enduml
-```
+### Searching by Instructor will be added to the Program in Elaboration Iteration Phase 2. It is currently not implemented, and there is no current sequence diagram for the code.

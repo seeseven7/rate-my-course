@@ -21,4 +21,8 @@ public interface UserUI {
     void displayReviewActions(Course course, Review review);  // New method
     void displayDepartmentCourses(String department, List<Course> courses);  // displays courses by dept
 
+    // Messages
+    void displayError(String errorMsg);  // For errors
+    void displayStatus(String statusMsg);  // For success/status
+
 }
