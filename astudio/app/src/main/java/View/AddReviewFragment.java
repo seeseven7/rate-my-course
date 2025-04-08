@@ -2,11 +2,19 @@ package View;
 
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import android.text.Editable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
+import com.google.android.material.snackbar.Snackbar;
+
+import java.util.Arrays;
+import java.util.List;
 
 import Model.Course;
 import edu.vassar.cmpu203.rate_my_course.R;
@@ -25,34 +33,7 @@ public class AddReviewFragment extends Fragment implements AddReviewUI{
         // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment AddReviewFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    /**
-    public static AddReviewFragment newInstance(String param1, String param2) {
-        AddReviewFragment fragment = new AddReviewFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
 
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
-    }
-    */
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -62,6 +43,61 @@ public class AddReviewFragment extends Fragment implements AddReviewUI{
         return this.binding.getRoot();
     }
 
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+
+        this.binding.createButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                // get review header
+                final Editable titleEditable = AddReviewFragment.this.binding.reviewHeader.getText();
+                final String header = titleEditable.toString();
+
+                // get review message
+                final Editable bodyEditable = AddReviewFragment.this.binding.reviewBody.getText();
+                final String message = bodyEditable.toString();
+
+                // get review score
+                final Editable scoreEditable = AddReviewFragment.this.binding.reviewScore.getText();
+                final String score = scoreEditable.toString();
+
+                // get review tags
+                final Editable tagsEditable = AddReviewFragment.this.binding.reviewTags.getText();
+                final String tag = tagsEditable.toString();
+
+
+                if (header.isBlank() || message.isBlank() || score.isBlank()) {
+                    Snackbar.make(view, "One of the Review Fields is empty. Please complete all sections.", Snackbar.LENGTH_LONG).show();
+                    return;
+                }
+
+                final int scoreDec = Integer.parseInt(score); // convert quantity to integer
+
+                final List<String> tags = Arrays.asList(tag.split(", "));
+
+                if (AddReviewFragment.this.listener != null) { // notify listener
+                    AddReviewFragment.this.listener.onAddReview(header, scoreDec, message, tags, AddReviewFragment.this);
+
+                    // clear fields to make them ready for the next item
+                    titleEditable.clear();
+                    bodyEditable.clear();
+                    scoreEditable.clear();
+                    tagsEditable.clear();
+
+                }
+            }
+        });
+
+
+        // attach click listener to done button
+        // we're using a lambda expression (i.e., an anonymous function) here, for conciseness
+        this.binding.createButton.setOnClickListener((v) -> {
+
+        });
+    }
+
     /**
      * Sets the listener object to be notified of events of interest originating in the user interface.
      *
@@ -69,6 +105,8 @@ public class AddReviewFragment extends Fragment implements AddReviewUI{
      */
     @Override
     public void setListener(final Listener listener) { this.listener = listener; }
+
+
 
     @Override
     public void updateCourseDisplay(Course course) {

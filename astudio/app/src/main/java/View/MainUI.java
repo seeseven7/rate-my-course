@@ -2,6 +2,7 @@ package View;
 
 
 import android.view.LayoutInflater;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -40,7 +41,7 @@ import edu.vassar.cmpu203.rate_my_course.databinding.ActivityMainBinding;
          * Replaces the contents of the screen's fragment container with the one passed in as an argument.
          *
          * @param frag The fragment to be displayed.
-
+        */
         public void displayFragment(@NonNull Fragment frag) {
             FragmentTransaction ftrans = this.fmanager.beginTransaction();
             ftrans.replace(this.binding.fragmentContainerView.getId(), frag);
@@ -51,8 +52,8 @@ import edu.vassar.cmpu203.rate_my_course.databinding.ActivityMainBinding;
          * Retrieve the graphical widget (android view) at the root of the screen hierarchy.
          *
          * @return the screen's root android view (widget)
-
+        */
         @NonNull
         public View getRootView() { return this.binding.getRoot(); }
-        */
+
     }

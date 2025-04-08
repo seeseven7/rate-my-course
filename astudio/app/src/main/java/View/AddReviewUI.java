@@ -19,7 +19,7 @@ public interface AddReviewUI {
          * @param tags the list of strings that represent each tag.
          */
 
-        void onAddReview(String header, int score, String message, List<String> tags);
+        void onAddReview(String header, int score, String message, List<String> tags, AddReviewUI ui);
     }
 
     /**
