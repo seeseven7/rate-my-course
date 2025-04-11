@@ -93,7 +93,7 @@ public class AddReviewFragment extends Fragment implements AddReviewUI{
 
         // attach click listener to done button
         // we're using a lambda expression (i.e., an anonymous function) here, for conciseness
-        this.binding.createButton.setOnClickListener((v) -> {
+        this.binding.cancelButton.setOnClickListener((v) -> {
 
         });
     }

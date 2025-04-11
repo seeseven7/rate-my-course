@@ -30,7 +30,7 @@ public interface AddReviewUI {
     void setListener(final Listener listener);
 
     /**
-     * Updates display to reflect contents of the sale passed as an argument.
+     * Updates display to reflect contents of the course passed as an argument.
      *
      * @param course the course information that is displayed
      */
