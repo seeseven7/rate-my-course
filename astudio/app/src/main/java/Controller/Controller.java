@@ -43,6 +43,14 @@ public class Controller extends AppCompatActivity implements AddReviewUI.Listene
         this.courses.put(art106.getKey(), art106);
     }
 
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        this.mainUI = new MainUI(this);
+
+        setContentView(this.mainUI.getRootView());
+    }
+
 
     // adds a new review to the current course and delegates review creation to addReview
     @Override

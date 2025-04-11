@@ -1,7 +1,10 @@
 <resources>
     <string name="app_name">rate-my-course</string>
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <string name="welcome_msg_txt">Welcome to Rate My Course!</string>
+    <string name="review_header">Please enter your Review Header.</string>
+    <string name="review_message">Please write your review.</string>
+    <string name="review_tags">Please enter up to 20 descriptive tags. Individual tags must be separated by ", ".</string>
+
 </resources>
