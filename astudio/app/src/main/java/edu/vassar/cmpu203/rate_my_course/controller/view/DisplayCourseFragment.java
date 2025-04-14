@@ -13,9 +13,12 @@ import java.io.Serializable;
 
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.databinding.FragmentDisplayCourseBinding;
+import edu.vassar.cmpu203.rate_my_course.databinding.FragmentDisplaySearchBinding;
 
 public class DisplayCourseFragment extends Fragment {
     private FragmentDisplayCourseBinding binding;
+
+    private DisplayCourseUI.Listener listener;
     private Course course;
 
     public static DisplayCourseFragment newInstance(Course course) {
@@ -35,13 +38,9 @@ public class DisplayCourseFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
         super.onViewCreated(view, savedInstanceState);
 
-        course = (Course) getArguments().getSerializable("course");
-
-        binding.courseName.setText(course.getTitle());
-        binding.courseCode.setText(course.getKey());
-        binding.professorName.setText(course.getInstructor());
-        binding.avgScore.setText(String.format("Avg: %.1f/10", course.getAvgScore()));
     }
+
 }

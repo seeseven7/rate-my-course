@@ -89,4 +89,10 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
     public void displayError(String message) {
         Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();
     }
+
+    // temporary, doesnt work rn
+    public void onCourseClickedExample(Course course) {
+        listener.onCourseClickedExample(course);
+    }
+
 }
