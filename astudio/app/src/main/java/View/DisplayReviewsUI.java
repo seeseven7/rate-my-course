@@ -36,7 +36,7 @@ public interface DisplayReviewsUI {
      *
      * @param listener the listener object.
      */
-    void setListener(final AddReviewUI.Listener listener);
+    void setListener(final DisplayReviewsUI.Listener listener);
 
     /**
      * Updates to display reviews for course

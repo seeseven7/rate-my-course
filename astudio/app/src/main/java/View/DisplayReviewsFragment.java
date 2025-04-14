@@ -25,10 +25,13 @@ import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.databinding.FragmentDisplayReviewsBinding;
 import edu.vassar.cmpu203.rate_my_course.databinding.ReviewsBinding;
 
+
 public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI{
 
+
     private FragmentDisplayReviewsBinding binding;
-    private DisplayReviewsUI.Listener listener;
+    private View.DisplayReviewsUI.Listener listener;
+    private final ReviewsAdapter reviewsAdapter = new ReviewsAdapter();
 
 
     public DisplayReviewsFragment() {
@@ -61,9 +64,13 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
         });
     }
 
+
     void onLikeReview(Course course, Review review){
 
     }
+
+
+
 
     void onFlagReview(Course course, Review review){
 
@@ -75,8 +82,8 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
      * @param listener the listener object.
      */
     @Override
-    public void setListener(AddReviewUI.Listener listener) {
-
+    public void setListener(final DisplayReviewsUI.Listener listener){
+        this.listener = listener;
     }
 
     /**
@@ -85,7 +92,7 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
      */
     @Override
     public void updateReviewDisplay(List<Review> reviews){
-
+        this.reviewsAdapter.updateData(reviews);
     }
     @Override
     public void displayReviewActions(Course course, Review review){
@@ -99,7 +106,7 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
      */
     private class ReviewsAdapter extends RecyclerView.Adapter<ReviewsAdapter.ViewHolder> {
 
-        List<Review> reviews = new LinkedList<>();
+        List<Review> listreviews = new LinkedList<>();
 
         /**
          * RecyclerView. Adapter Called when RecyclerView needs a new RecyclerView.ViewHolder
@@ -127,16 +134,16 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
          */
         @Override
         public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-            holder.bind(reviews.get(position));
+            holder.bind(listreviews.get(position));
         }
 
         /**
-         * Returns the total number of items in the data set held by the adapter.
+         * Returns the total number of reviews in the data set held by the adapter.
          *
-         * @return the total number of items in the data set held by the adapter.
+         * @return the total number of reviews in the data set held by the adapter.
          */
         @Override
-        public int getItemCount() { return reviews.size(); }
+        public int getItemCount() { return listreviews.size(); }
 
         /**
          * Notifies the adapter of changes in the data set to be displayed.
@@ -144,7 +151,7 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
          * @param review the reviews to be displayed.
          */
         public void updateData(@NonNull List<Review> review) {
-            this.reviews = review;
+            this.listreviews = review;
             this.notifyDataSetChanged();
         }
 

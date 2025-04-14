@@ -74,6 +74,7 @@
         app:layout_constraintVertical_bias="0.106">
 
         <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/reviewsRecView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_gravity="bottom">
