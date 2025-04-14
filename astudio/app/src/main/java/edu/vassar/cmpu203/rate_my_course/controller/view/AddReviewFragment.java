@@ -97,9 +97,4 @@ public class AddReviewFragment extends Fragment implements AddReviewUI{
     @Override
     public void setListener(final Listener listener) { this.listener = listener; }
 
-    // self-explanatory
-    @Override
-    public void updateCourseDisplay(Course course) {
-
-    }
 }

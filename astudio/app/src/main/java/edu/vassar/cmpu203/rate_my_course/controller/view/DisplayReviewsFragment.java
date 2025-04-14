@@ -59,17 +59,6 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
     }
 
 
-    void onLikeReview(Course course, Review review){
-
-    }
-
-
-
-
-    void onFlagReview(Course course, Review review){
-
-    }
-
     /**
      * Sets the listener object to be notified of events of interest originating in the user interface.
      *

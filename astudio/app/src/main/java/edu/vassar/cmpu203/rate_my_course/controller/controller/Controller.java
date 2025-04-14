@@ -12,6 +12,7 @@ import java.util.Map;
 
 import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
+import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayReviewsFragment;
@@ -104,7 +105,7 @@ public class Controller extends AppCompatActivity implements AddReviewUI.Listene
     public void onAddReview(String header, int score, String message, List<String> tags, AddReviewUI ui) {
         if (currCourse != null) {
             currCourse.addReview(header, score, message, tags);
-            ui.updateCourseDisplay(currCourse);
+            onGoBackFromAddReview();
         }
     }
 
@@ -115,5 +116,19 @@ public class Controller extends AppCompatActivity implements AddReviewUI.Listene
         this.mainUI.displayFragment(drfrag);
     }
 
+    public void onLikeReview(Course course, Review review){
 
+    }
+
+
+    public void onFlagReview(Course course, Review review){
+
+    }
+
+    public void onGoToReviewCreate(){
+
+    }
+    public void onReturnToMenu(){
+
+    }
 }

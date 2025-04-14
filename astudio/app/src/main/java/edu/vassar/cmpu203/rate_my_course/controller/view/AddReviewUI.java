@@ -30,11 +30,4 @@ public interface AddReviewUI {
      */
     void setListener(final AddReviewUI.Listener listener);
 
-    /**
-     * Updates display to reflect contents of the course passed as an argument.
-     *
-     * @param course the course information that is displayed
-     */
-    void updateCourseDisplay(Course course);
-
 }
