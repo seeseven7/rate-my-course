@@ -7,8 +7,10 @@ public interface DisplaySearchUI {
     interface Listener {
         void onSearchByCourseCode(String courseCode);
         void onSearchByDepartment(String department);
+        void onCourseClickedExample(Course course);
     }
 
     void displaySearchResults(List<Course> results);
+
     void displayError(String message);
 }
