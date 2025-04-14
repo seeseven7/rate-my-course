@@ -30,7 +30,7 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
 
 
     private FragmentDisplayReviewsBinding binding;
-    private View.AddReviewUI.Listener listener;
+    private View.DisplayReviewsUI.Listener listener;
     private final ReviewsAdapter reviewsAdapter = new ReviewsAdapter();
 
 
@@ -82,7 +82,7 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
      * @param listener the listener object.
      */
     @Override
-    public void setListener(final AddReviewUI.Listener listener){
+    public void setListener(final DisplayReviewsUI.Listener listener){
         this.listener = listener;
     }
 
