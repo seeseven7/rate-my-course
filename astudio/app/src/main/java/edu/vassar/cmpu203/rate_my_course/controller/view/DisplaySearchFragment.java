@@ -1,15 +1,21 @@
 package edu.vassar.cmpu203.rate_my_course.controller.view;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import edu.vassar.cmpu203.rate_my_course.controller.controller.Controller;
@@ -19,6 +25,8 @@ import edu.vassar.cmpu203.rate_my_course.databinding.FragmentDisplaySearchBindin
 public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
     private FragmentDisplaySearchBinding binding;
     private Listener listener;
+    private AutoCompleteTextView departmentSearch;
+    private List<String> departments;
 
     // on create view for the fragment
     @Override
