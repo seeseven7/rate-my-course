@@ -20,6 +20,7 @@ public interface AddReviewUI {
          */
 
         void onAddReview(String header, int score, String message, List<String> tags, AddReviewUI ui);
+        void onGoBackFromAddReview();
     }
 
     /**

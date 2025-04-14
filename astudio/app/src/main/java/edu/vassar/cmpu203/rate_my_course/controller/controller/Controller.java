@@ -14,6 +14,8 @@ import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseFragment;
+import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayReviewsFragment;
+import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayReviewsUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.MainUI;
@@ -106,6 +108,12 @@ public class Controller extends AppCompatActivity implements AddReviewUI.Listene
         }
     }
 
+    @Override
+    public void onGoBackFromAddReview() {
+        DisplayReviewsFragment drfrag = new DisplayReviewsFragment();
+        drfrag.setListener((DisplayReviewsUI.Listener) this);
+        this.mainUI.displayFragment(drfrag);
+    }
 
 
 }
