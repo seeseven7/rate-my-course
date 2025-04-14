@@ -25,13 +25,10 @@ import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.databinding.FragmentDisplayReviewsBinding;
 import edu.vassar.cmpu203.rate_my_course.databinding.ReviewsBinding;
 
-
 public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI{
 
-
     private FragmentDisplayReviewsBinding binding;
-    private View.AddReviewUI.Listener listener;
-    private final ReviewsAdapter reviews = new ReviewsAdapter();
+    private DisplayReviewsUI.Listener listener;
 
 
     public DisplayReviewsFragment() {
@@ -64,13 +61,9 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
         });
     }
 
-
     void onLikeReview(Course course, Review review){
 
     }
-
-
-
 
     void onFlagReview(Course course, Review review){
 
@@ -81,8 +74,9 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
      *
      * @param listener the listener object.
      */
+
     @Override
-    public void setListener(final AddReviewUI.Listener listener){
+    public void setListener(AddReviewUI.Listener listener) {
 
     }
 

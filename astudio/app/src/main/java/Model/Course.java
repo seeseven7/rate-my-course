@@ -37,6 +37,18 @@ public class Course {
     // returns the list of reviews for the course
     public List<Review> getReviews() { return this.reviews; }
 
+    public String getTitle() {
+        return this.title;
+    }
+
+    public String getInstructor() {
+        return this.instructor;
+    }
+
+    public float getAvgScore() {
+        return this.avgScore;
+    }
+
     // updates the Average Score attribute of the course
     public void setAvgScore (){
         double total = 0;

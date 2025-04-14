@@ -27,7 +27,7 @@ public interface AddReviewUI {
      *
      * @param listener the listener object.
      */
-    void setListener(final Listener listener);
+    void setListener(final AddReviewUI.Listener listener);
 
     /**
      * Updates display to reflect contents of the course passed as an argument.

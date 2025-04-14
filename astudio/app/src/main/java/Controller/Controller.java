@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -51,6 +52,25 @@ public class Controller extends AppCompatActivity implements AddReviewUI.Listene
         setContentView(this.mainUI.getRootView());
     }
 
+    public List<Course> searchByCourseCode(String courseCode) {
+        List<Course> results = new ArrayList<>();
+        Course course = courses.get(courseCode);
+        if (course != null) {
+            results.add(course);
+        }
+        return results;
+    }
+
+    public List<Course> searchByDepartment(String department) {
+        List<Course> results = new ArrayList<>();
+        for (Course course : courses.values()) {
+            if (course.department.equalsIgnoreCase(department)) {
+                results.add(course);
+            }
+        }
+        return results;
+    }
+
 
     // adds a new review to the current course and delegates review creation to addReview
     @Override
@@ -60,5 +80,7 @@ public class Controller extends AppCompatActivity implements AddReviewUI.Listene
             ui.updateCourseDisplay(currCourse);
         }
     }
+
+
 
 }

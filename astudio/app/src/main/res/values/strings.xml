@@ -6,5 +6,7 @@
     <string name="review_header">Please enter your Review Header.</string>
     <string name="review_message">Please write your review.</string>
     <string name="review_tags">Please enter up to 20 descriptive tags. Individual tags must be separated by ", ".</string>
+    <string name="delete">Delete</string>
+
 
 </resources>
