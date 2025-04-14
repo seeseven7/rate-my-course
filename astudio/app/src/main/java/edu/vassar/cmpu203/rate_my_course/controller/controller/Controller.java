@@ -12,6 +12,7 @@ import java.util.Map;
 
 import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
+import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchFragment;
@@ -60,21 +61,17 @@ public class Controller extends AppCompatActivity implements AddReviewUI.Listene
         return getSupportFragmentManager().findFragmentById(R.id.fragmentContainerView);
     }
 
+    // initializes first screen when opening app!
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         this.mainUI = new MainUI(this);
 
+        AddReviewFragment fragment = new AddReviewFragment();
+        fragment.setListener(this);
+        mainUI.displayFragment(fragment);
+
         setContentView(this.mainUI.getRootView());
-
-        if (savedInstanceState == null) {
-            DisplaySearchFragment searchFragment = new DisplaySearchFragment();
-            searchFragment.setListener((DisplaySearchUI.Listener) this);
-            getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.fragmentContainerView, searchFragment)
-                    .commit();
-        }
-
     }
 
     public List<Course> searchByCourseCode(String courseCode) {
