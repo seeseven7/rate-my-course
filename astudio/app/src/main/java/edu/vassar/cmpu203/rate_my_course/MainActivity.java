@@ -9,9 +9,15 @@ import java.util.List;
 
 import Controller.Controller;
 import Model.Course;
+import View.AddReviewFragment;
+import View.AddReviewUI;
 import View.DisplayCourseFragment;
+import View.DisplayCourseUI;
+import View.DisplayReviewsFragment;
+import View.DisplayReviewsUI;
 import View.DisplaySearchFragment;
 import View.DisplaySearchUI;
+import View.MainUI;
 
 public class MainActivity extends AppCompatActivity implements DisplaySearchUI.Listener {
     private Controller controller;

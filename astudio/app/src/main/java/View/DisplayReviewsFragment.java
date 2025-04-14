@@ -74,7 +74,6 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
      *
      * @param listener the listener object.
      */
-
     @Override
     public void setListener(AddReviewUI.Listener listener) {
 

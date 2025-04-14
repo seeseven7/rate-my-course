@@ -26,14 +26,10 @@ public class AddReviewFragment extends Fragment implements AddReviewUI{
     private FragmentAddReviewBinding binding;
     private Listener listener;
 
-
-
-
+    //
     public AddReviewFragment() {
         // Required empty public constructor
     }
-
-
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -98,19 +94,13 @@ public class AddReviewFragment extends Fragment implements AddReviewUI{
         });
     }
 
-    /**
-     * Sets the listener object to be notified of events of interest originating in the user interface.
-     *
-     * @param listener the listener object.
-     */
+    // sets listener for fragment
     @Override
     public void setListener(final Listener listener) { this.listener = listener; }
 
-
-
+    // self-explanatory
     @Override
     public void updateCourseDisplay(Course course) {
 
     }
-
 }
