@@ -1,4 +1,4 @@
-package View;
+package edu.vassar.cmpu203.rate_my_course.controller.view;
 
 import android.os.Bundle;
 
@@ -16,8 +16,7 @@ import com.google.android.material.snackbar.Snackbar;
 import java.util.Arrays;
 import java.util.List;
 
-import Model.Course;
-import edu.vassar.cmpu203.rate_my_course.R;
+import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.databinding.FragmentAddReviewBinding;
 
 

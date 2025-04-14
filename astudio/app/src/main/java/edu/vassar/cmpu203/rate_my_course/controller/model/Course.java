@@ -1,4 +1,4 @@
-package Model;
+package edu.vassar.cmpu203.rate_my_course.controller.model;
 
 import java.util.ArrayList;
 import java.util.List;

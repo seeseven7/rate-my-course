@@ -1,4 +1,4 @@
-package View;
+package edu.vassar.cmpu203.rate_my_course.controller.view;
 
 
 import android.view.LayoutInflater;

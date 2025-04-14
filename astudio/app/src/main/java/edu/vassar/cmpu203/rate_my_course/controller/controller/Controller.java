@@ -1,19 +1,22 @@
-package Controller;
+package edu.vassar.cmpu203.rate_my_course.controller.controller;
 
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import Model.Review;
-import Model.Course;
-import View.AddReviewUI;
-import View.MainUI;
+import edu.vassar.cmpu203.rate_my_course.R;
+import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
+import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewUI;
+import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseFragment;
+import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchFragment;
+import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchUI;
+import edu.vassar.cmpu203.rate_my_course.controller.view.MainUI;
 
 public class Controller extends AppCompatActivity implements AddReviewUI.Listener{
 
@@ -44,12 +47,34 @@ public class Controller extends AppCompatActivity implements AddReviewUI.Listene
         this.courses.put(art106.getKey(), art106);
     }
 
+
+    public void navigateToCourseDetails(Course course) {
+        DisplayCourseFragment fragment = DisplayCourseFragment.newInstance(course);
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragmentContainerView, fragment)
+                .addToBackStack(null)
+                .commit();
+    }
+
+    private Fragment getCurrentFragment() {
+        return getSupportFragmentManager().findFragmentById(R.id.fragmentContainerView);
+    }
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         this.mainUI = new MainUI(this);
 
         setContentView(this.mainUI.getRootView());
+
+        if (savedInstanceState == null) {
+            DisplaySearchFragment searchFragment = new DisplaySearchFragment();
+            searchFragment.setListener((DisplaySearchUI.Listener) this);
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragmentContainerView, searchFragment)
+                    .commit();
+        }
+
     }
 
     public List<Course> searchByCourseCode(String courseCode) {

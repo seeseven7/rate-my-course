@@ -5,7 +5,7 @@ xmlns:tools="http://schemas.android.com/tools"
 android:id="@+id/main"
 android:layout_width="match_parent"
 android:layout_height="match_parent"
-tools:context=".MainActivity">
+tools:context=".controller.controller.Controller">
 
 <TextView
     android:id="@+id/welcomeTitle"
@@ -19,7 +19,7 @@ tools:context=".MainActivity">
 
 <androidx.fragment.app.FragmentContainerView
     android:id="@+id/fragmentContainerView"
-    android:name="View.AddReviewFragment"
+    android:name="edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewFragment"
     android:layout_width="0dp"
     android:layout_height="0dp"
     android:layout_marginTop="12dp"

@@ -1,4 +1,4 @@
-package View;
+package edu.vassar.cmpu203.rate_my_course.controller.view;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -12,8 +12,8 @@ import androidx.fragment.app.Fragment;
 
 import java.util.List;
 
-import Model.Course;
-import edu.vassar.cmpu203.rate_my_course.MainActivity;
+import edu.vassar.cmpu203.rate_my_course.controller.controller.Controller;
+import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.databinding.FragmentDisplaySearchBinding;
 
 public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
@@ -73,7 +73,7 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
         } else {
             // For now, just show first result - we'll implement proper listing later
             Course course = results.get(0);
-            ((MainActivity)requireActivity()).navigateToCourseDetails(course);
+            ((Controller)requireActivity()).navigateToCourseDetails(course);
         }
     }
 

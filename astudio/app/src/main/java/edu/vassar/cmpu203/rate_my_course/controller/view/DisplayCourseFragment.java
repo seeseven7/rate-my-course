@@ -1,4 +1,4 @@
-package View;
+package edu.vassar.cmpu203.rate_my_course.controller.view;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -11,8 +11,7 @@ import androidx.fragment.app.Fragment;
 
 import java.io.Serializable;
 
-import Model.Course;
-import edu.vassar.cmpu203.rate_my_course.R;
+import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.databinding.FragmentDisplayCourseBinding;
 
 public class DisplayCourseFragment extends Fragment {

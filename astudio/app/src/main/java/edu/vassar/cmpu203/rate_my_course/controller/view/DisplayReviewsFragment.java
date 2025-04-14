@@ -1,27 +1,21 @@
-package View;
+package edu.vassar.cmpu203.rate_my_course.controller.view;
 
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.text.Editable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.google.android.material.snackbar.Snackbar;
-
-import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
-import Model.Course;
-import Model.Review;
-import edu.vassar.cmpu203.rate_my_course.R;
+import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
+import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.databinding.FragmentDisplayReviewsBinding;
 import edu.vassar.cmpu203.rate_my_course.databinding.ReviewsBinding;
 
@@ -30,7 +24,7 @@ public class DisplayReviewsFragment extends Fragment implements DisplayReviewsUI
 
 
     private FragmentDisplayReviewsBinding binding;
-    private View.DisplayReviewsUI.Listener listener;
+    private DisplayReviewsUI.Listener listener;
     private final ReviewsAdapter reviewsAdapter = new ReviewsAdapter();
 
 

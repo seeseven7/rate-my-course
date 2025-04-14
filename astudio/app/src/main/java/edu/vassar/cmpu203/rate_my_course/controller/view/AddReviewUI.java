@@ -1,8 +1,8 @@
-package View;
+package edu.vassar.cmpu203.rate_my_course.controller.view;
 
 import java.util.List;
 
-import Model.Course;
+import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 
 public interface AddReviewUI {
     /**
