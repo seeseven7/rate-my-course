@@ -7,6 +7,7 @@ public interface DisplaySearchUI {
     interface Listener {
         void onSearchByCourseCode(String courseCode);
         void onSearchByDepartment(String department);
+        void onSearchByDepartmentAndNumber(String deptAndNumber);
         void onCourseClickedExample(Course course);
     }
 
