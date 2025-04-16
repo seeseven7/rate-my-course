@@ -29,6 +29,9 @@ public interface DisplayReviewsUI {
          */
 
         void onFlagReview(Course course, Review review);
+
+        void onGoToReviewCreate();
+        void onReturnToMenu();
     }
 
     /**
