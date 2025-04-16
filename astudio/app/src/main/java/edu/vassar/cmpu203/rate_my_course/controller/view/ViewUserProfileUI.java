@@ -2,6 +2,8 @@ package edu.vassar.cmpu203.rate_my_course.controller.view;
 
 import androidx.fragment.app.Fragment;
 
+import java.util.List;
+
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 
@@ -23,4 +25,6 @@ public interface ViewUserProfileUI {
      * @param listener the listener object.
      */
     void setListener(final ViewUserProfileUI.Listener listener);
+
+    void updateUserReviews(List<Review> reviews);
 }
