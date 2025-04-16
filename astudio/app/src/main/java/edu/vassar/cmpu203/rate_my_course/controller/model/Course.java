@@ -1,9 +1,10 @@
 package edu.vassar.cmpu203.rate_my_course.controller.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Course {
+public class Course implements Serializable {
     public String department;
     public String courseCode;
     public String title;

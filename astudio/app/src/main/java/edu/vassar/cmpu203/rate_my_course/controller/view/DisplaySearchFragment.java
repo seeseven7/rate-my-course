@@ -6,12 +6,7 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.EditorInfo;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.AutoCompleteTextView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,11 +16,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.snackbar.Snackbar;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import edu.vassar.cmpu203.rate_my_course.R;
-import edu.vassar.cmpu203.rate_my_course.controller.controller.Controller;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.databinding.FragmentDisplaySearchBinding;
 
@@ -33,7 +26,6 @@ import edu.vassar.cmpu203.rate_my_course.databinding.FragmentDisplaySearchBindin
 public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
     private FragmentDisplaySearchBinding binding;
     private Listener listener;
-    private final SearchResultsAdapter searchResultsAdapter = new SearchResultsAdapter(new ArrayList<>());
 
     // called when it's time to create the view
     @Override
@@ -62,7 +54,7 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
                 if (query.length() >= 3) { // Only search after 3+ characters
                     performSmartSearch();
                 } else {
-                    // Clear results when query is too short
+                    // clear results when query is too short
                     binding.searchResultsRecyclerView.setVisibility(View.GONE);
                 }
             }
@@ -108,8 +100,10 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
         private final List<Course> courses;
         private OnCourseClickListener listener;
 
-        public SearchResultsAdapter(List<Course> courses) {
+        // update constructor to accept listener
+        public SearchResultsAdapter(List<Course> courses, OnCourseClickListener listener) {
             this.courses = courses;
+            this.listener = listener;
         }
 
         public void setOnCourseClickListener(OnCourseClickListener listener) {
@@ -146,6 +140,13 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
                 courseCodeText = itemView.findViewById(R.id.courseCodeText);
                 courseTitleText = itemView.findViewById(R.id.courseTitleText);
                 instructorText = itemView.findViewById(R.id.instructorText);
+
+                itemView.setOnClickListener(v -> {
+                    int position = getAdapterPosition();
+                    if (position != RecyclerView.NO_POSITION && listener != null) {
+                        listener.onCourseClick(courses.get(position));
+                    }
+                });
             }
 
             public void bind(Course course) {
@@ -159,17 +160,16 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
     // display the results of the search
     @Override
     public void displaySearchResults(List<Course> results) {
-        if (results == null || results.isEmpty()) {
-            binding.searchResultsRecyclerView.setVisibility(View.GONE);
-            // only show error if there was actually a search
-            if (!binding.courseCodeSearch.getText().toString().trim().isEmpty()) {
-                displayError("No courses found matching your search");
-            }
+        if (results.isEmpty()) {
+            displayError("No courses found");
         } else {
-            SearchResultsAdapter adapter = new SearchResultsAdapter(results);
-            adapter.setOnCourseClickListener(course -> listener.onCourseClickedExample(course));
+            SearchResultsAdapter adapter = new SearchResultsAdapter(results, course -> {
+                // This connects to the Controller
+                if (listener != null) {
+                    listener.onCourseClickedExample(course);
+                }
+            });
             binding.searchResultsRecyclerView.setAdapter(adapter);
-            binding.searchResultsRecyclerView.setVisibility(View.VISIBLE);
         }
     }
 

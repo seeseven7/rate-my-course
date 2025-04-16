@@ -1,14 +1,15 @@
 package edu.vassar.cmpu203.rate_my_course.controller.model;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class Review {
-    String header;
-    int score;
-    int likes;
+public class Review implements Serializable {
+    public String header;
+    public int score;
+    public int likes;
     boolean flagged;
-    String message;
-    List<String> tags;
+    public String message;
+    public List<String> tags;
 
     public Review(String header, int score, String message, List<String> tags) {
         this.likes = 0;

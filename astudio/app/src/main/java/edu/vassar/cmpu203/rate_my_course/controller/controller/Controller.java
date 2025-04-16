@@ -12,18 +12,14 @@ import java.util.Map;
 
 import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
-import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewFragment;
-import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseFragment;
-import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayReviewsFragment;
-import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayReviewsUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.MainUI;
 
 public class Controller extends AppCompatActivity implements DisplaySearchUI.Listener {
 
-    private MainUI mainUI;
+    public MainUI mainUI;
     private final Map<String, Course> courses;
     private Course currCourse;
 
@@ -71,38 +67,6 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         this.courses.put(art106.getKey(), art106);
     }
 
-
-    public void navigateToCourseDetails(Course course) {
-        DisplayCourseFragment fragment = DisplayCourseFragment.newInstance(course);
-        getSupportFragmentManager().beginTransaction()
-                .replace(R.id.fragmentContainerView, fragment)
-                .addToBackStack(null)
-                .commit();
-    }
-
-    private Fragment getCurrentFragment() {
-        return getSupportFragmentManager().findFragmentById(R.id.fragmentContainerView);
-    }
-
-    public List<Course> searchByCourseCode(String courseCode) {
-        List<Course> results = new ArrayList<>();
-        Course course = courses.get(courseCode);
-        if (course != null) {
-            results.add(course);
-        }
-        return results;
-    }
-
-    public List<Course> searchByDepartment(String department) {
-        List<Course> results = new ArrayList<>();
-        for (Course course : courses.values()) {
-            if (course.department.equalsIgnoreCase(department)) {
-                results.add(course);
-            }
-        }
-        return results;
-    }
-
 /*
     // adds a new review to the current course and delegates review creation to addReview
     @Override
@@ -124,12 +88,38 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
 
     @Override
     public void onSearchByCourseCode(String courseCode) {
-        Course course = courses.get(courseCode);
-        if (course != null) {
+        // normalize input (remove spaces, ensure proper format)
+        String normalizedCode = courseCode.trim().toUpperCase();
+
+        // check if code exists in courses map
+        if (courses.containsKey(normalizedCode)) {
+            Course course = courses.get(normalizedCode);
             navigateToCourseDetails(course);
         } else {
-            ((DisplaySearchFragment)getCurrentFragment()).displayError("Course not found");
+            // show error in fragment
+            runOnUiThread(() -> {
+                Fragment current = getCurrentFragment();
+                if (current instanceof DisplaySearchUI) {
+                    ((DisplaySearchUI) current).displayError("Course not found: " + normalizedCode);
+                }
+            });
         }
+    }
+
+    private Fragment getCurrentFragment() {
+        return getSupportFragmentManager().findFragmentById(R.id.fragmentContainerView);
+    }
+
+    // helper method
+    public void navigateToCourseDetails(Course course) {
+        this.currCourse = course; // keep reference in controller
+
+        DisplayCourseFragment fragment = new DisplayCourseFragment();
+        Bundle args = new Bundle();
+        args.putString("courseKey", course.getKey());
+        fragment.setArguments(args);
+
+        mainUI.displayFragment(fragment);
     }
 
     @Override
@@ -145,23 +135,43 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
 
     @Override
     public void onSearchByDepartmentAndNumber(String deptAndNumber) {
-        String[] parts = deptAndNumber.split("-");
-        String dept = parts[0];
-        String number = parts[1];
+        try {
+            String[] parts = deptAndNumber.split("-");
+            String dept = parts[0];
+            String number = parts[1];
 
-        List<Course> results = new ArrayList<>();
-        for (Course course : courses.values()) {
-            if (course.department.equalsIgnoreCase(dept) &&
-                    course.courseCode.startsWith(number + "-")) {
-                results.add(course);
+            List<Course> results = new ArrayList<>();
+            for (Course course : courses.values()) {
+                if (course.department.equalsIgnoreCase(dept) &&
+                        course.courseCode.startsWith(number + "-")) {
+                    results.add(course);
+                }
             }
+
+            runOnUiThread(() -> {
+                Fragment current = getCurrentFragment();
+                if (current instanceof DisplaySearchUI) {
+                    ((DisplaySearchUI) current).displaySearchResults(results);
+                }
+            });
+        } catch (Exception e) {
+            runOnUiThread(() -> {
+                Fragment current = getCurrentFragment();
+                if (current instanceof DisplaySearchUI) {
+                    ((DisplaySearchUI) current).displayError("Invalid department/number format");
+                }
+            });
         }
-        ((DisplaySearchFragment)getCurrentFragment()).displaySearchResults(results);
     }
 
+    // name kinda just stuck around
     @Override
     public void onCourseClickedExample(Course course) {
-        // just needs to be here, im not sure why I built my methods with it it kinda just had to be in
-        // I feel like this method is my guy and has really been through everything with me
+        this.currCourse = course;
+        DisplayCourseFragment fragment = new DisplayCourseFragment();
+        Bundle args = new Bundle();
+        args.putSerializable("course", course);
+        fragment.setArguments(args);
+        mainUI.displayFragment(fragment);
     }
 }
