@@ -4,29 +4,81 @@ import java.util.List;
 
 public class User {
     public String username;
+    public String password;
     private String school;
     List<Review> userReviews;
 
 
 
-    public User(String name, String schoolName){
+    public User(String name, String word, String schoolName){
         this.username = name;
+        this.password = word;
         this.school = schoolName;
     }
 
 
-    // creates a Review object from the provided header, message, and tags
+    /**
+     * creates a Review object from the provided header, score, message, and tags
+     *
+     * @param header string representing review title
+     * @param score int representing score given to course
+     * @param message string representing body of review
+     * @param tags list of strings representing tags
+     */
     public void addUserReview(String header, int score, String message, List<String> tags) {
         Review review = new Review(header, score, message, tags);
         this.userReviews.add(review);
     }
 
+    /**
+     * Retrieves username of user
+     *
+     * @return string representing username of user
+     */
     public String getUsername(){ return "Username: " + this.username;}
+
+    /**
+     * Sets username for user
+     *
+     * @param newName pass in new username and updates user one
+     * @return returns the new username
+     */
     public String setUsername(String newName) {
         this.username = newName;
         return "Username: " + username;
     }
+
+    /**
+     * Retrieves the password for the user
+     *
+     * @return
+     */
+    public String getPassword(){ return "Password: " + this.password;}
+
+    /**
+     * Updates the password of user
+     *
+     * @param newPassword new password
+     * @return returns new password
+     */
+    public String setPassword(String newPassword) {
+        this.password = newPassword;
+        return "Password: " + password;
+    }
+
+    /**
+     * Retrieves school for user
+     *
+     * @return
+     */
     public String getSchool(){ return "School: " + this.school;}
+
+    /**
+     * Updates school information
+     *
+     * @param newSchool new school
+     * @return returns new school
+     */
     public String setSchool(String newSchool){
         this.school = newSchool;
         return "Username: " + school;

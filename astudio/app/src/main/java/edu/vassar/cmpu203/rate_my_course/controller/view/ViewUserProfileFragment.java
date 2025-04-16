@@ -1,0 +1,132 @@
+package edu.vassar.cmpu203.rate_my_course.controller.view;
+
+import android.os.Bundle;
+
+import androidx.annotation.NonNull;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.RecyclerView;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import java.util.LinkedList;
+import java.util.List;
+
+import edu.vassar.cmpu203.rate_my_course.R;
+import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
+import edu.vassar.cmpu203.rate_my_course.databinding.FragmentViewUserProfileBinding;
+import edu.vassar.cmpu203.rate_my_course.databinding.ReviewsBinding;
+
+
+public class ViewUserProfileFragment extends Fragment implements ViewUserProfileUI {
+
+    private FragmentViewUserProfileBinding binding;
+    private ViewUserProfileUI.Listener listener;
+    private final ViewUserProfileFragment.UserReviewsAdapter UserReviewsAdapter = new UserReviewsAdapter();
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+        return inflater.inflate(R.layout.fragment_view_user_profile, container, false);
+    }
+
+    @Override
+    public void setListener(Listener listener) {
+
+    }
+
+    /**
+     * Provides a conversion between a list of reviews and the graphical views that
+     * represent them in the recycler view.
+     */
+    private class UserReviewsAdapter extends RecyclerView.Adapter<ViewUserProfileFragment.UserReviewsAdapter.ViewHolder> {
+
+        List<Review> listreviews = new LinkedList<>();
+
+        /**
+         * RecyclerView. Adapter Called when RecyclerView needs a new RecyclerView.ViewHolder
+         * of the given type to represent an item.
+         *
+         * @param parent The ViewGroup into which the new View will be added after it is bound to
+         *               an adapter position.
+         * @param viewType The view type of the new View.
+         *
+         * @return the created view holder
+         */
+        @NonNull
+        @Override
+        public ViewUserProfileFragment.UserReviewsAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            ReviewsBinding binding = ReviewsBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
+            return new ViewHolder(binding);
+        }
+
+        /**
+         * Called by RecyclerView to display the data at the specified position.
+         *
+         * @param holder The ViewHolder which should be updated to represent the contents of the
+         *        item at the given position in the data set.
+         * @param position The position of the item within the adapter's data set.
+         */
+        @Override
+        public void onBindViewHolder(@NonNull ViewUserProfileFragment.UserReviewsAdapter.ViewHolder holder, int position) {
+            holder.bind(listreviews.get(position));
+        }
+
+        /**
+         * Returns the total number of reviews in the data set held by the adapter.
+         *
+         * @return the total number of reviews in the data set held by the adapter.
+         */
+        @Override
+        public int getItemCount() { return listreviews.size(); }
+
+        /**
+         * Notifies the adapter of changes in the data set to be displayed.
+         *
+         * @param review the reviews to be displayed.
+         */
+        public void updateData(@NonNull List<Review> review) {
+            this.listreviews = review;
+            this.notifyDataSetChanged();
+        }
+
+        /**
+         * Represents a reusable recycler view item and associated metadata.
+         */
+        private class ViewHolder extends RecyclerView.ViewHolder {
+            private final ReviewsBinding binding;
+
+            /**
+             * Constructor method.
+             *
+             * @param binding the view binding featuring the graphical views to be associated with the holder.
+             */
+            public ViewHolder(@NonNull final ReviewsBinding binding) {
+                super(binding.getRoot());
+                this.binding = binding;
+
+                /**
+                 this.binding.imageButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                int pos = getAdapterPosition();
+                AddItemsFragment.this.listener.onDeleteItem(pos, AddItemsFragment.this);
+                }
+                });
+                 */
+            }
+
+            /**
+             * Associates the view holder with a specific line item, passed in as an argument,
+             * making it ready to display.
+             *
+             * @param review the line item to bind the view holder to.
+             */
+            public void bind(Review review) {
+                this.binding.reviewText.setText(review.toString());
+            }
+        }
+    }
+}
