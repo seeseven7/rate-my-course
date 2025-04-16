@@ -26,10 +26,10 @@
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.493"
+                app:layout_constraintHorizontal_bias="0.326"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.125" />
+                app:layout_constraintVertical_bias="0.024" />
 
             <TextView
                 android:id="@+id/searchHeader"
@@ -40,77 +40,50 @@
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.092"
+                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.342" />
+                app:layout_constraintVertical_bias="0.116" />
 
             <TextView
                 android:id="@+id/courseCodeSearchHeader"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Search by Course Code"
+                android:text="Search by Course Code or Department:"
                 android:textSize="20dp"
                 android:textStyle="italic"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.076"
+                app:layout_constraintHorizontal_bias="0.005"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/searchHeader"
-                app:layout_constraintVertical_bias="0.133" />
+                app:layout_constraintVertical_bias="0.032" />
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/courseCodeSearch"
-                android:layout_width="300dp"
+                android:layout_width="350dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:hint="Enter Course Code"
+                android:hint="e.g. CMPU or CMPU-240-51"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.144"
+                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/courseCodeSearchHeader"
-                app:layout_constraintVertical_bias="0.0" />
+                app:layout_constraintVertical_bias="0.006" />
 
-            <TextView
-                android:id="@+id/departmentSearchHeader"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Search by Department"
-                android:textSize="20dp"
-                android:textStyle="italic"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/searchResultsRecyclerView"
+                android:layout_width="379dp"
+                android:layout_height="457dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.073"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/searchHeader"
-                app:layout_constraintVertical_bias="0.446" />
-
-            <AutoCompleteTextView
-                android:id="@+id/departmentSearch"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:completionThreshold="1"
-                android:hint="Enter Department (e.g., CMPU)"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.102"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/departmentSearchHeader"
-                app:layout_constraintVertical_bias="0.0" />
-
-            <Button
-                android:id="@+id/tempButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="CMPU-240-52"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.466"
+                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.918" />
+                app:layout_constraintVertical_bias="1.0">
+
+            </androidx.recyclerview.widget.RecyclerView>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>

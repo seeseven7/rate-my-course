@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Course {
     public String department;
-    String courseCode;
+    public String courseCode;
     public String title;
     String days;
     String time;

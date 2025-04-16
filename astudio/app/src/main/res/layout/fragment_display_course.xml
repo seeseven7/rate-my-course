@@ -45,7 +45,7 @@
                     app:layout_constraintHorizontal_bias="0.078"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0.239" />
+                    app:layout_constraintVertical_bias="0.063" />
 
                 <TextView
                     android:id="@+id/courseCode"
@@ -89,31 +89,42 @@
                     app:layout_constraintTop_toBottomOf="@+id/professorName"
                     app:layout_constraintVertical_bias="0.013" />
 
-                <Button
-                    android:id="@+id/button"
-                    android:layout_width="170dp"
-                    android:layout_height="wrap_content"
-                    android:text="Create Review"
-                    android:gravity="center"
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/reviewsRecyclerView"
+                    android:layout_width="405dp"
+                    android:layout_height="458dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.066"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0.499" />
+                    app:layout_constraintVertical_bias="0.701" />
 
                 <Button
-                    android:id="@+id/button2"
+                    android:id="@+id/createReviewButton"
                     android:layout_width="170dp"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="Display Reviews"
+                    android:text="Create Review"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.85"
+                    app:layout_constraintHorizontal_bias="0.851"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0.499" />
+                    app:layout_constraintVertical_bias="0.976" />
+
+                <Button
+                    android:id="@+id/backToSearchButton"
+                    android:layout_width="170dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Create Review"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.129"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.976" />
+
             </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
     </ScrollView>
