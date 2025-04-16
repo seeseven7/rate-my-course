@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Course implements Serializable {
+    private static final long serialVersionUID = 1L;
     public String department;
     public String courseCode;
     public String title;

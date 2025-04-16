@@ -56,7 +56,7 @@ public class DisplayCourseFragment extends Fragment {
 
         class ViewHolder extends RecyclerView.ViewHolder {
             private final TextView reviewHeader;
-            private final TextView reviewScore; // Changed from RatingBar
+            private final TextView reviewScore;
             private final TextView reviewBody;
             private final TextView reviewTags;
             private final TextView reviewLikes;
@@ -72,7 +72,7 @@ public class DisplayCourseFragment extends Fragment {
 
             public void bind(Review review) {
                 reviewHeader.setText(review.header);
-                reviewScore.setText("Score: " + review.score + "/10"); // Score display
+                reviewScore.setText("Score: " + review.score + "/10");
                 reviewBody.setText(review.message);
                 reviewTags.setText("Tags: " + String.join(", ", review.tags));
                 reviewLikes.setText(review.likes + " likes");
@@ -129,7 +129,7 @@ public class DisplayCourseFragment extends Fragment {
                 }
         );
 
-        // Set up manual back button click
+        // WIP, supposed to return to search screen
         binding.backToSearchButton.setOnClickListener(v -> returnToSearch());
 
         // update average score display
@@ -148,8 +148,8 @@ public class DisplayCourseFragment extends Fragment {
         binding.avgScore.setText(avgText);
     }
 
+    // WIP, helper method to return to search display fragment
     private void returnToSearch() {
         requireActivity().getSupportFragmentManager().popBackStack();
     }
-
 }

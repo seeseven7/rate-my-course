@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.List;
 
 public class Review implements Serializable {
+    private static final long serialVersionUID = 1L;
     public String header;
     public int score;
     public int likes;

@@ -48,10 +48,11 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
 
+            // only called after 3 chars are inputted
             @Override
             public void afterTextChanged(Editable s) {
                 String query = s.toString().trim();
-                if (query.length() >= 3) { // Only search after 3+ characters
+                if (query.length() >= 3) {
                     performSmartSearch();
                 } else {
                     // clear results when query is too short
@@ -66,10 +67,12 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
         this.listener = listener;
     }
 
-    // checks to see progress of search
+    // analyzes input and routes to correct search type
     private void performSmartSearch() {
+        // sanitizes input; no more case sensitive issues and such
         String query = binding.courseCodeSearch.getText().toString().trim().toUpperCase();
 
+        // validates input
         if (query.isEmpty()) {
             binding.searchResultsRecyclerView.setVisibility(View.GONE);
             return;
@@ -78,13 +81,14 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
         // clear previous results
         binding.searchResultsRecyclerView.setVisibility(View.VISIBLE);
 
-        if (query.matches("[A-Z]+-\\d+-\\d+")) { // Full course code
+        // overly-complicated implementation
+        if (query.matches("[A-Z]+-\\d+-\\d+")) { // full course code
             listener.onSearchByCourseCode(query);
         }
-        else if (query.matches("[A-Z]+-\\d+")) { // Department + number
+        else if (query.matches("[A-Z]+-\\d+")) { // department + number
             listener.onSearchByDepartmentAndNumber(query);
         }
-        else if (query.matches("[A-Z]+")) { // Department only
+        else if (query.matches("[A-Z]+")) { // department only
             listener.onSearchByDepartment(query);
         }
         else {
@@ -141,6 +145,7 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
                 courseTitleText = itemView.findViewById(R.id.courseTitleText);
                 instructorText = itemView.findViewById(R.id.instructorText);
 
+                // handles course selection from search results
                 itemView.setOnClickListener(v -> {
                     int position = getAdapterPosition();
                     if (position != RecyclerView.NO_POSITION && listener != null) {
@@ -157,14 +162,13 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
         }
     }
 
-    // display the results of the search
+    // shows results courses in recycler view
     @Override
     public void displaySearchResults(List<Course> results) {
         if (results.isEmpty()) {
             displayError("No courses found");
         } else {
             SearchResultsAdapter adapter = new SearchResultsAdapter(results, course -> {
-                // This connects to the Controller
                 if (listener != null) {
                     listener.onCourseClickedExample(course);
                 }
@@ -173,7 +177,7 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
         }
     }
 
-    // self-explanatory lol
+    // shows error messages during search
     @Override
     public void displayError(String message) {
         Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_SHORT).show();
