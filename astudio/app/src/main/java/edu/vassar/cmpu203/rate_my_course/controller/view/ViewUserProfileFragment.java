@@ -3,6 +3,7 @@ package edu.vassar.cmpu203.rate_my_course.controller.view;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -31,10 +32,26 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_view_user_profile, container, false);
     }
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        this.binding.returnImage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+            }
+        });
+    }
 
     @Override
     public void setListener(Listener listener) {
 
+    }
+
+    @Override
+    public void updateUserReviews(List<Review> reviews){
+        this.UserReviewsAdapter.updateData(reviews);
     }
 
     /**
