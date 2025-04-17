@@ -28,6 +28,9 @@ public class DisplayCourseFragment extends Fragment {
     private DisplayCourseUI.Listener listener;
     private Course course;
 
+    public void setListener(DisplayCourseUI.Listener listener) {
+    }
+
     private class ReviewsAdapter extends RecyclerView.Adapter<ReviewsAdapter.ViewHolder> {
         private final List<Review> reviews;
 
@@ -130,7 +133,9 @@ public class DisplayCourseFragment extends Fragment {
         );
 
         // WIP, supposed to return to search screen
-        binding.backToSearchButton.setOnClickListener(v -> returnToSearch());
+        binding.backToSearchButton.setOnClickListener(v -> {
+            listener.returnToSearch();
+        });
 
         // update average score display
         float avgScore = course.getAvgScore();
@@ -148,8 +153,8 @@ public class DisplayCourseFragment extends Fragment {
         binding.avgScore.setText(avgText);
     }
 
-    // WIP, helper method to return to search display fragment
+    // WIP, helper method to return to search display fragment; implemented in controller
     private void returnToSearch() {
-        requireActivity().getSupportFragmentManager().popBackStack();
+        
     }
 }

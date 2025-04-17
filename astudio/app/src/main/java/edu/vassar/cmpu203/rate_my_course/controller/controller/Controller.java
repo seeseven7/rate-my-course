@@ -13,6 +13,7 @@ import java.util.Map;
 import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseFragment;
+import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.MainUI;
@@ -90,6 +91,12 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         this.mainUI.displayFragment(drfrag);
     }
 */
+
+    private void returnToSearch() {
+        DisplayCourseFragment drfrag = new DisplayCourseFragment();
+        drfrag.setListener((DisplayCourseUI.Listener) this);
+        this.mainUI.displayFragment(drfrag);
+    }
 
     // handles exact code searches
     @Override
