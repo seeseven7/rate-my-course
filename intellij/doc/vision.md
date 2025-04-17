@@ -44,10 +44,10 @@ package RateMyCourse{
     usecase "Start student session" as startStudentSession
     
     usecase "Write review" as writeReview
-    usecase "Review feedback" as reviewFeedback
+    usecase "Provide Review feedback" as reviewFeedback
     usecase "Manage reviews" as deleteReview
     usecase "Manage users" as manageUsers
-    usecase "Search function" as searchFunction
+    usecase "Search Courses" as searchFunction
 }
 
 ' list relationships between actors and use cases
@@ -64,7 +64,6 @@ searchFunction <|-- writeReview : <<extends>>
 
 
 ' system actors
-updateDatabase <-- searchFunction
 courseCatalogue --> updateDatabase
 @enduml
 ```

@@ -79,19 +79,40 @@ participant " : Controller" as controller
 participant " : Course" as course
 participant " : Review" as review
 
-ref over controller, display, course, review
-SearchFunction
-end ref
 
 student -> display : Select __Write new review__
 student -> display : Enter review information
 
-display -> controller : writeReview()
-controller -> course : onAddReview(header, score, message, tags)
-course -> review : addReview(header, score, message, tags)
+
+display -> controller : onAddReview(header, score, message, tags)
+controller -> course : addReview(header, score, message, tags)
+course -> review **: new_review = create(header, score, message, tags)
 
 controller -> display : updateCourseDisplay(currCourse)
 display -> student : Return to runReviewMenu(course)
 
+@enduml
+```
+
+## Sequence Diagram in Android : Write Review
+```plantuml
+@startuml
+mainframe sd: WriteReview
+actor User as student
+
+participant "createReview : Button" as button
+participant " : AddReviewFragment" as display
+participant "listener : Listener" as listener
+participant "course : Course" as course
+participant "review : Review" as review
+
+student -> button : Click __"Create"__
+button --> display : Create button clicked
+display -> listener : onCreateReview(header, score, message, tags)
+listener -> course : onCreateReview(header, score, message, tags)
+course -> review ** : newReview = create(header, score, message, tags)
+
+listener -> display : UpdateCourseDisplay(review)
+display -> student : Show updated information
 @enduml
 ```

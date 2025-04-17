@@ -140,7 +140,7 @@ public class CmdLineUI implements UserUI {
     // displays review actions, in this case for likes
     @Override
     public void displayReviewActions(Course course, Review review) {
-        ostream.println("Actions: [Like] [Back]");
+        ostream.println("Actions: [Like] [Next]");
         String action = readInputString();
         if (action.equalsIgnoreCase("like")) {
             if (listener != null) listener.onLikeReview(course, review);
