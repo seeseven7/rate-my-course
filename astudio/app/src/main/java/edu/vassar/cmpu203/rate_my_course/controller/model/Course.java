@@ -30,8 +30,8 @@ public class Course implements Serializable {
     public String getKey (){ return department + "-" + courseCode; }
 
     // creates a Review object from the provided header, message, and tags
-    public void addReview(String header, int score, String message, List<String> tags) {
-        Review review = new Review(header, score, message, tags);
+    public void addReview(String author, String header, int score, String message, List<String> tags) {
+        Review review = new Review(author, header, score, message, tags);
         this.reviews.add(review);
         setAvgScore();
     }

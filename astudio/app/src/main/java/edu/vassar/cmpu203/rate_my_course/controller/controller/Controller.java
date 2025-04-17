@@ -12,16 +12,27 @@ import java.util.Map;
 
 import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
+import edu.vassar.cmpu203.rate_my_course.controller.model.User;
+import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseFragment;
+import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.MainUI;
 
-public class Controller extends AppCompatActivity implements DisplaySearchUI.Listener {
+public class Controller extends AppCompatActivity implements DisplaySearchUI.Listener, DisplayCourseUI.Listener, AddReviewUI.Listener {
 
     public MainUI mainUI;
     private final Map<String, Course> courses;
     private Course currCourse;
+
+    User user1 = new User("Teacher'sPet", "alpaca", "Vassar");
+    User user2 = new User("SleepySloth", "wonder!", "Vassar");
+    User user3 = new User("Wildcard", "violence!", "Vassar");
+    User user4 = new User("Optimist69", "reggae_rocks!", "Vassar");
+    User user5 = new User("PeanutButter", "jelly_time", "Vassar");
+    User user6 = new User("Frankenstein", "is_alive!", "Vassar");
+    User defaultUser = new User("DefaultUser", "password", "Vassar");
 
     // initializes first screen when opening app
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,28 +52,28 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
 
         // sample courses with reviews
         Course cmpu240 = new Course("CMPU", "240-51", "Theory of Computation", "MWF", "10:30-11:45", "Luke Hunsberger");
-        cmpu240.addReview("Challenging but rewarding", 9, "The automata theory section was tough but eye-opening.", List.of("theoretical", "proof-heavy"));
-        cmpu240.addReview("Great professor", 8, "Dr. Hunsberger makes complex topics approachable.", List.of("engaging", "clear-lectures"));
+        cmpu240.addReview("Teacher'sPet", "Challenging but rewarding", 9, "The automata theory section was tough but eye-opening.", List.of("theoretical", "proof-heavy"));
+        cmpu240.addReview("SleepySloth","Great professor", 8, "Dr. Hunsberger makes complex topics approachable.", List.of("engaging", "clear-lectures"));
 
         Course cmpu24052 = new Course("CMPU", "240-52", "Theory of Computation", "MWF", "9:00-10:15", "Thomas Wood");
-        cmpu24052.addReview("He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
-        cmpu24052.addReview("Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
+        cmpu24052.addReview("Wildcard","He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
+        cmpu24052.addReview("SleepySloth","Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
 
         Course cmpu20351 = new Course("CMPU", "203-51", "Software Design", "MWF", "10:30-11:45", "Rui Meireles");
-        cmpu20351.addReview("A lot of work but transformational", 9, "Learned so much about Java development you have no idea", List.of("hands-on", "awesomesauce"));
-        cmpu20351.addReview("Great professor", 8, "Prof. Meireles makes complex topics approachable.", List.of("engaging", "clear-lectures"));
+        cmpu20351.addReview("Teacher'sPet","A lot of work but transformational", 9, "Learned so much about Java development you have no idea", List.of("hands-on", "awesomesauce"));
+        cmpu20351.addReview("Optimist69","Great professor", 8, "Prof. Meireles makes complex topics approachable.", List.of("engaging", "clear-lectures"));
 
         Course cmpu24151 = new Course("CMPU", "241-51", "Analysis of Algorithms", "MWF", "9:00-10:15", "Someone Else");
-        cmpu24151.addReview("He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
-        cmpu24151.addReview("Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
+        cmpu24151.addReview("SleepySloth","He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
+        cmpu24151.addReview("Wildcard","Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
 
         Course cmpu10151 = new Course("CMPU", "101-51", "Intro to Computer Science", "MWF", "9:00-10:15", "Marc Smith");
-        cmpu10151.addReview("Changed my life", 9, "I didn't know Computer Science could be so fun!", List.of("theoretical", "proofs", "easy tests"));
-        cmpu10151.addReview("Too hard", 6, "Yeah I took this for my quantitative req and I really can't get python", List.of("not-a-cs-major", "wrong-place"));
+        cmpu10151.addReview("PeanutButter","Changed my life", 9, "I didn't know Computer Science could be so fun!", List.of("theoretical", "proofs", "easy tests"));
+        cmpu10151.addReview("Wildcard","Too hard", 6, "Yeah I took this for my quantitative req and I really can't get python", List.of("not-a-cs-major", "wrong-place"));
 
         Course art106 = new Course("ART", "106-51", "Introduction to Art History", "MWF", "12:00-12:50", "Brian Lukacher");
-        art106.addReview("Fantastic overview", 10, "Loved the Rococo art deep dive!", List.of("visual-learning", "historical"));
-        art106.addReview("Too much reading", 5, "Interesting content but workload was heavy.", List.of("reading-intensive", "time-consuming"));
+        art106.addReview("SleepySloth","Fantastic overview", 10, "Loved the Rococo art deep dive!", List.of("visual-learning", "historical"));
+        art106.addReview("Frankenstein","Too much reading", 5, "Interesting content but workload was heavy.", List.of("reading-intensive", "time-consuming"));
 
         this.courses.put(cmpu240.getKey(), cmpu240);
         this.courses.put(cmpu24052.getKey(), cmpu24052);
@@ -72,24 +83,25 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         this.courses.put(cmpu10151.getKey(), cmpu10151);
     }
 
-/*
+
+
     // adds a new review to the current course and delegates review creation to addReview
     @Override
     public void onAddReview(String header, int score, String message, List<String> tags, AddReviewUI ui) {
         if (currCourse != null) {
-            currCourse.addReview(header, score, message, tags);
-            ui.updateCourseDisplay(currCourse);
+            String author = defaultUser.getUsername();
+            currCourse.addReview(author, header, score, message, tags);
+            onGoBackFromAddReview();
         }
     }
 
 
     @Override
     public void onGoBackFromAddReview() {
-        DisplayReviewsFragment drfrag = new DisplayReviewsFragment();
-        drfrag.setListener((DisplayReviewsUI.Listener) this);
+        DisplayCourseFragment drfrag = new DisplayCourseFragment();
         this.mainUI.displayFragment(drfrag);
     }
-*/
+
 
     // handles exact code searches
     @Override

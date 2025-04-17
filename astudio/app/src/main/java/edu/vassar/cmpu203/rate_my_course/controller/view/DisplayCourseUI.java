@@ -4,7 +4,8 @@ public interface DisplayCourseUI {
 
     interface Listener {
 
-        void setListener(final DisplayCourseUI.Listener listener);
 
     }
+
+    void setListener(final DisplayCourseUI.Listener listener);
 }

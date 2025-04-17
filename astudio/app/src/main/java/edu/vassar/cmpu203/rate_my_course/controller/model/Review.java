@@ -5,6 +5,7 @@ import java.util.List;
 
 public class Review implements Serializable {
     private static final long serialVersionUID = 1L;
+    public String author;
     public String header;
     public int score;
     public int likes;
@@ -12,7 +13,8 @@ public class Review implements Serializable {
     public String message;
     public List<String> tags;
 
-    public Review(String header, int score, String message, List<String> tags) {
+    public Review(String author, String header, int score, String message, List<String> tags) {
+        this.author = author;
         this.likes = 0;
         this.score = score;
         this.flagged = false;

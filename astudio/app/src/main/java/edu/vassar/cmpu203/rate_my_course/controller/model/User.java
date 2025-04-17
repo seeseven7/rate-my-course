@@ -1,5 +1,6 @@
 package edu.vassar.cmpu203.rate_my_course.controller.model;
 
+import java.util.HashMap;
 import java.util.List;
 
 public class User {
@@ -7,6 +8,7 @@ public class User {
     public String password;
     private String school;
     List<Review> userReviews;
+    HashMap<Course, Review> reviews;
 
 
 
@@ -20,13 +22,14 @@ public class User {
     /**
      * creates a Review object from the provided header, score, message, and tags
      *
+     * @param author string representing the author
      * @param header string representing review title
      * @param score int representing score given to course
      * @param message string representing body of review
      * @param tags list of strings representing tags
      */
-    public void addUserReview(String header, int score, String message, List<String> tags) {
-        Review review = new Review(header, score, message, tags);
+    public void addUserReview(String author, String header, int score, String message, List<String> tags) {
+        Review review = new Review(author, header, score, message, tags);
         this.userReviews.add(review);
     }
 
@@ -35,7 +38,7 @@ public class User {
      *
      * @return string representing username of user
      */
-    public String getUsername(){ return "Username: " + this.username;}
+    public String getUsername(){ return this.username;}
 
     /**
      * Sets username for user

@@ -23,7 +23,7 @@ import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.databinding.FragmentDisplayCourseBinding;
 
-public class DisplayCourseFragment extends Fragment {
+public class DisplayCourseFragment extends Fragment implements DisplayCourseUI {
     private FragmentDisplayCourseBinding binding;
     private DisplayCourseUI.Listener listener;
     private Course course;
@@ -152,4 +152,8 @@ public class DisplayCourseFragment extends Fragment {
     private void returnToSearch() {
         requireActivity().getSupportFragmentManager().popBackStack();
     }
+
+    // sets listener for fragment
+    @Override
+    public void setListener(final DisplayCourseUI.Listener listener) { this.listener = listener; }
 }
