@@ -68,3 +68,30 @@ endswitch
 stop
 @enduml
 ```
+
+## Sequence Diagram in Android : View User Profile
+
+```plantuml
+@startuml
+mainframe sd: WriteReview
+actor User as student
+
+participant "return : Button" as returnButton
+participant "changeInfo : Button" as changeButton 
+
+participant " : ViewUserProfileFragment" as display
+participant "listener : Listener" as listener
+participant "user : User" as user
+participant "review : Review" as review
+
+alt Change Username
+else Change Password
+else Change School
+end
+
+student -> returnButton : Click __Return Button__
+returnButton -> display : Return button clicked
+display -> listener : onExitProfile()
+listener -> student : Return to Main Menu
+@enduml
+```

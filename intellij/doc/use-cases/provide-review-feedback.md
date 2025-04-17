@@ -1,4 +1,4 @@
-# Use case name: Review Feedback
+# Use case name: Provide Review Feedback
 
 ## 1. Primary actor and goals
 __Student__: wants to obtain information about college classes and the instructors for each course. Wants accurate student feedback on courses and instructors to make educated decisions about classes. Wish to write reviews about courses taken and report on reviews if they are helpful or not.
@@ -23,7 +23,7 @@ __Student__: wants to obtain information about college classes and the instructo
 @startuml
 skin rose
 
-title Review Feedback (casual level)
+title Provide Review Feedback (casual level)
 
 'define the lanes
 |#application|Student|
@@ -56,7 +56,7 @@ stop
 @enduml
 ```
 
-## Sequence Diagram : Review Feedback
+## Sequence Diagram : Provide Review Feedback
 
 ```plantuml
 @startuml
@@ -91,4 +91,50 @@ end
 display -> student : Return to runReviewMenu(course)
 @enduml
 ```
-### Flagging Reviews will be added to the Program in Elaboration Iteration Phase 2. It is currently not implemented. though the sequence diagram does show the process that may be taken.
+## Sequence Diagram in Android : Provide Review Feedback
+```plantuml
+@startuml
+mainframe sd: ReviewFeedback
+actor User as student
+
+participant "likeButton : Button" as like
+participant "flagButton : Button" as flag
+participant " : DisplayReviewsFragment" as display
+participant "listener : Listener" as listener
+participant " : Review" as review
+
+
+alt Click __"Like"__
+    student -> like : Click "Like"
+    alt "Like" clicked
+        like --> display : Like Button Clicked
+        display -> listener : onLikeReview()
+        listener -> review : addLike()
+        listener -> display : updateReviewInfo()
+        display -> student : Show updated Information
+    else "Like" clicked again
+        like --> display : Like Button Clicked
+        display -> listener : onLikeReview()
+        listener -> review : decreaseLike()
+        listener -> display : updateReviewInfo()
+        display -> student : Show updated Information
+    end
+else Click __"Flag"__
+    student -> flag: Click "Flag"
+    alt "Flag" clicked
+        flag --> display : Flag Button Clicked
+        display -> listener : onFlagReview()
+        listener -> review : flagReview()
+        listener -> display : updateReviewInfo()
+        display -> student : Show updated Information
+    else "Flag" clicked again
+        flag --> display : Flag Button Clicked
+        display -> listener : onLikeReview()
+        listener -> review : flagReview()
+        listener -> display : updateReviewInfo()
+        display -> student : Show updated Information
+    end
+end 
+
+@enduml
+```

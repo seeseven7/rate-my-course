@@ -98,8 +98,7 @@ display -> student : runReviewMenu(course)
 
 alt Select __See Existing Reviews__
     student -> display : Select __See existing reviews__
-    display -> course : displayReviews(course);
-    course -> review : course.getReviews()
+    display -> course : course.getReviews()
     display -> student : updateReviewDisplay(review)
 else select __Write new review__
     ref over controller, display, course, review
@@ -145,8 +144,7 @@ display -> student : runReviewMenu(course)
 
 alt Select __See Existing Reviews__
     student -> display : Select __See existing reviews__
-    display -> course : displayReviews(course);
-    course -> review : course.getReviews()
+    display -> course : course.getReviews()
     display -> student : updateReviewDisplay(review)
 else select __Write new review__
     ref over controller, display, course, review

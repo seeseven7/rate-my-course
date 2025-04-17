@@ -98,3 +98,82 @@ UserUI <|.-right-. CmdLineUI
 UserUI.Listener <|.. Controller
 @enduml
 ```
+
+## Android Implementation Class Diagram
+```plantuml
+@startuml
+'skinparam classAttributeIconSize 0
+set namespaceSeparator none
+
+package model {
+    class Review{
+    +header : String
+    +score : int
+    +likes : int
+    +flagged : boolean
+    +message : String
+    +tags : List<String>
+ 
+    +flagReview()
+    +addLike()
+    +toString() : String
+    }
+    
+    class Course{
+        +department : String
+        +courseCode : String
+        +title : String
+        +days : String
+        +time : String
+        +instructor : String
+        +avgScore : float
+ 
+        +getKey() : String
+        +setAvgScore()
+        +getReviews() : List<Review>
+        +toString() : String
+        +addReviews(header : String, score : int, message : String, tags : List<String>)
+    }
+    
+    class User{
+    +username : String 
+    +password : String
+    +school : String
+    +userReviews : List<Review>
+    
+    +getUsername() : String
+    +setUsername(newName : String) : String
+    +getPassword() : String
+    +setPassword(newPassword : String) : String
+    +getSchool() : String
+    +setSchool(newSchool : String) : String
+    +getUserReviews() : List<Review>
+    +addUserReview(header : String, score : int, message : String, tags : List<String>)
+    +toString() : String
+    }
+    
+    class Instructor{
+        +name : String
+    }
+    
+    class Admin{
+        +listBannedWords : List<String>
+    }
+}
+
+package controller {
+    class Controller{
+    
+    }
+}
+
+package view {
+    class MainUI {
+    
+    }
+    class AddReviewFragment {
+    
+    }
+}
+@enduml
+```
