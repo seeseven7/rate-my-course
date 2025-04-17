@@ -2,13 +2,13 @@ package edu.vassar.cmpu203.rate_my_course.controller.model;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class User {
     public String username;
     public String password;
     private String school;
-    List<Review> userReviews;
-    HashMap<Course, Review> reviews;
+    Map<Course, Review> userReviews;
 
 
 
@@ -28,9 +28,9 @@ public class User {
      * @param message string representing body of review
      * @param tags list of strings representing tags
      */
-    public void addUserReview(String author, String header, int score, String message, List<String> tags) {
+    public void addUserReview(Course course, String author, String header, int score, String message, List<String> tags) {
         Review review = new Review(author, header, score, message, tags);
-        this.userReviews.add(review);
+        this.userReviews.put(course, review);
     }
 
     /**
@@ -48,7 +48,7 @@ public class User {
      */
     public String setUsername(String newName) {
         this.username = newName;
-        return "Username: " + username;
+        return username;
     }
 
     /**
@@ -56,7 +56,7 @@ public class User {
      *
      * @return
      */
-    public String getPassword(){ return "Password: " + this.password;}
+    public String getPassword(){ return this.password;}
 
     /**
      * Updates the password of user
@@ -66,7 +66,7 @@ public class User {
      */
     public String setPassword(String newPassword) {
         this.password = newPassword;
-        return "Password: " + password;
+        return password;
     }
 
     /**
@@ -74,7 +74,7 @@ public class User {
      *
      * @return
      */
-    public String getSchool(){ return "School: " + this.school;}
+    public String getSchool(){ return this.school;}
 
     /**
      * Updates school information
@@ -84,14 +84,16 @@ public class User {
      */
     public String setSchool(String newSchool){
         this.school = newSchool;
-        return "Username: " + school;
+        return school;
     }
     public String getUserReviews(){
         StringBuilder sb = new StringBuilder();
         if (!userReviews.isEmpty()) {
             sb.append("\n--- User Made Reviews ---\n");
-            for (Review review : userReviews) {
-                sb.append(review.toString()).append("\n");
+            for (Map.Entry<Course, Review> entry : userReviews.entrySet()) {
+                Course key = entry.getKey();
+                Review review = entry.getValue();
+                sb.append("Course: ").append(key.getKey()).append("\n").append(review.toString()).append("\n");
             }
         }
         return sb.toString();
@@ -105,8 +107,10 @@ public class User {
         sb.append("School ").append(school).append("\n");
         if (!userReviews.isEmpty()) {
             sb.append("\n--- User Made Reviews ---\n");
-            for (Review review : userReviews) {
-                sb.append(review.toString()).append("\n");
+            for (Map.Entry<Course, Review> entry : userReviews.entrySet()) {
+                Course key = entry.getKey();
+                Review review = entry.getValue();
+                sb.append("Course: ").append(key.getKey()).append("\n").append(review.toString()).append("\n");
             }
         }
         return sb.toString();

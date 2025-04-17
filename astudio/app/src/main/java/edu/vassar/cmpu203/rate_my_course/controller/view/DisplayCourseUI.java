@@ -4,7 +4,7 @@ public interface DisplayCourseUI {
 
     interface Listener {
 
-
+        void onCreateReview();
         void returnToSearch();
 
     }
