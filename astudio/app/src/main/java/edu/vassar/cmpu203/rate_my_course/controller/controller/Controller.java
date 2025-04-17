@@ -103,6 +103,12 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
     }
 
 
+    private void returnToSearch() {
+        DisplayCourseFragment drfrag = new DisplayCourseFragment();
+        drfrag.setListener((DisplayCourseUI.Listener) this);
+        this.mainUI.displayFragment(drfrag);
+    }
+
     // handles exact code searches
     @Override
     public void onSearchByCourseCode(String courseCode) {

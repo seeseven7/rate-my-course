@@ -5,6 +5,8 @@ public interface DisplayCourseUI {
     interface Listener {
 
 
+        void returnToSearch();
+
     }
 
     void setListener(final DisplayCourseUI.Listener listener);
