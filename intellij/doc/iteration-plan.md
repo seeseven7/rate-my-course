@@ -32,3 +32,26 @@
 ## 3. Update Database
 * Allows for the application to gather data about courses for each school
 * The focus for this use-case implementation in the next iteration phase will be on scraping data from Ask Banner for Vassar users
+
+
+# Iteration Plan: Construction
+
+## Implementation Priority
+## 1. Finalize Search Functions and Instructor/Section Split
+* The basic functionality is present, thus adding more accessible
+search methods is crucial to the next stage of development (instructor
+search)
+* The change to keeping track of a course from an instructor rather
+than section will allow for users to see all the reviews for a course whose
+different sections have the same instructor
+
+## 2. Interactions with User Profile
+* Authentication and creation of a User Profile will allow
+for easy tracking of reviews made by a user, allowing for
+deletion of a review from the profile
+
+## 3. Database
+* Full data persistence will be crucial to make the application
+reach its full potential, with each course having its page
+* Script for web-scraping from AskBanner will allow for an
+updated database each semester with the available classes

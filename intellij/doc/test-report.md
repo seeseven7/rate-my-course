@@ -1,5 +1,9 @@
 # Test Report
 
+### Android Testing Documentation is Below this:
+
+## Command Line Testing
+
 No unit tests were created for this iteration.
 Testing was done through trials such as the following:
 
@@ -213,3 +217,18 @@ Options:
 ````
 - successfully search course through department list
 - successfully iterates through reviews and likes the selected review
+
+## Android Testing
+
+### Unit Testing
+
+Unit tests are present in the Unit Test folder of the
+Android project. Successful use of JUnit tests helped
+create error cases and debug methods.
+
+### System Testing
+
+Similar to Unit tests, each screen was thoroughly tested
+through JUnit and Espresso. Once again, successful use of
+these tests allowed us to create error cases and handle
+transitions between fragments better.
