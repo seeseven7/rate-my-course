@@ -12,6 +12,7 @@ import java.util.Map;
 
 import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
+import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.controller.model.User;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewUI;
@@ -227,5 +228,17 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         fragment.setArguments(args);
         fragment.setListener(this);
         mainUI.displayFragment(fragment);
+    }
+
+    public void updateReview(Course course, Review review) {
+        // find and update the review in the course
+        for (Review r : course.getReviews()) {
+            if (r.equals(review)) {
+                r.likes = review.likes;
+                r.flagged = review.flagged;
+                r.likedByUsers = review.likedByUsers;
+                break;
+            }
+        }
     }
 }
