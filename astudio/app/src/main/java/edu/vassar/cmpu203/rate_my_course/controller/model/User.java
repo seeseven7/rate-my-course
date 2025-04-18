@@ -8,7 +8,7 @@ public class User {
     public String username;
     public String password;
     private String school;
-    Map<Course, Review> userReviews;
+    Map<Course, Review> userReviews = new HashMap<>();
 
 
 

@@ -60,6 +60,14 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
                 }
             }
         });
+
+        this.binding.userProfileButton.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                listener.onUserProfileClicked();
+            }
+        });
     }
 
     // sets the listener object to be notified of events of interest originating in the user interface
