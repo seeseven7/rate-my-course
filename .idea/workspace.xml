@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6d456f18-2eab-4b92-8c40-1938b219fc94" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/intellij/doc/iteration-plan.md" beforeDir="false" afterPath="$PROJECT_DIR$/intellij/doc/iteration-plan.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/intellij/doc/test-report.md" beforeDir="false" afterPath="$PROJECT_DIR$/intellij/doc/test-report.md" afterDir="false" />
-    </list>
+    <list default="true" id="6d456f18-2eab-4b92-8c40-1938b219fc94" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -73,7 +69,7 @@
       <workItem from="1744655092345" duration="22000" />
       <workItem from="1744655121661" duration="1974000" />
       <workItem from="1744916846367" duration="18000" />
-      <workItem from="1744990099495" duration="1960000" />
+      <workItem from="1744990099495" duration="2154000" />
     </task>
     <servers />
   </component>
