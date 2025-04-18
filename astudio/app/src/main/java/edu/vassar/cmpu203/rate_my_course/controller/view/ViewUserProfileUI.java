@@ -13,10 +13,7 @@ public interface ViewUserProfileUI {
      * to the user interface should implement.
      */
     interface Listener {
-        void onChangeUsername(String newUsername);
-        void onChangePassword(String newPassword);
-        void onChangeSchool(String newSchool);
-        void onReturn(Fragment previousFragment);
+        void onReturn();
     }
 
     /**

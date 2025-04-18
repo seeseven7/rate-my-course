@@ -5,6 +5,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
@@ -26,7 +27,8 @@ import edu.vassar.cmpu203.rate_my_course.databinding.ReviewsBinding;
 public class ViewUserProfileFragment extends Fragment implements ViewUserProfileUI {
 
     private FragmentViewUserProfileBinding binding;
-    private ViewUserProfileUI.Listener listener;
+    private Listener listener;
+    private Map<Course, Review> user_reviews;
 
 
     @Override
@@ -39,10 +41,15 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // initialize RecyclerView once
+        binding.userReviewsRecView.setLayoutManager(new LinearLayoutManager(getContext()));
+        binding.userReviewsRecView.setHasFixedSize(true);
+        binding.userReviewsRecView.setAdapter(new UserReviewsAdapter(user_reviews));
+
         this.binding.returnImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                listener.onReturn();
             }
         });
     }

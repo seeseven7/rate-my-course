@@ -20,8 +20,10 @@ import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.MainUI;
+import edu.vassar.cmpu203.rate_my_course.controller.view.ViewUserProfileFragment;
+import edu.vassar.cmpu203.rate_my_course.controller.view.ViewUserProfileUI;
 
-public class Controller extends AppCompatActivity implements DisplaySearchUI.Listener, DisplayCourseUI.Listener, AddReviewUI.Listener {
+public class Controller extends AppCompatActivity implements DisplaySearchUI.Listener, DisplayCourseUI.Listener, AddReviewUI.Listener, ViewUserProfileUI.Listener {
 
     public MainUI mainUI;
     private final Map<String, Course> courses;
@@ -123,6 +125,11 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         mainUI.displayFragment(fragment);
     }
 
+    @Override
+    public void onReturn(){
+        returnToSearch();
+    }
+
     // handles exact code searches
     @Override
     public void onSearchByCourseCode(String courseCode) {
@@ -198,6 +205,13 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         fragment.setArguments(args);
         fragment.setListener(this);
         mainUI.displayFragment(fragment);
+    }
+
+    @Override
+    public void onUserProfileClicked(){
+        ViewUserProfileFragment userfrag = new ViewUserProfileFragment();
+        userfrag.setListener(this);
+        this.mainUI.displayFragment(userfrag);
     }
 
     private Fragment getCurrentFragment() {

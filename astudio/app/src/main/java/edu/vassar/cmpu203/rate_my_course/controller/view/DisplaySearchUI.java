@@ -9,6 +9,7 @@ public interface DisplaySearchUI {
         void onSearchByDepartment(String department);
         void onSearchByDepartmentAndNumber(String deptAndNumber);
         void onCourseClickedExample(Course course);
+        void onUserProfileClicked();
     }
 
     void displaySearchResults(List<Course> results);
