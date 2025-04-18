@@ -247,7 +247,6 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         }
     }
 
-
     public Map<Course, Review> getUserReviews(String username) {
         Map<Course, Review> userReviews = new HashMap<>();
         for (Course course : courses.values()) {
@@ -259,4 +258,5 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         }
         return userReviews;
     }
+
 }
