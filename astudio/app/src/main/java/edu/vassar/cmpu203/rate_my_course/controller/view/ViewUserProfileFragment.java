@@ -13,33 +13,42 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
 import edu.vassar.cmpu203.rate_my_course.R;
+import edu.vassar.cmpu203.rate_my_course.controller.controller.Controller;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.databinding.FragmentViewUserProfileBinding;
-import edu.vassar.cmpu203.rate_my_course.databinding.ReviewsBinding;
-
 
 public class ViewUserProfileFragment extends Fragment implements ViewUserProfileUI {
 
     private FragmentViewUserProfileBinding binding;
     private Listener listener;
-    private Map<Course, Review> user_reviews;
+    private Map<Course, Review> user_reviews = new HashMap<>();
 
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_view_user_profile, container, false);
+        binding = FragmentViewUserProfileBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        String username = getArguments() != null ?
+                getArguments().getString("username") : null;
+
+        if (username != null && listener != null) {
+            this.user_reviews = ((Controller)requireActivity()).getUserReviews(username);
+        }
 
         // initialize RecyclerView once
         binding.userReviewsRecView.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -56,7 +65,7 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
 
     @Override
     public void setListener(Listener listener) {
-
+        this.listener = listener;
     }
 
 

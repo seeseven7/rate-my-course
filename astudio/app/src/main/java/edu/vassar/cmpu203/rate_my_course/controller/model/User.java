@@ -10,14 +10,11 @@ public class User {
     private String school;
     Map<Course, Review> userReviews = new HashMap<>();
 
-
-
     public User(String name, String word, String schoolName){
         this.username = name;
         this.password = word;
         this.school = schoolName;
     }
-
 
     /**
      * creates a Review object from the provided header, score, message, and tags
@@ -86,18 +83,7 @@ public class User {
         this.school = newSchool;
         return school;
     }
-    public String getUserReviews(){
-        StringBuilder sb = new StringBuilder();
-        if (!userReviews.isEmpty()) {
-            sb.append("\n--- User Made Reviews ---\n");
-            for (Map.Entry<Course, Review> entry : userReviews.entrySet()) {
-                Course key = entry.getKey();
-                Review review = entry.getValue();
-                sb.append("Course: ").append(key.getKey()).append("\n").append(review.toString()).append("\n");
-            }
-        }
-        return sb.toString();
-    }
+
 
     // generates a formatted string representation of the user
     @Override

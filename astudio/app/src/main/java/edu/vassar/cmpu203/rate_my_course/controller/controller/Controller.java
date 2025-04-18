@@ -211,6 +211,11 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
     @Override
     public void onUserProfileClicked(){
         ViewUserProfileFragment userfrag = new ViewUserProfileFragment();
+
+        Bundle args = new Bundle();
+        args.putString("username", defaultUser.getUsername());
+        userfrag.setArguments(args);
+
         userfrag.setListener(this);
         this.mainUI.displayFragment(userfrag);
     }
@@ -240,5 +245,18 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
                 break;
             }
         }
+    }
+
+
+    public Map<Course, Review> getUserReviews(String username) {
+        Map<Course, Review> userReviews = new HashMap<>();
+        for (Course course : courses.values()) {
+            for (Review review : course.getReviews()) {
+                if (review.author.equals(username)) {
+                    userReviews.put(course, review);
+                }
+            }
+        }
+        return userReviews;
     }
 }
