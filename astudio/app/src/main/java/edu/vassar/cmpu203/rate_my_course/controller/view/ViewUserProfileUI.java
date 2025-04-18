@@ -26,5 +26,4 @@ public interface ViewUserProfileUI {
      */
     void setListener(final ViewUserProfileUI.Listener listener);
 
-    void updateUserReviews(List<Review> reviews);
 }

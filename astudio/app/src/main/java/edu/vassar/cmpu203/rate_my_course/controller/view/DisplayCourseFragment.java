@@ -28,6 +28,7 @@ public class DisplayCourseFragment extends Fragment implements DisplayCourseUI {
     private DisplayCourseUI.Listener listener;
     private Course course;
 
+
     private class ReviewsAdapter extends RecyclerView.Adapter<ReviewsAdapter.ViewHolder> {
         private final List<Review> reviews;
 
@@ -113,9 +114,7 @@ public class DisplayCourseFragment extends Fragment implements DisplayCourseUI {
 
         // set up button click listeners
         binding.createReviewButton.setOnClickListener(v -> {
-            AddReviewFragment fragment = new AddReviewFragment();
-            fragment.setListener((AddReviewUI.Listener) requireActivity());
-            ((Controller) requireActivity()).mainUI.displayFragment(fragment);
+            listener.onCreateReview();
         });
 
         // set up back button click listener

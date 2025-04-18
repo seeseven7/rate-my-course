@@ -13,6 +13,7 @@ import java.util.Map;
 import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.model.User;
+import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseUI;
@@ -90,15 +91,28 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
     public void onAddReview(String header, int score, String message, List<String> tags, AddReviewUI ui) {
         if (currCourse != null) {
             String author = defaultUser.getUsername();
+
+            defaultUser.addUserReview(currCourse, author, header, score, message, tags);
             currCourse.addReview(author, header, score, message, tags);
             onGoBackFromAddReview();
         }
+    }
+
+    @Override
+    public void onCreateReview() {
+        AddReviewFragment arfrag = new AddReviewFragment();
+        arfrag.setListener(this);
+        this.mainUI.displayFragment(arfrag);
     }
 
 
     @Override
     public void onGoBackFromAddReview() {
         DisplayCourseFragment drfrag = new DisplayCourseFragment();
+        Bundle args = new Bundle();
+        args.putSerializable("course", this.currCourse);
+        drfrag.setArguments(args);
+        drfrag.setListener(this);
         this.mainUI.displayFragment(drfrag);
     }
 
@@ -106,6 +120,11 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
     public void returnToSearch() {
         DisplayCourseFragment drfrag = new DisplayCourseFragment();
         this.mainUI.displayFragment(drfrag);
+    @Override
+    public void returnToSearch() {
+        DisplaySearchFragment fragment = new DisplaySearchFragment();
+        fragment.setListener(this);
+        mainUI.displayFragment(fragment);
     }
 
     // handles exact code searches
@@ -181,6 +200,7 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         Bundle args = new Bundle();
         args.putSerializable("course", course);
         fragment.setArguments(args);
+        fragment.setListener(this);
         mainUI.displayFragment(fragment);
     }
 
@@ -195,6 +215,7 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         Bundle args = new Bundle();
         args.putSerializable("course", course);
         fragment.setArguments(args);
+        fragment.setListener(this);
         mainUI.displayFragment(fragment);
     }
 }
