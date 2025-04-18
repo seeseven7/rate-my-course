@@ -28,9 +28,6 @@ public class DisplayCourseFragment extends Fragment implements DisplayCourseUI {
     private DisplayCourseUI.Listener listener;
     private Course course;
 
-    public void setListener(DisplayCourseUI.Listener listener) {
-    }
-
     private class ReviewsAdapter extends RecyclerView.Adapter<ReviewsAdapter.ViewHolder> {
         private final List<Review> reviews;
 
