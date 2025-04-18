@@ -1,9 +1,9 @@
 # CMPU-203 S25 - Team 2J
 
-## Prototype Functionality and Features Implemented
-**Course Search**
-- By course code (e.g., `CMPU-240-52`)
-- By department (e.g., `CMPU`)
+## Android Prototype Functionality and Features Implemented
+**Integrated Course Search**
+- By course code (e.g., `CMPU-240-52`), takes you directly to course page
+- By department (e.g., `CMPU`), shows all available courses
 
 **Review System**
 - Write reviews with headers, messages, and tags
@@ -15,36 +15,25 @@
 - Sample reviews with realistic ratings
 
 ## Limitations and Assumptions
-- Navigation is limited to a text based system, thus
-accessibility is limited
-- Accessing the user profile, instructor profile, etc., 
-is not implemented as to keep the interface readable
-- Admin functions are not implemented as the application
-does not feature users in this phase, simply limited
-to core functionality instead.
+- Instructor search is not implemented yet due to time constraints
+- Admin functions are not implemented yet due to lack of authentication
+and data persistence
 - There is no database of classes that the application
 pulls from. Thus, there are sample courses and reviews hard
 coded into the application, while every review added is stored
-in that run's memory.
+in that run's memory
 
 
 ## How to Run the Prototype
-Running is simple: __the main function is located in
+Running: __the main function is located in
 the Controller.java class.__
 
-The Command Line UI makes
-sure to guide the user through the options by specifying
-what number or string corresponds to each option. Navigation
-is done through typing to select an option.
-
-__Note on Seeing Existing Reviews:__ inputting anything but "like" or "back"
-will simply take the user to the following review for the course.
+The Android UI makes navigation easy and intuitive. If attempting
+to scroll on a virtual machine (PC), you click and drag similar
+to a touch screen.
 
 ## Sample Courses
 - CMPU-240-51, Luke Hunsberger (2 Reviews)
 - CMPU-240-52, Thomas Wood (2 Reviews)
+- Other CMPU Courses (2 reviews each)...
 - ART-106-51, Brian Lukacher (2 Reviews)
-
-The program is fairly straight forward and no additional
-arguments or instructions are needed.
-

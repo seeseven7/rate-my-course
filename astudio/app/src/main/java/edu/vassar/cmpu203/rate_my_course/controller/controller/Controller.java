@@ -116,10 +116,6 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         this.mainUI.displayFragment(drfrag);
     }
 
-
-    public void returnToSearch() {
-        DisplayCourseFragment drfrag = new DisplayCourseFragment();
-        this.mainUI.displayFragment(drfrag);
     @Override
     public void returnToSearch() {
         DisplaySearchFragment fragment = new DisplaySearchFragment();
