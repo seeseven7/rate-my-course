@@ -12,6 +12,7 @@ import java.util.Map;
 
 import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
+import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.controller.model.User;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewUI;
@@ -210,6 +211,11 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
     @Override
     public void onUserProfileClicked(){
         ViewUserProfileFragment userfrag = new ViewUserProfileFragment();
+
+        Bundle args = new Bundle();
+        args.putString("username", defaultUser.getUsername());
+        userfrag.setArguments(args);
+
         userfrag.setListener(this);
         this.mainUI.displayFragment(userfrag);
     }
@@ -228,4 +234,29 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         fragment.setListener(this);
         mainUI.displayFragment(fragment);
     }
+
+    public void updateReview(Course course, Review review) {
+        // find and update the review in the course
+        for (Review r : course.getReviews()) {
+            if (r.equals(review)) {
+                r.likes = review.likes;
+                r.flagged = review.flagged;
+                r.likedByUsers = review.likedByUsers;
+                break;
+            }
+        }
+    }
+
+    public Map<Course, Review> getUserReviews(String username) {
+        Map<Course, Review> userReviews = new HashMap<>();
+        for (Course course : courses.values()) {
+            for (Review review : course.getReviews()) {
+                if (review.author.equals(username)) {
+                    userReviews.put(course, review);
+                }
+            }
+        }
+        return userReviews;
+    }
+
 }

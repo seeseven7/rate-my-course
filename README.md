@@ -9,6 +9,7 @@
 - Write reviews with headers, messages, and tags
 - Like existing reviews
 - View all reviews for a course
+- View all reviews written by the user in the profile
 
 **Sample Data**
 - Preloaded courses in CMPU and ART departments
