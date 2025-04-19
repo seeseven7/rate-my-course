@@ -109,10 +109,10 @@ participant "review : Review" as review
 student -> button : Click __"Create"__
 button --> display : Create button clicked
 display -> listener : onCreateReview(header, score, message, tags)
-listener -> course : onCreateReview(header, score, message, tags)
-course -> review ** : newReview = create(header, score, message, tags)
+listener -> course : onCreateReview(author, header, score, message, tags)
+course -> review ** : newReview = create(author, header, score, message, tags)
 
-listener -> display : UpdateCourseDisplay(review)
+listener -> display : onGoBackFromAddReview()
 display -> student : Show updated information
 @enduml
 ```

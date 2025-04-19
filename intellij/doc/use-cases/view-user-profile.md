@@ -76,22 +76,53 @@ stop
 mainframe sd: WriteReview
 actor User as student
 
+participant "UserProfileButton : Button" as profileButton
 participant "return : Button" as returnButton
-participant "changeInfo : Button" as changeButton 
+participant "userInformation : TextInputEditText" as fields
 
+participant " : DisplaySearchFragment" as search
 participant " : ViewUserProfileFragment" as display
 participant "listener : Listener" as listener
 participant "user : User" as user
 participant "review : Review" as review
 
+student -> profileButton : Click __User Profile Button__
+profileButton -> search : Profile Button clicked
+search -> listener : onUserProfileClicked()
+listener -> display ** : onUserProfileClicked()
+display -> student : Show User Profile
+
+
 alt Change Username
+    student -> fields : Change __Username__ field
+    fields -> display : Username field changed
+    display -> listener : onChangeUsername(newUsername)
+    listener -> user : onChangeUsername(newUsername)
+    listener -> display : updateUserProfile()
+    display -> student : Show updated user profile
+    
+    
 else Change Password
+    student -> fields : Change __Password__ field
+    fields -> display : Password field changed
+    display -> listener : onChangePassword(newPassword)
+    listener -> user : onChangePassword(newPassword)
+
+    listener -> display : updateUserProfile()
+    display -> student : Show updated user profile
+    
 else Change School
+    student -> fields : Change __School__ field
+    fields -> display : School field changed
+    display -> listener : onChangeSchool(newSchool)
+    listener -> user : onChangeSchool(newSchool)
+    listener -> display : updateUserProfile()
+    display -> student : Show updated user profile
 end
 
 student -> returnButton : Click __Return Button__
 returnButton -> display : Return button clicked
-display -> listener : onExitProfile()
-listener -> student : Return to Main Menu
+display -> listener : onReturn()
+listener -> search : Return to Search Menu
 @enduml
 ```

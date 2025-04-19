@@ -99,7 +99,7 @@ actor User as student
 
 participant "likeButton : Button" as like
 participant "flagButton : Button" as flag
-participant " : DisplayReviewsFragment" as display
+participant " : DisplayCourseFragment" as display
 participant "listener : Listener" as listener
 participant " : Review" as review
 
