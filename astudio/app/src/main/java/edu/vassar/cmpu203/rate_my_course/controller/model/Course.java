@@ -15,7 +15,16 @@ public class Course implements Serializable {
     List<Review> reviews;
     float avgScore;
 
-    // initializes a new course object
+    /**
+     * Initializes a new course object
+     *
+     * @param department
+     * @param courseCode
+     * @param title
+     * @param days
+     * @param time
+     * @param instructor
+     */
     public Course(String department, String courseCode, String title, String days, String time, String instructor) {
         this.department = department;
         this.courseCode = courseCode;
@@ -26,17 +35,33 @@ public class Course implements Serializable {
         this.reviews = new ArrayList<>();
     }
 
-    // generates a unique identifier for the course
+    /**
+     * Generates a unique identifier for the course
+     *
+     * @return
+     */
     public String getKey (){ return department + "-" + courseCode; }
 
-    // creates a Review object from the provided header, message, and tags
+    /**
+     * Creates a Review object from the provided header, message, and tags
+     *
+     * @param author
+     * @param header
+     * @param score
+     * @param message
+     * @param tags
+     */
     public void addReview(String author, String header, int score, String message, List<String> tags) {
         Review review = new Review(author, header, score, message, tags);
         this.reviews.add(review);
         setAvgScore();
     }
 
-    // returns the list of reviews for the course
+    /**
+     * Returns the list of reviews for the course
+     * 
+     * @return
+     */
     public List<Review> getReviews() { return this.reviews; }
 
     public String getTitle() {
@@ -51,7 +76,9 @@ public class Course implements Serializable {
         return this.avgScore;
     }
 
-    // updates the Average Score attribute of the course
+    /**
+     * Updates the Average Score attribute of the course
+     */
     public void setAvgScore (){
         double total = 0;
         double numberReviews = 0;
@@ -62,7 +89,10 @@ public class Course implements Serializable {
         this.avgScore = (float) (total / numberReviews);
     }
 
-    // generates a formatted string representation of the course
+    /**
+     * Generates a formatted string representation of the course
+     * @return
+     */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

@@ -29,7 +29,19 @@ public class AddReviewFragment extends Fragment implements AddReviewUI{
     public AddReviewFragment() {
         // Required empty public constructor
     }
-
+    /**
+     * Called when it's time to create the view.
+     *
+     * @param inflater The LayoutInflater object that can be used to inflate
+     * any views in the fragment,
+     * @param container If non-null, this is the parent view that the fragment's
+     * UI should be attached to.  The fragment should not add the view itself,
+     * but this can be used to generate the LayoutParams of the view.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed
+     * from a previous saved state as given here.
+     *
+     * @return the fragment's root view.
+     */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -38,6 +50,14 @@ public class AddReviewFragment extends Fragment implements AddReviewUI{
         return this.binding.getRoot();
     }
 
+    /**
+     * onViewCreated() overrides method of the same name from superclass. It is called by the
+     * android platform after the layout has been inflated, and before the view transitions to the
+     * created state.
+     *
+     * @param view the layout's root view
+     * @param savedInstanceState any saved state information to be restored (null if none exists).
+     */
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
@@ -93,7 +113,11 @@ public class AddReviewFragment extends Fragment implements AddReviewUI{
         });
     }
 
-    // sets listener for fragment
+
+    /**
+     * Sets the listener for the fragment
+     * @param listener the listener object.
+     */
     @Override
     public void setListener(final Listener listener) { this.listener = listener; }
 

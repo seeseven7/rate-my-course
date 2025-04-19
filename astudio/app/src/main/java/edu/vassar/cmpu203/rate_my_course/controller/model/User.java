@@ -85,7 +85,9 @@ public class User {
     }
 
 
-    // generates a formatted string representation of the user
+    /**
+     * Generates a formatted string representation of the user
+     */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

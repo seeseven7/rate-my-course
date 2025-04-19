@@ -28,7 +28,10 @@ public class Review implements Serializable {
         this.tags = tags;
     }
 
-    // increments like count of the review; also a toggle
+    /**
+     * Increments like count of the review; also a toggle
+     * @param userId
+     */
     public void toggleLike(String userId) {
         if (likedByUsers.contains(userId)) {
             likes--;
@@ -39,7 +42,9 @@ public class Review implements Serializable {
         }
     }
 
-    // toggles flag of the review
+    /**
+     * Toggles flag of the review
+     */
     public void toggleFlag() {
         flagged = !flagged;
     }

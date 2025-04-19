@@ -27,7 +27,20 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
     private FragmentDisplaySearchBinding binding;
     private Listener listener;
 
-    // called when it's time to create the view
+
+    /**
+     * Called when time to create the view
+     *
+     * @param inflater The LayoutInflater object that can be used to inflate
+     * any views in the fragment,
+     * @param container If non-null, this is the parent view that the fragment's
+     * UI should be attached to.  The fragment should not add the view itself,
+     * but this can be used to generate the LayoutParams of the view.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed
+     * from a previous saved state as given here.
+     *
+     * @return
+     */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -35,7 +48,14 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
         return binding.getRoot();
     }
 
-    // on view is created for the fragment
+
+    /**
+     * Initializes Recycler View and contains some query logic, as well as containing button logic
+     *
+     * @param view The View returned by {@link #onCreateView(LayoutInflater, ViewGroup, Bundle)}.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed
+     * from a previous saved state as given here.
+     */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -70,12 +90,18 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
         });
     }
 
-    // sets the listener object to be notified of events of interest originating in the user interface
+    /**
+     * Sets the listener object to be notified of events of interest originating in the user interface
+     * @param listener
+     */
     public void setListener(Listener listener) {
         this.listener = listener;
     }
 
-    // analyzes input and routes to correct search type
+
+    /**
+     * Analyzes the input and routes to correct search type
+     */
     private void performSmartSearch() {
         // sanitizes input; no more case sensitive issues and such
         String query = binding.courseCodeSearch.getText().toString().trim().toUpperCase();
@@ -108,6 +134,9 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
         void onCourseClick(Course course);
     }
 
+    /**
+     * The Adapter class for the Recycler View in the DisplaySearchFragment
+     */
     private static class SearchResultsAdapter extends RecyclerView.Adapter<SearchResultsAdapter.ViewHolder> {
         private final List<Course> courses;
         private OnCourseClickListener listener;
@@ -122,6 +151,16 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
             this.listener = listener;
         }
 
+        /**
+         * RecyclerView. Adapter Called when RecyclerView needs a new RecyclerView.ViewHolder
+         * of the given type to represent an item.
+         *
+         * @param parent The ViewGroup into which the new View will be added after it is bound to
+         *               an adapter position.
+         * @param viewType The view type of the new View.
+         *
+         * @return the created view holder
+         */
         @NonNull
         @Override
         public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -131,22 +170,42 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
             return new ViewHolder(itemView);
         }
 
+        /**
+         * Called by RecyclerView to display the data at the specified position.
+         *
+         * @param holder The ViewHolder which should be updated to represent the contents of the
+         *        item at the given position in the data set.
+         * @param position The position of the item within the adapter's data set.
+         */
         @Override
         public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
             Course course = courses.get(position);
             holder.bind(course);
         }
 
+        /**
+         * Returns the total number of courses in the data set held by the adapter.
+         *
+         * @return the total number of courses in the data set held by the adapter.
+         */
         @Override
         public int getItemCount() {
             return courses.size();
         }
 
+        /**
+         * Represents a reusable recycler view item and associated metadata.
+         */
         class ViewHolder extends RecyclerView.ViewHolder {
             private final TextView courseCodeText;
             private final TextView courseTitleText;
             private final TextView instructorText;
 
+            /**
+             * Constructor method.
+             *
+             * @param itemView the items in the view featuring the views to be associated with the holder.
+             */
             public ViewHolder(@NonNull View itemView) {
                 super(itemView);
                 courseCodeText = itemView.findViewById(R.id.courseCodeText);
@@ -162,6 +221,12 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
                 });
             }
 
+            /**
+             * Associates the view holder with a specific course, passed in as an argument,
+             * making it ready to display.
+             *
+             * @param course the course to bind the view holder to.
+             */
             public void bind(Course course) {
                 courseCodeText.setText(course.getKey());
                 courseTitleText.setText(course.getTitle());
@@ -170,7 +235,10 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
         }
     }
 
-    // shows results courses in recycler view
+    /**
+     * Shows the results courses in recycler view
+     * @param results
+     */
     @Override
     public void displaySearchResults(List<Course> results) {
         if (results.isEmpty()) {
@@ -185,7 +253,11 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
         }
     }
 
-    // shows error messages during search
+
+    /**
+     * Shows an error message during the search
+     * @param message
+     */
     @Override
     public void displayError(String message) {
         Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_SHORT).show();
