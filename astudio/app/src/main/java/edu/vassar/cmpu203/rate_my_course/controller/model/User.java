@@ -1,10 +1,11 @@
 package edu.vassar.cmpu203.rate_my_course.controller.model;
 
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class User {
+public class User implements Serializable {
     public String username;
     public String password;
     private String school;

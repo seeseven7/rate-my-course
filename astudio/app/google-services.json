@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "405020261501",
+    "project_id": "team-2j-rmc",
+    "storage_bucket": "team-2j-rmc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:405020261501:android:69dfa49e9113f552eac514",
+        "android_client_info": {
+          "package_name": "edu.vassar.cmpu203.rate_my_course"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD1RnV2CVheClRsguye0O6RzBr2jFxzieo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
