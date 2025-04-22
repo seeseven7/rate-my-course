@@ -1,6 +1,6 @@
 *.iml
 .gradle
-.idea/**
+/local.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -10,5 +10,7 @@
 /captures
 .externalNativeBuild
 .cxx
-.gradle
 local.properties
+.idea/**
+out
+.gradle
