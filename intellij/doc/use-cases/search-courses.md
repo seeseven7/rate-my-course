@@ -158,6 +158,78 @@ end
 @enduml
 ```
 
+## Sequence Diagram in Android : Search Courses by Smart Search
+```plantuml
+@startuml
+mainframe sd: SearchCourses
+actor User as student
+
+participant "searchField : TextInputEditText" as text
+participant "createReview : Button" as button
+participant "backToSearch : Button" as back
+participant " : DisplaySearchFragment" as display
+participant " : DisplayCourseFragment" as fragment
+participant " : AddReviewFragment" as addReview
+participant "listener : Listener" as listener
+participant "course : Course" as course
+participant "review : Review" as review
+
+student -> text : Enter course
+text --> display : Search information being entered
+display -> listener : performSmartSearch()
+
+alt Full Course Code entered
+    display -> listener : onSearchByCourseCode(query)
+    listener -> course : onSearchByCourseCode(courseCode)
+    listener -> fragment : navigateToCourseDetails(Course course)
+else Department + Number entered
+    display -> listener : onSearchByDepartmentAndNumber(query)
+    listener -> course : onSearchByDepartmentAndNumber(deptAndNumber) 
+    listener -> display : displaySearchResults(results)
+    student -> display : Click on course
+    display -> listener: onCourseClickedExample(course)
+    listener -> course: onCourseClickedExample(course)
+    listener -> fragment : onCourseClickedExample(course)
+else Department entered
+    display -> listener : onSearchByDepartment(query)
+    listener -> course : onSearchByDepartment(department)
+    listener -> display : displaySearchResults(results)
+    display -> student : Show courses for department
+    student -> display : Click on course
+    display -> listener: onCourseClickedExample(course)
+    listener -> course: onCourseClickedExample(course)
+    listener -> fragment : onCourseClickedExample(course)
+end
+
+fragment -> student : Show course page for Selected Course
+
+student -> fragment : Scroll through Course Page
+alt Create review for Course
+    student -> button : Click __Create Review__
+    button --> fragment : Clicked create review button
+    fragment -> listener : onCreateReview()
+    listener -> addReview ** : onCreateReview()
+    addReview -> student : Display Add Review Page
+    ref over button, addReview, listener, course, review
+    WriteReview
+    end ref
+else Provide Review Feedback
+    ref over student, fragment, listener, review
+    ProvideReviewFeedback
+    end ref
+end
+
+student -> back : Click __Back__
+back --> fragment : Back button clicked
+fragment -> listener : returnToSearch()
+listener -> display : Return to search fragment
+display -> student : Display Search Screen
+@enduml
+```
+
+
+
+
 ## Sequence Diagram : Search by Instructor
 
-### Searching by Instructor will be added to the Program in Elaboration Iteration Phase 2. It is currently not implemented, and there is no current sequence diagram for the code.
+### Searching by Instructor will be added to the Program in Elaboration Iteration Phase 3. It is currently not implemented, and there is no current sequence diagram for the code. We were unable to implement it in Phase 2 due to issues with text to android system migration.

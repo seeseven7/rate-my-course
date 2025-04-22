@@ -31,6 +31,19 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
     private Map<Course, Review> user_reviews = new HashMap<>();
 
 
+    /**
+     * Called when time to create the view
+     *
+     * @param inflater The LayoutInflater object that can be used to inflate
+     * any views in the fragment,
+     * @param container If non-null, this is the parent view that the fragment's
+     * UI should be attached to.  The fragment should not add the view itself,
+     * but this can be used to generate the LayoutParams of the view.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed
+     * from a previous saved state as given here.
+     *
+     * @return
+     */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -39,6 +52,14 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
         return binding.getRoot();
     }
 
+    /**
+     * onViewCreated() overrides method of the same name from superclass. It is called by the
+     * android platform after the layout has been inflated, and before the view transitions to the
+     * created state.
+     *
+     * @param view the layout's root view
+     * @param savedInstanceState any saved state information to be restored (null if none exists).
+     */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -63,6 +84,10 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
         });
     }
 
+    /**
+     * Sets the listener for the fragment
+     * @param listener the listener object.
+     */
     @Override
     public void setListener(Listener listener) {
         this.listener = listener;
@@ -93,6 +118,16 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
             }
         }
 
+        /**
+         * RecyclerView. Adapter Called when RecyclerView needs a new RecyclerView.ViewHolder
+         * of the given type to represent an item.
+         *
+         * @param parent The ViewGroup into which the new View will be added after it is bound to
+         *               an adapter position.
+         * @param viewType The view type of the new View.
+         *
+         * @return the created view holder
+         */
         @NonNull
         @Override
         public ViewUserProfileFragment.UserReviewsAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -101,6 +136,13 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
             return new ViewUserProfileFragment.UserReviewsAdapter.ViewHolder(view);
         }
 
+        /**
+         * Called by RecyclerView to display the data at the specified position.
+         *
+         * @param holder The ViewHolder which should be updated to represent the contents of the
+         *        item at the given position in the data set.
+         * @param position The position of the item within the adapter's data set.
+         */
         @Override
         public void onBindViewHolder(@NonNull ViewUserProfileFragment.UserReviewsAdapter.ViewHolder holder, int position) {
             Course course = courses.get(position);
@@ -108,11 +150,19 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
             holder.bind(course, review);
         }
 
+        /**
+         * Returns the total number of courses in the data set held by the adapter.
+         *
+         * @return the total number of courses in the data set held by the adapter.
+         */
         @Override
         public int getItemCount() {
             return reviews.size();
         }
 
+        /**
+         * Represents a reusable recycler view item and associated metadata.
+         */
         class ViewHolder extends RecyclerView.ViewHolder {
             private final TextView courseKey;
             private final TextView reviewHeader;
@@ -121,6 +171,11 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
             private final TextView reviewTags;
             private final TextView reviewLikes;
 
+            /**
+             * Constructor method.
+             *
+             * @param itemView the items in the view featuring the views to be associated with the holder.
+             */
             public ViewHolder(@NonNull View itemView) {
                 super(itemView);
                 courseKey = itemView.findViewById(R.id.courseKey);
@@ -131,6 +186,13 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
                 reviewLikes = itemView.findViewById(R.id.reviewLikes);
             }
 
+            /**
+             * Associates the view holder with a specific course and review, passed in as an argument,
+             * making it ready to display.
+             *
+             * @param course the course to bind the view holder to.
+             * @param review the review to bind the view holder to
+             */
             public void bind(Course course, Review review) {
                 courseKey.setText(course.getKey());
                 reviewHeader.setText(review.header);

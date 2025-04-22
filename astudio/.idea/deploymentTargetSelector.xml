@@ -11,9 +11,6 @@
       <SelectionState runConfigName="DisplaySearchFragmentTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="AddReviewFragmentTest">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
       <SelectionState runConfigName="ViewUserProfileFragmentTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>

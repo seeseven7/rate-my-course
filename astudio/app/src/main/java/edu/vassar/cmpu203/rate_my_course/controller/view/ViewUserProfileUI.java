@@ -13,6 +13,9 @@ public interface ViewUserProfileUI {
      * to the user interface should implement.
      */
     interface Listener {
+        /**
+         * Used when clicking on return button to return to search fragment
+         */
         void onReturn();
     }
 

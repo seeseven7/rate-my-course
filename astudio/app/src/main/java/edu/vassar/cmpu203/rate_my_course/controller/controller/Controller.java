@@ -88,8 +88,10 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
     }
 
 
+    /**
+     * Adds a new review to the current course and delegates review creation to addReview
+     */
 
-    // adds a new review to the current course and delegates review creation to addReview
     @Override
     public void onAddReview(String header, int score, String message, List<String> tags, AddReviewUI ui) {
         if (currCourse != null) {
@@ -101,6 +103,9 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         }
     }
 
+    /**
+     * Creates new AddReviewFragment, sets the listener, and displays the fragment
+     */
     @Override
     public void onCreateReview() {
         AddReviewFragment arfrag = new AddReviewFragment();
@@ -108,7 +113,9 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         this.mainUI.displayFragment(arfrag);
     }
 
-
+    /**
+     * Returns to DisplayCourseFragment from the AddReviewFragment
+     */
     @Override
     public void onGoBackFromAddReview() {
         DisplayCourseFragment drfrag = new DisplayCourseFragment();
@@ -119,6 +126,9 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         this.mainUI.displayFragment(drfrag);
     }
 
+    /**
+     * Returns to DisplaySearchFragment
+     */
     @Override
     public void returnToSearch() {
         DisplaySearchFragment fragment = new DisplaySearchFragment();
@@ -126,12 +136,18 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         mainUI.displayFragment(fragment);
     }
 
+    /**
+     * Calls the returnToSearch() method
+     */
     @Override
     public void onReturn(){
         returnToSearch();
     }
 
-    // handles exact code searches
+
+    /**
+     *  Handles exact code searches, taking in the courseCode and finding its course if it exists
+     */
     @Override
     public void onSearchByCourseCode(String courseCode) {
         // normalize input
@@ -152,7 +168,9 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         }
     }
 
-    // handles department searches
+    /**
+     * Handles department searches, taking in the department and helping to populate display with courses in the department
+     */
     @Override
     public void onSearchByDepartment(String department) {
         List<Course> results = new ArrayList<>();
@@ -164,7 +182,9 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         ((DisplaySearchFragment) getCurrentFragment()).displaySearchResults(results);
     }
 
-    // handles middle ground
+    /**
+     * handles middle ground, taking in the department and a number and helps populate the display
+     */
     @Override
     public void onSearchByDepartmentAndNumber(String deptAndNumber) {
         try {
@@ -196,7 +216,11 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         }
     }
 
-    // receives course selection from search results
+
+    /**
+     * Recieves a course selection from search results and creates DisplayCourseFragment and populates course page information
+     * @param course
+     */
     @Override
     public void onCourseClickedExample(Course course) {
         this.currCourse = course;
@@ -208,6 +232,9 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         mainUI.displayFragment(fragment);
     }
 
+    /**
+     * Creates the ViewUserProfileFragment and navigates to the fragment display, populating the information
+     */
     @Override
     public void onUserProfileClicked(){
         ViewUserProfileFragment userfrag = new ViewUserProfileFragment();
@@ -220,11 +247,19 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         this.mainUI.displayFragment(userfrag);
     }
 
+    /**
+     * Gets the current fragment
+     * @return
+     */
     private Fragment getCurrentFragment() {
         return getSupportFragmentManager().findFragmentById(R.id.fragmentContainerView);
     }
 
-    // helper method for transition to Course Page, handles navigation
+
+    /**
+     * Helper method for transitioning to the course Page, acting as handles navigation
+     * @param course contains the course information for the display
+     */
     private void navigateToCourseDetails(Course course) {
         this.currCourse = course;
         DisplayCourseFragment fragment = new DisplayCourseFragment();
@@ -235,6 +270,11 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         mainUI.displayFragment(fragment);
     }
 
+    /**
+     * Fins the review in the course and updates it
+     * @param course the course being entered
+     * @param review the updated review
+     */
     public void updateReview(Course course, Review review) {
         // find and update the review in the course
         for (Review r : course.getReviews()) {
@@ -247,6 +287,11 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         }
     }
 
+    /**
+     * Retrieves the UserReviews for the designated user with the username
+     * @param username of the user
+     * @return the UserReviews
+     */
     public Map<Course, Review> getUserReviews(String username) {
         Map<Course, Review> userReviews = new HashMap<>();
         for (Course course : courses.values()) {
