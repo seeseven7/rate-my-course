@@ -12,6 +12,7 @@ import java.util.Map;
 
 import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
+import edu.vassar.cmpu203.rate_my_course.controller.model.CourseRegister;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.controller.model.User;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewFragment;
@@ -27,7 +28,7 @@ import edu.vassar.cmpu203.rate_my_course.controller.view.ViewUserProfileUI;
 public class Controller extends AppCompatActivity implements DisplaySearchUI.Listener, DisplayCourseUI.Listener, AddReviewUI.Listener, ViewUserProfileUI.Listener {
 
     public MainUI mainUI;
-    private final Map<String, Course> courses;
+    private CourseRegister courses = new CourseRegister();
     private Course currCourse;
 
     User user1 = new User("Teacher'sPet", "alpaca", "Vassar");
@@ -52,7 +53,6 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
     }
 
     public Controller() {
-        this.courses = new HashMap<>();
 
         // sample courses with reviews
         Course cmpu240 = new Course("CMPU", "240-51", "Theory of Computation", "MWF", "10:30-11:45", "Luke Hunsberger");
@@ -79,12 +79,12 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         art106.addReview("SleepySloth","Fantastic overview", 10, "Loved the Rococo art deep dive!", List.of("visual-learning", "historical"));
         art106.addReview("Frankenstein","Too much reading", 5, "Interesting content but workload was heavy.", List.of("reading-intensive", "time-consuming"));
 
-        this.courses.put(cmpu240.getKey(), cmpu240);
-        this.courses.put(cmpu24052.getKey(), cmpu24052);
-        this.courses.put(cmpu20351.getKey(), cmpu20351);
-        this.courses.put(cmpu24151.getKey(), cmpu24151);
-        this.courses.put(art106.getKey(), art106);
-        this.courses.put(cmpu10151.getKey(), cmpu10151);
+        this.courses.addCourse(cmpu240.getKey(), cmpu240);
+        this.courses.addCourse(cmpu24052.getKey(), cmpu24052);
+        this.courses.addCourse(cmpu20351.getKey(), cmpu20351);
+        this.courses.addCourse(cmpu24151.getKey(), cmpu24151);
+        this.courses.addCourse(art106.getKey(), art106);
+        this.courses.addCourse(cmpu10151.getKey(), cmpu10151);
     }
 
 
@@ -154,7 +154,7 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         String normalizedCode = courseCode.trim().toUpperCase();
 
         // check if course exists
-        Course course = courses.get(normalizedCode);
+        Course course = courses.getCourse(normalizedCode);
         if (course != null) {
             navigateToCourseDetails(course);
         } else {
@@ -173,12 +173,7 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
      */
     @Override
     public void onSearchByDepartment(String department) {
-        List<Course> results = new ArrayList<>();
-        for (Course course : courses.values()) {
-            if (course.department.equalsIgnoreCase(department)) {
-                results.add(course);
-            }
-        }
+        List results = courses.getDeptCourse(department);
         ((DisplaySearchFragment) getCurrentFragment()).displaySearchResults(results);
     }
 
@@ -192,13 +187,7 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
             String dept = parts[0];
             String number = parts[1];
 
-            List<Course> results = new ArrayList<>();
-            for (Course course : courses.values()) {
-                if (course.department.equalsIgnoreCase(dept) &&
-                        course.courseCode.startsWith(number + "-")) {
-                    results.add(course);
-                }
-            }
+            List results = courses.getDeptNumCourse(dept, number);
 
             runOnUiThread(() -> {
                 Fragment current = getCurrentFragment();
@@ -293,15 +282,7 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
      * @return the UserReviews
      */
     public Map<Course, Review> getUserReviews(String username) {
-        Map<Course, Review> userReviews = new HashMap<>();
-        for (Course course : courses.values()) {
-            for (Review review : course.getReviews()) {
-                if (review.author.equals(username)) {
-                    userReviews.put(course, review);
-                }
-            }
-        }
-        return userReviews;
+        return courses.getUserReviews(username);
     }
 
 }
