@@ -51,10 +51,11 @@ public class Course implements Serializable {
      * @param message
      * @param tags
      */
-    public void addReview(String author, String header, int score, String message, List<String> tags) {
-        Review review = new Review(author, header, score, message, tags);
+    public Review addReview(String author, String header, int score, String message, List<String> tags) {
+        Review review = new Review(getKey(), author, header, score, message, tags);
         this.reviews.add(review);
         setAvgScore();
+        return review;
     }
 
     /**

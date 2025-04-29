@@ -3,12 +3,14 @@ package edu.vassar.cmpu203.rate_my_course.controller.model;
 import java.io.Serializable;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class Review implements Serializable {
     private static final long serialVersionUID = 1L;
     public String author;
     public String header;
+    public String course;
     public int score;
     public int likes;
     public boolean flagged;
@@ -17,7 +19,7 @@ public class Review implements Serializable {
     public Set<String> likedByUsers;
 
 
-    public Review(String author, String header, int score, String message, List<String> tags) {
+    public Review(String courseid, String author, String header, int score, String message, List<String> tags) {
         this.author = author;
         this.likes = 0;
         this.score = score;
@@ -26,6 +28,7 @@ public class Review implements Serializable {
         this.header = header;
         this.message = message;
         this.tags = tags;
+        this.course = courseid;
     }
 
     /**

@@ -20,14 +20,11 @@ public class User implements Serializable {
     /**
      * creates a Review object from the provided header, score, message, and tags
      *
-     * @param author string representing the author
-     * @param header string representing review title
-     * @param score int representing score given to course
-     * @param message string representing body of review
-     * @param tags list of strings representing tags
+     * @param course a course
+     * @param review is the review being added to the course
+     *
      */
-    public void addUserReview(Course course, String author, String header, int score, String message, List<String> tags) {
-        Review review = new Review(author, header, score, message, tags);
+    public void addUserReview(Course course, Review review) {
         this.userReviews.put(course, review);
     }
 

@@ -8,11 +8,15 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.text.Editable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import com.google.android.material.snackbar.Snackbar;
+
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -80,6 +84,25 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
             @Override
             public void onClick(View view) {
                 listener.onReturn();
+            }
+        });
+
+        this.binding.changeUsername.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                final Editable username = ViewUserProfileFragment.this.binding.usernameText.getText();
+                final String name = username.toString();
+
+                if (name.isBlank()) {
+                    Snackbar.make(v, "There are no changes to the existing Username. Please enter the new username in the field Username:", Snackbar.LENGTH_SHORT).show();
+                }
+
+                if (ViewUserProfileFragment.this.listener != null) {
+                    ViewUserProfileFragment.this.listener.onChangeUsername(name, ViewUserProfileFragment.this);
+
+                    username.clear();
+                }
             }
         });
     }
