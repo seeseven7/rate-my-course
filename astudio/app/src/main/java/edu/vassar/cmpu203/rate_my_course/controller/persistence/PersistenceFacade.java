@@ -6,21 +6,44 @@ import androidx.annotation.NonNull;
 
 import edu.vassar.cmpu203.rate_my_course.controller.model.CourseRegister;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
+import edu.vassar.cmpu203.rate_my_course.controller.model.User;
 
 
 public interface PersistenceFacade {
+
+
     /**
      * Interface that classes interested in being notified of data-generating events
      * from the persistence layer should implement.
      */
-    interface Listener {
+    interface DataListener<T> {
 
         /**
-         * Called when the receiver has been fully loaded/received.
-         *
-         * @param ledger the ledger that was just received
+         * Called when the requested data is successfully received.
+         * @param data the data that was received from the persistence subsystem.
          */
-        void onCourseRegisterReceived(@NonNull CourseRegister ledger);
+        void onDataReceived(@NonNull T data);
+
+        /**
+         * Called when the requested data isn't found in the underlying persistence subsystem.
+         */
+        void onNoDataFound();
+    }
+
+
+    /**
+     * Interface that classes interested in being notified of binary (i.e., true vs false) events
+     * from the persistence layer should implement.
+     */
+    interface BinaryResultListener {
+        /**
+         * Called when the answer to the issued query is positive.
+         */
+        void onYesResult();
+        /**
+         * Called when the answer to the issued query is negative.
+         */
+        void onNoResult();
     }
 
     /**
@@ -35,5 +58,25 @@ public interface PersistenceFacade {
      *
      * @param listener the observer to be notified of query result.
      */
-    void loadCourseRegister(@NonNull final Listener listener);
+    void loadCourseRegister(@NonNull final DataListener<CourseRegister> listener);
+
+    /**
+     *  Creates an entry for the specified User in the underlying persistence subsystem.
+     *
+     * @param user the user to be created
+     * @param listener the observer to be notified of the query result. OnYesResult() is called if
+     *                 a new user was created. Conversely, OnNoResult() is called if a user with
+     *                 the specified username already existed.
+     */
+    void createUserIfNotExists(@NonNull User user, @NonNull BinaryResultListener listener);
+
+    /**
+     * Retrieves the User with the specified username from the underlying persistence subsystem.
+     *
+     * @param username the username of the user to be retrieved.
+     * @param listener observer to be notified of query result. onDataReceived() is called if a
+     *                 user with the specified username was found. Otherwise, onNoDataFound() is
+     *                 called.
+     */
+    void retrieveUser(@NonNull String username, @NonNull DataListener<User> listener);
 }

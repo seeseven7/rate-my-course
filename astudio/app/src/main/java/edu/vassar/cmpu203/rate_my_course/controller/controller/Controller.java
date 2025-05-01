@@ -27,6 +27,8 @@ import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.model.CourseRegister;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.controller.model.User;
+import edu.vassar.cmpu203.rate_my_course.controller.persistence.FirestoreFacade;
+import edu.vassar.cmpu203.rate_my_course.controller.persistence.PersistenceFacade;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseFragment;
@@ -42,8 +44,10 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
     public MainUI mainUI;
     private CourseRegister courses = new CourseRegister();
     private Course currCourse;
+    private PersistenceFacade persistenceFacade; // data persistence delegate
     private FirebaseFirestore db = FirebaseFirestore.getInstance();
     private String userID;
+    private User curUser = new User(); // keeps track of who the currently logged-on user is
 
     User user1 = new User("Teacher'sPet", "alpaca", "Vassar");
     User user2 = new User("SleepySloth", "wonder!", "Vassar");
@@ -64,6 +68,8 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         mainUI.displayFragment(fragment);
 
         setContentView(this.mainUI.getRootView());
+
+        this.persistenceFacade = new FirestoreFacade(); // init persistence facade
 
         Map<String, Object> user1Map = new HashMap<>();
         user1Map.put("username", "DefaultUser");
