@@ -17,6 +17,7 @@ public interface ViewUserProfileUI {
          * Used when clicking on return button to return to search fragment
          */
         void onReturn();
+        void onChangeUsername(String username, ViewUserProfileUI ui);
     }
 
     /**

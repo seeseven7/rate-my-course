@@ -1,9 +1,21 @@
 package edu.vassar.cmpu203.rate_my_course.controller.controller;
 
 import android.os.Bundle;
+import android.util.Log;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.CollectionReference;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.firestore.SetOptions;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -15,6 +27,8 @@ import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.model.CourseRegister;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.controller.model.User;
+import edu.vassar.cmpu203.rate_my_course.controller.persistence.FirestoreFacade;
+import edu.vassar.cmpu203.rate_my_course.controller.persistence.PersistenceFacade;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseFragment;
@@ -30,6 +44,10 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
     public MainUI mainUI;
     private CourseRegister courses = new CourseRegister();
     private Course currCourse;
+    private PersistenceFacade persistenceFacade; // data persistence delegate
+    private FirebaseFirestore db = FirebaseFirestore.getInstance();
+    private String userID;
+    private User curUser = new User(); // keeps track of who the currently logged-on user is
 
     User user1 = new User("Teacher'sPet", "alpaca", "Vassar");
     User user2 = new User("SleepySloth", "wonder!", "Vassar");
@@ -50,6 +68,33 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         mainUI.displayFragment(fragment);
 
         setContentView(this.mainUI.getRootView());
+
+        this.persistenceFacade = new FirestoreFacade(); // init persistence facade
+
+        Map<String, Object> user1Map = new HashMap<>();
+        user1Map.put("username", "DefaultUser");
+        user1Map.put("password", "govassar");
+        user1Map.put("school", "Vassar");
+
+        CollectionReference userRef = db.collection("users");
+        DocumentReference docref = userRef.document();
+        String docid = docref.getId();
+        userID = docid;
+
+        Log.i("rate_my_course", docid);
+        docref.set(user1Map, SetOptions.merge()).addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(@NonNull Void avoid) {
+                        Log.d("rate_my_course", "User updated successfully");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.w("rate_my_course", "Error updating user", e);
+                    }
+                });
+
     }
 
     public Controller() {
@@ -97,9 +142,67 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
         if (currCourse != null) {
             String author = defaultUser.getUsername();
 
-            defaultUser.addUserReview(currCourse, author, header, score, message, tags);
-            currCourse.addReview(author, header, score, message, tags);
-            onGoBackFromAddReview();
+            Review review = currCourse.addReview(author, header, score, message, tags);
+            defaultUser.addUserReview(currCourse, review);
+
+            Map<String, Object> newReview = new HashMap<>();
+            newReview.put("Course", currCourse.getKey());
+            newReview.put("Author", author);
+            newReview.put("Header", header);
+            newReview.put("Score", score);
+            newReview.put("Message", message);
+            newReview.put("Tags", tags);
+
+            CollectionReference arRef = db.collection("reviews");
+            DocumentReference courseRef = db.collection("courses").document(currCourse.getKey());
+            DocumentReference urRef = db.collection("users").document(userID);
+
+
+            DocumentReference docref = arRef.document();
+            String docid = docref.getId();
+            Log.i("rate_my_course", docid);
+            docref.set(newReview, SetOptions.merge()).addOnSuccessListener(new OnSuccessListener<Void>() {
+                        @Override
+                        public void onSuccess(@NonNull Void avoid) {
+                            Log.d("rate_my_course", "User updated successfully");
+                            onGoBackFromAddReview();
+                        }
+                    })
+                    .addOnFailureListener(new OnFailureListener() {
+                        @Override
+                        public void onFailure(@NonNull Exception e) {
+                            Log.w("rate_my_course", "Error updating user", e);
+                        }
+                    });
+
+            courseRef
+                    .update("reviews", newReview)
+                    .addOnSuccessListener(new OnSuccessListener<Void>() {
+                        @Override
+                        public void onSuccess(Void aVoid) {
+                            Log.d("rate_my_course", "Course reviews successfully updated!");
+                        }
+                    })
+                    .addOnFailureListener(new OnFailureListener() {
+                        @Override
+                        public void onFailure(@NonNull Exception e) {
+                            Log.w("rate_my_course", "Error updating document", e);
+                        }
+                    });
+            urRef
+                    .update("user_reviews", newReview)
+                    .addOnSuccessListener(new OnSuccessListener<Void>() {
+                        @Override
+                        public void onSuccess(Void aVoid) {
+                            Log.d("rate_my_course", "User reviews successfully updated!");
+                        }
+                    })
+                    .addOnFailureListener(new OnFailureListener() {
+                        @Override
+                        public void onFailure(@NonNull Exception e) {
+                            Log.w("rate_my_course", "Error updating document", e);
+                        }
+                    });
         }
     }
 
@@ -283,6 +386,9 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
      */
     public Map<Course, Review> getUserReviews(String username) {
         return courses.getUserReviews(username);
+    }
+    public void onChangeUsername(String username, ViewUserProfileUI ui){
+
     }
 
 }

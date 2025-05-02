@@ -1,8 +1,13 @@
 package edu.vassar.cmpu203.rate_my_course.controller.model;
 
+import androidx.annotation.NonNull;
+
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 
 public class Course implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -14,6 +19,11 @@ public class Course implements Serializable {
     public String instructor;
     List<Review> reviews;
     float avgScore;
+
+    /**
+     * Empty Constructor
+     */
+    public Course() {}
 
     /**
      * Initializes a new course object
@@ -51,10 +61,11 @@ public class Course implements Serializable {
      * @param message
      * @param tags
      */
-    public void addReview(String author, String header, int score, String message, List<String> tags) {
-        Review review = new Review(author, header, score, message, tags);
+    public Review addReview(String author, String header, int score, String message, List<String> tags) {
+        Review review = new Review(getKey(), author, header, score, message, tags);
         this.reviews.add(review);
         setAvgScore();
+        return review;
     }
 
     /**
@@ -107,5 +118,54 @@ public class Course implements Serializable {
             }
         }
         return sb.toString();
+    }
+
+    /**
+     * Converts sale into key-value map with string keys.
+     *
+     * @return a map representation of the sale.
+     */
+    @NonNull
+    public Map<String, Object> toMap() {
+        Map<String,Object> map = new HashMap<>();
+
+        map.put("department", this. department);
+        map.put("courseCode", this.courseCode);
+        map.put("title", this.title);
+        map.put("days", this.days);
+        map.put("time", this.time);
+        map.put("instructor", this.instructor);
+        map.put("average_score", this.avgScore);
+
+        List<Map<String,Object>> courseReviews = new LinkedList<>();
+        for (Review r: this.reviews)
+            courseReviews.add(r.toMap());
+        map.put("reviews", courseReviews);
+
+        return map;
+    }
+
+    /**
+     * Builds and returns a sale from a key-value map with string keys.
+     *
+     * @return a sale containing the same information as the map.
+     */
+    @NonNull
+    public static Course fromMap(@NonNull Map<String,Object> map) {
+        final Course course = new Course();
+
+        course.department = (String)map.get("department");
+        course.courseCode = (String)map.get("courseCode");
+        course.title = (String)map.get("title");
+        course.days = (String)map.get("days");
+        course.time = (String)map.get("time");
+        course.instructor = (String)map.get("instructor");
+        course.avgScore = (float)map.get("average_score");
+        final List<Map<String,Object>> courseReviews = (List<Map<String,Object>>)map.get("reviews");
+
+        for (Map<String,Object> r : courseReviews)
+            course.reviews.add(Review.fromMap(r));
+
+        return course;
     }
 }

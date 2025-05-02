@@ -1,14 +1,21 @@
 package edu.vassar.cmpu203.rate_my_course.controller.model;
 
+
+import androidx.annotation.NonNull;
+
 import java.io.Serializable;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class Review implements Serializable {
     private static final long serialVersionUID = 1L;
     public String author;
     public String header;
+    public String course;
     public int score;
     public int likes;
     public boolean flagged;
@@ -17,7 +24,7 @@ public class Review implements Serializable {
     public Set<String> likedByUsers;
 
 
-    public Review(String author, String header, int score, String message, List<String> tags) {
+    public Review(String courseid, String author, String header, int score, String message, List<String> tags) {
         this.author = author;
         this.likes = 0;
         this.score = score;
@@ -26,6 +33,7 @@ public class Review implements Serializable {
         this.header = header;
         this.message = message;
         this.tags = tags;
+        this.course = courseid;
     }
 
     /**
@@ -58,4 +66,47 @@ public class Review implements Serializable {
                 "Tags:" + tags + "Likes: " + likes
                 + "-----------------------\n";
     }
+
+    /**
+     * Converts the review into key-value map with string keys.
+     *
+     * @return a map representation of the review.
+     */
+    @NonNull
+    public Map<String, Object> toMap() {
+        Map<String,Object> map = new HashMap<>();
+
+        map.put("author", this.author);
+        map.put("course", this.course);
+        map.put("header", this.header);
+        map.put("score", this.score);
+        map.put("likes", this.likes);
+        map.put("flagged", this.flagged);
+        map.put("message", this.message);
+        map.put("tags", this.tags);
+        map.put("liked_by_users", this.likedByUsers);
+
+        return map;
+    }
+
+    /**
+     * Builds and returns a return from a key-value map with string keys.
+     *
+     * @return a review containing the same information as the map.
+     */
+    @NonNull
+    public static Review fromMap(Map<String,Object> map) {
+        String author = (String) map.get("author");
+        String header = (String) map.get("header");
+        String course = (String) map.get("course");
+        int score = (int) map.get("score");
+        int likes = (int) map.get("likes");
+        boolean flagged = (boolean) map.get("flagged");
+        String message = (String) map.get("message");
+        List<String> tags = (List<String>) map.get("tags");
+        Set<String> likedByUsers = (Set<String>) map.get("liked_by_users");
+
+        return new Review(course, author, header, score, message,tags);
+    }
+
 }
