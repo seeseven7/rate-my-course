@@ -338,7 +338,7 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         } else {
             // safely show error in fragment
             runOnUiThread(() -> {
-                Fragment current = getCurrentFragment();
+                Fragment current = this.mainUI.getCurrentFragment();
                 if (current instanceof DisplaySearchUI) {
                     ((DisplaySearchUI) current).displayError("Course not found: " + normalizedCode);
                 }
@@ -352,7 +352,7 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     @Override
     public void onSearchByDepartment(String department) {
         List results = courses.getDeptCourse(department);
-        ((DisplaySearchFragment) getCurrentFragment()).displaySearchResults(results);
+        ((DisplaySearchFragment) this.mainUI.getCurrentFragment()).displaySearchResults(results);
     }
 
     /**
@@ -368,14 +368,14 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
             List results = courses.getDeptNumCourse(dept, number);
 
             runOnUiThread(() -> {
-                Fragment current = getCurrentFragment();
+                Fragment current = this.mainUI.getCurrentFragment();
                 if (current instanceof DisplaySearchUI) {
                     ((DisplaySearchUI) current).displaySearchResults(results);
                 }
             });
         } catch (Exception e) {
             runOnUiThread(() -> {
-                Fragment current = getCurrentFragment();
+                Fragment current = this.mainUI.getCurrentFragment();
                 if (current instanceof DisplaySearchUI) {
                     ((DisplaySearchUI) current).displayError("Invalid department/number format");
                 }
@@ -415,15 +415,6 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     }
 
     /**
-     * Gets the current fragment
-     * @return
-     */
-    private Fragment getCurrentFragment() {
-        return getSupportFragmentManager().findFragmentById(R.id.fragmentContainerView);
-    }
-
-
-    /**
      * Helper method for transitioning to the course Page, acting as handles navigation
      * @param course contains the course information for the display
      */
@@ -459,7 +450,8 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
      * @param username of the user
      * @return the UserReviews
      */
-    public Map<Course, Review> getUserReviews(String username) {
+    @Override
+    public Map<Course, Review> onGetUserReviews(String username) {
         return courses.getUserReviews(username);
     }
     public void onChangeUsername(String username, ViewUserProfileUI ui){

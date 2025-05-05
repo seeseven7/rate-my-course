@@ -49,6 +49,14 @@ import edu.vassar.cmpu203.rate_my_course.databinding.ActivityMainBinding;
         }
 
         /**
+         * Gets the current fragment
+         * @return
+         */
+        public Fragment getCurrentFragment() {
+            return this.fmanager.findFragmentById(this.binding.fragmentContainerView.getId());
+        }
+
+        /**
          * Retrieve the graphical widget (android view) at the root of the screen hierarchy.
          *
          * @return the screen's root android view (widget)

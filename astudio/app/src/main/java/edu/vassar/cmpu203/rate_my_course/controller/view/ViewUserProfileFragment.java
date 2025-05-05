@@ -72,7 +72,7 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
                 getArguments().getString("username") : null;
 
         if (username != null && listener != null) {
-            this.user_reviews = ((Controller)requireActivity()).getUserReviews(username);
+            this.user_reviews = listener.onGetUserReviews(username);
         }
 
         // initialize RecyclerView once
