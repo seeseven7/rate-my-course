@@ -7,24 +7,17 @@ import java.util.List;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 
-public interface ViewUserProfileUI {
+public interface ViewUserProfileUI extends UI {
     /**
      * Interface that classes interested in being notified of events happening
      * to the user interface should implement.
      */
-    interface Listener {
+    interface Listener extends UI.Listener{
         /**
          * Used when clicking on return button to return to search fragment
          */
         void onReturn();
         void onChangeUsername(String username, ViewUserProfileUI ui);
     }
-
-    /**
-     * Sets the listener object to be notified of events of interest originating in the user interface.
-     *
-     * @param listener the listener object.
-     */
-    void setListener(final ViewUserProfileUI.Listener listener);
 
 }

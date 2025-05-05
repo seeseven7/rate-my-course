@@ -3,8 +3,8 @@ package edu.vassar.cmpu203.rate_my_course.controller.view;
 import java.util.List;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 
-public interface DisplaySearchUI {
-    interface Listener {
+public interface DisplaySearchUI extends UI{
+    interface Listener extends UI.Listener{
         /**
          * Called when searching by course code, passing on String to the controller
          *

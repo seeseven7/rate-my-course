@@ -16,6 +16,7 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.SetOptions;
+import com.google.firebase.firestore.Source;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,15 +32,18 @@ import edu.vassar.cmpu203.rate_my_course.controller.persistence.FirestoreFacade;
 import edu.vassar.cmpu203.rate_my_course.controller.persistence.PersistenceFacade;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.AddReviewUI;
+import edu.vassar.cmpu203.rate_my_course.controller.view.AuthFragment;
+import edu.vassar.cmpu203.rate_my_course.controller.view.AuthUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplayCourseUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.DisplaySearchUI;
 import edu.vassar.cmpu203.rate_my_course.controller.view.MainUI;
+import edu.vassar.cmpu203.rate_my_course.controller.view.NgpFragFactory;
 import edu.vassar.cmpu203.rate_my_course.controller.view.ViewUserProfileFragment;
 import edu.vassar.cmpu203.rate_my_course.controller.view.ViewUserProfileUI;
 
-public class Controller extends AppCompatActivity implements DisplaySearchUI.Listener, DisplayCourseUI.Listener, AddReviewUI.Listener, ViewUserProfileUI.Listener {
+public class Controller extends AppCompatActivity implements AuthUI.Listener, DisplaySearchUI.Listener, DisplayCourseUI.Listener, AddReviewUI.Listener, ViewUserProfileUI.Listener {
 
     public MainUI mainUI;
     private CourseRegister courses = new CourseRegister();
@@ -59,6 +63,8 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
 
     // initializes first screen when opening app
     protected void onCreate(Bundle savedInstanceState) {
+        // custom frag
+        this.getSupportFragmentManager().setFragmentFactory(new NgpFragFactory(this));
         super.onCreate(savedInstanceState);
 
         this.mainUI = new MainUI(this);
@@ -71,29 +77,35 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
 
         this.persistenceFacade = new FirestoreFacade(); // init persistence facade
 
-        Map<String, Object> user1Map = new HashMap<>();
-        user1Map.put("username", "DefaultUser");
-        user1Map.put("password", "govassar");
-        user1Map.put("school", "Vassar");
+        if (savedInstanceState == null) { // indicates first activity launch
+            this.onAuth();
+        }
 
-        CollectionReference userRef = db.collection("users");
-        DocumentReference docref = userRef.document();
-        String docid = docref.getId();
-        userID = docid;
+//        Map<String, Object> user1Map = new HashMap<>();
+//        user1Map.put("username", "thissucks!");
+//        user1Map.put("password", "why!!!");
+//        user1Map.put("school", "Vassar");
+//
+//        CollectionReference userRef = db.collection("users");
+//        DocumentReference docref = userRef.document();
+//        String docid = docref.getId();
+//        userID = docid;
+//
+//        Log.i("rate_my_course", docid);
+//        docref.set(user1Map, SetOptions.merge()).addOnSuccessListener(new OnSuccessListener<Void>() {
+//                    @Override
+//                    public void onSuccess(@NonNull Void avoid) {
+//                        Log.d("rate_my_course", "User updated successfully");
+//                    }
+//                })
+//                .addOnFailureListener(new OnFailureListener() {
+//                    @Override
+//                    public void onFailure(@NonNull Exception e) {
+//                        Log.w("rate_my_course", "Error updating user", e);
+//                    }
+//                });
 
-        Log.i("rate_my_course", docid);
-        docref.set(user1Map, SetOptions.merge()).addOnSuccessListener(new OnSuccessListener<Void>() {
-                    @Override
-                    public void onSuccess(@NonNull Void avoid) {
-                        Log.d("rate_my_course", "User updated successfully");
-                    }
-                })
-                .addOnFailureListener(new OnFailureListener() {
-                    @Override
-                    public void onFailure(@NonNull Exception e) {
-                        Log.w("rate_my_course", "Error updating user", e);
-                    }
-                });
+
 
     }
 
@@ -205,6 +217,69 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
                     });
         }
     }
+
+    /**
+     * Helper method that displays the auth fragment.
+     */
+    private void onAuth() {
+        AuthFragment afrag = new AuthFragment();
+        afrag.setListener(this);
+        this.mainUI.displayFragment(afrag);
+    }
+
+    /* AuthUI.Listener implementation start */
+    /**
+     * Called to indicate the user's desire to register an account.
+     *
+     * @param school the user-provided school.
+     * @param username the user-provided username.
+     * @param password the user-provided password.
+     * @param ui the generator of the event.
+     */
+    @Override
+    public void onRegister(String school, String username, String password, AuthUI ui) {
+        User user = new User(school, username, password);
+        this.persistenceFacade.createUserIfNotExists(user, new PersistenceFacade.BinaryResultListener() {
+            @Override
+            public void onYesResult(String docID) { // successfully registered
+                userID = docID;
+                ui.onRegisterSuccess();
+            }
+
+            @Override
+            public void onNoResult() { // user with specified username already exists
+                ui.onUserAlreadyExists();
+            }
+        });
+    }
+
+    /**
+     * Called to indicate the user's desire to sign onto the system.
+     *
+     * @param school the user-provided school.
+     * @param username the user-provided username.
+     * @param password the user-provided password.
+     * @param ui the generator of the event.
+     */
+    @Override
+    public void onSigninAttempt(String school, String username, String password, AuthUI ui) {
+        this.persistenceFacade.retrieveUser(username, new PersistenceFacade.DataListener<User>() {
+            @Override
+            public void onDataReceived(String docID, @NonNull User user) { // user exists
+                userID = docID;
+                if (user.validatePassword(password) && user.validateSchool(school)){ // is the password correct?
+                    Controller.this.curUser = user;
+                    Controller.this.onReturn();
+                } else ui.onInvalidCredentials(); // incorrect password
+            }
+
+            @Override
+            public void onNoDataFound() { // user doesn't exist
+                ui.onInvalidCredentials();
+            }
+        });
+    }
+    /* AuthUI.Listener implementation end */
 
     /**
      * Creates new AddReviewFragment, sets the listener, and displays the fragment

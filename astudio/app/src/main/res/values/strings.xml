@@ -7,9 +7,17 @@
     <string name="review_message">Please write your review.</string>
     <string name="review_tags">Please enter up to 20 descriptive tags. Individual tags must be separated by ", ".</string>
     <string name="delete">Delete</string>
-    <string name="username">Username: </string>
-    <string name="password">Password: </string>
-    <string name="school">School: </string>
+    <string name="username_label">Username: </string>
+    <string name="password_label">Password: </string>
+    <string name="school_label">School: </string>
+    <string name="school_hint">Type in your School</string>
+    <string name="username_hint">Type in your username</string>
+    <string name="password_hint">Type in your password</string>
+    <string name="register_button">Register</string>
+    <string name="signin_button">Sign in</string>
+    <string name="registration_success_msg">Registration successful. Please sign in now.</string>
+    <string name="user_already_exists_msg">Registration failed. Username already exists.</string>
+    <string name="invalid_credentials_msg">Signin failed. Invalid credentials.</string>
 
 
 </resources>

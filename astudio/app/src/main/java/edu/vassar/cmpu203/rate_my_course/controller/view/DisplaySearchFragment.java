@@ -91,11 +91,13 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
     }
 
     /**
-     * Sets the listener object to be notified of events of interest originating in the user interface
-     * @param listener
+     * Sets the listener object  to be notified of events of interest originating in the user interface.
+     *
+     * @param listener the listener object.
      */
-    public void setListener(Listener listener) {
-        this.listener = listener;
+    @Override
+    public <L extends UI.Listener> void setListener(final L listener) {
+        if (listener instanceof DisplaySearchUI.Listener) this.listener = (DisplaySearchUI.Listener) listener;
     }
 
 
