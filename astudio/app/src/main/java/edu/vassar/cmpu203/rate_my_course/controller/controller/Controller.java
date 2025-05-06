@@ -73,14 +73,14 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         this.getSupportFragmentManager().setFragmentFactory(new NgpFragFactory(this));
         super.onCreate(savedInstanceState);
 
-//        // load courses from file
-//        String rawData = CourseLoader.loadFromAssets(this);
-//        List<Course> parsedCourses = CourseParser.parse(rawData);
-//
-//        // add to course register
-//        for (Course course : parsedCourses) {
-//            courses.addCourse(course.getKey(), course);
-//        }
+        // load courses from file
+        String rawData = CourseLoader.loadFromAssets(this);
+        List<Course> parsedCourses = CourseParser.parse(rawData);
+
+        // add to course register
+        for (Course course : parsedCourses) {
+            courses.addCourse(course.getKey(), course);
+        }
 
         this.mainUI = new MainUI(this);
 
@@ -124,20 +124,20 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
 
     }
 
-    //
-//    private String loadCourseData() {
-//        StringBuilder sb = new StringBuilder();
-//        try (InputStream is = getAssets().open("courses.txt");
-//             BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
-//            String line;
-//            while ((line = br.readLine()) != null) {
-//                sb.append(line).append("\n");
-//            }
-//        } catch (IOException e) {
-//            Log.e("Controller", "Error loading course data", e);
-//        }
-//        return sb.toString();
-//    }
+
+    private String loadCourseData() {
+        StringBuilder sb = new StringBuilder();
+        try (InputStream is = getAssets().open("courses.txt");
+             BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                sb.append(line).append("\n");
+            }
+        } catch (IOException e) {
+            Log.e("Controller", "Error loading course data", e);
+        }
+        return sb.toString();
+    }
 
     public Controller() {
 
@@ -178,7 +178,6 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     /**
      * Adds a new review to the current course and delegates review creation to addReview
      */
-
     @Override
     public void onAddReview(String header, int score, String message, List<String> tags, AddReviewUI ui) {
         if (currCourse != null) {
