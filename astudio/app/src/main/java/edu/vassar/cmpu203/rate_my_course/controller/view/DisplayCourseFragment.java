@@ -266,7 +266,13 @@ public class DisplayCourseFragment extends Fragment implements DisplayCourseUI {
         
     }
 
-    // sets listener for fragment
+    /**
+     * Sets the listener object  to be notified of events of interest originating in the user interface.
+     *
+     * @param listener the listener object.
+     */
     @Override
-    public void setListener(final DisplayCourseUI.Listener listener) { this.listener = listener; }
+    public <L extends UI.Listener> void setListener(final L listener) {
+        if (listener instanceof DisplayCourseUI.Listener) this.listener = (DisplayCourseUI.Listener) listener;
+    }
 }

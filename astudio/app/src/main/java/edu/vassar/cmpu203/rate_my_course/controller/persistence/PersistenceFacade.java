@@ -22,7 +22,7 @@ public interface PersistenceFacade {
          * Called when the requested data is successfully received.
          * @param data the data that was received from the persistence subsystem.
          */
-        void onDataReceived(@NonNull T data);
+        void onDataReceived(String docID, @NonNull T data);
 
         /**
          * Called when the requested data isn't found in the underlying persistence subsystem.
@@ -39,7 +39,7 @@ public interface PersistenceFacade {
         /**
          * Called when the answer to the issued query is positive.
          */
-        void onYesResult();
+        void onYesResult(String userID);
         /**
          * Called when the answer to the issued query is negative.
          */

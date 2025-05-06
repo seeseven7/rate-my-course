@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.firestore.CollectionReference;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
@@ -57,15 +58,15 @@ public class FirestoreFacade implements PersistenceFacade {
         this.retrieveUser(user.getUsername(),
                 new DataListener<>() {
                     @Override
-                    public void onDataReceived(@NonNull User user) { // username already exists
+                    public void onDataReceived(String docID, @NonNull User user) { // username already exists
                         listener.onNoResult();
                     }
 
                     @Override
                     public void onNoDataFound() { // username doesn't yet exist, so create new user
-                        usersCref.document(user.getUsername())
-                                .set(user.toMap())
-                                .addOnSuccessListener(unused -> listener.onYesResult());
+                        DocumentReference userRef = usersCref.document();
+                        userRef.set(user.toMap())
+                                .addOnSuccessListener(unused -> listener.onYesResult(userRef.getId()));
                     }
                 });
     }
@@ -89,7 +90,7 @@ public class FirestoreFacade implements PersistenceFacade {
                         if (!qsnap.isEmpty()) {
                             DocumentSnapshot dsnap = qsnap.getDocuments().get(0);
                             User user = User.fromMap(dsnap.getData());
-                            listener.onDataReceived(user);
+                            listener.onDataReceived(dsnap.getId(), user);
                         }
                         else listener.onNoDataFound();
                     }

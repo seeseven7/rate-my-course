@@ -108,12 +108,13 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
     }
 
     /**
-     * Sets the listener for the fragment
+     * Sets the listener object  to be notified of events of interest originating in the user interface.
+     *
      * @param listener the listener object.
      */
     @Override
-    public void setListener(Listener listener) {
-        this.listener = listener;
+    public <L extends UI.Listener> void setListener(final L listener) {
+        if (listener instanceof ViewUserProfileUI.Listener) this.listener = (ViewUserProfileUI.Listener) listener;
     }
 
 

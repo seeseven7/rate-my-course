@@ -115,10 +115,13 @@ public class AddReviewFragment extends Fragment implements AddReviewUI{
 
 
     /**
-     * Sets the listener for the fragment
+     * Sets the listener object  to be notified of events of interest originating in the user interface.
+     *
      * @param listener the listener object.
      */
     @Override
-    public void setListener(final Listener listener) { this.listener = listener; }
+    public <L extends UI.Listener> void setListener(final L listener) {
+        if (listener instanceof AddReviewUI.Listener) this.listener = (AddReviewUI.Listener) listener;
+    }
 
 }

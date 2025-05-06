@@ -6,6 +6,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class User implements Serializable {
     public String username;
@@ -25,7 +26,7 @@ public class User implements Serializable {
      * @param word the user's password.
      * @param schoolName the user's school.
      */
-    public User(String name, String word, String schoolName){
+    public User(String schoolName, String name, String word){
         this.username = name;
         this.password = new AuthKey(word);
         this.school = schoolName;
@@ -51,6 +52,16 @@ public class User implements Serializable {
      */
     public boolean validatePassword(@NonNull String password){
         return this.password.validatePassword(password);
+    }
+
+    /**
+     * Tests whether the provided school matches the user's school.
+     *
+     * @param school the school to validate against the user's school.
+     * @return true if the passwords match, false otherwise.
+     */
+    public boolean validateSchool(@NonNull String school){
+        return this.school.equalsIgnoreCase(school);
     }
 
     /**
@@ -155,7 +166,7 @@ public class User implements Serializable {
         final User user = new User();
 
         user.username = (String)map.get("username");
-        user.password = AuthKey.fromMap((Map<String, Object>) map.get("password"));
+        user.password = AuthKey.fromMap((Map<String, Object>) Objects.requireNonNull(map.get("password")));
         user.school = (String)map.get("school");
         user.userReviews = (Map<Course, Review>)map.get("user_reviews");
 

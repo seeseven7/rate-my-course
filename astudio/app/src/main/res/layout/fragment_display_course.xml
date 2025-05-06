@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="view.DisplayCourse">
+    tools:context="controller.view.DisplayCourseFragment">
 
     <!-- TODO: Update blank fragment layout -->
 
@@ -94,7 +94,11 @@
                     android:layout_width="432dp"
                     android:layout_height="468dp"
                     app:layout_constraintBottom_toTopOf="@id/createReviewButton"
-                    app:layout_constraintTop_toBottomOf="@id/avgScore" />
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/avgScore"
+                    app:layout_constraintVertical_bias="0.49" />
 
                 <Button
                     android:id="@+id/createReviewButton"
