@@ -15,6 +15,11 @@
           <theme>@style/Theme.Ratemycourse</theme>
         </config>
       </layout>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/fragment_auth.xml">
+        <config>
+          <theme>@style/Theme.Ratemycourse</theme>
+        </config>
+      </layout>
       <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/fragment_display_course.xml">
         <config>
           <theme>@style/Theme.Ratemycourse</theme>
@@ -58,6 +63,9 @@
   <component name="ChangeListManager">
     <list default="true" id="422e8dba-7fad-4978-8f75-06c055506af3" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/controller/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/controller/Controller.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/AuthKey.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/AuthKey.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,7 +75,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[DeviceId(pluginId=LocalEmulator, isTemplate=false, identifier=path=/Users/frankieballa/.android/avd/Medium_Phone.avd)]" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[DeviceId(pluginId=LocalEmulator, isTemplate=false, identifier=path=/usr/local/android/avd/Medium_Phone_3.avd)]" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
       <ProjectState />
@@ -86,10 +94,10 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Interface" />
         <option value="valueResourceFile" />
         <option value="layoutResourceFile" />
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
@@ -110,7 +118,7 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
-    &quot;Android App.app.executor&quot;: &quot;Run&quot;,
+    &quot;Android App.app.executor&quot;: &quot;Debug&quot;,
     &quot;Android Instrumented Tests.DisplayCourseFragmentTest.executor&quot;: &quot;Run&quot;,
     &quot;Android Instrumented Tests.DisplaySearchFragmentTest.executor&quot;: &quot;Run&quot;,
     &quot;Android Instrumented Tests.ViewUserProfileFragmentTest.executor&quot;: &quot;Run&quot;,
@@ -127,7 +135,7 @@
     &quot;com.google.services.firebase.aqiPopupShown&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/therman/Desktop/CMPU203/nextgen-pos/NextGenPosAndroid&quot;
+    &quot;last_opened_file_path&quot;: &quot;/home/therman/Desktop/CMPU203/team-2j/astudio&quot;
   }
 }</component>
   <component name="RunManager" selected="Android App.app">
@@ -496,17 +504,69 @@
     </task>
     <servers />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/controller/Controller.java</url>
+          <line>457</line>
+          <option name="timeStamp" value="10" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java</url>
+          <line>74</line>
+          <option name="timeStamp" value="11" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java</url>
+          <line>77</line>
+          <option name="timeStamp" value="13" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/User.java</url>
+          <line>89</line>
+          <option name="timeStamp" value="14" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/User.java</url>
+          <line>135</line>
+          <option name="timeStamp" value="15" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/User.java</url>
+          <line>175</line>
+          <option name="timeStamp" value="17" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/User.java</url>
+          <line>158</line>
+          <option name="timeStamp" value="18" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
       <map>
         <entry key="edu.vassar.cmpu203.rate_my_course">
           <value>
-            <CheckInfo lastCheckTimestamp="1746378222876" />
+            <CheckInfo lastCheckTimestamp="1746472645152" />
           </value>
         </entry>
         <entry key="edu.vassar.cmpu203.rate_my_course.test">
           <value>
-            <CheckInfo lastCheckTimestamp="1746378222876" />
+            <CheckInfo lastCheckTimestamp="1746472645152" />
           </value>
         </entry>
       </map>

@@ -87,7 +87,7 @@ public class User implements Serializable {
      *
      * @return
      */
-    public String getPassword(){ return this.password.toString();}
+    public String getPassword(){ return this.password.getPassword();}
 
     /**
      * Updates the password of user
@@ -97,7 +97,7 @@ public class User implements Serializable {
      */
     public String setPassword(String newPassword) {
         this.password = new AuthKey(newPassword);
-        return password.toString();
+        return password.getPassword();
     }
 
     /**
@@ -118,6 +118,13 @@ public class User implements Serializable {
         return school;
     }
 
+    /**
+     * Retrieves school for user
+     *
+     * @return
+     */
+    public Map<Course, Review> getUserReviews(){ return this.userReviews;}
+
 
     /**
      * Generates a formatted string representation of the user
@@ -126,7 +133,7 @@ public class User implements Serializable {
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("Username: ").append(username).append("\n");
-        sb.append("Password: ").append(password.toString()).append("\n");
+        sb.append("Password: ").append(password.getPassword()).append("\n");
         sb.append("School ").append(school).append("\n");
         if (!userReviews.isEmpty()) {
             sb.append("\n--- User Made Reviews ---\n");
