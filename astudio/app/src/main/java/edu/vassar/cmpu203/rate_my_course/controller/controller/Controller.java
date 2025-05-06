@@ -17,6 +17,10 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.SetOptions;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -24,6 +28,8 @@ import java.util.Map;
 
 import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
+import edu.vassar.cmpu203.rate_my_course.controller.model.CourseLoader;
+import edu.vassar.cmpu203.rate_my_course.controller.model.CourseParser;
 import edu.vassar.cmpu203.rate_my_course.controller.model.CourseRegister;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.controller.model.User;
@@ -61,6 +67,15 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+//        // load courses from file
+//        String rawData = CourseLoader.loadFromAssets(this);
+//        List<Course> parsedCourses = CourseParser.parse(rawData);
+//
+//        // add to course register
+//        for (Course course : parsedCourses) {
+//            courses.addCourse(course.getKey(), course);
+//        }
+
         this.mainUI = new MainUI(this);
 
         DisplaySearchFragment fragment = new DisplaySearchFragment();
@@ -96,6 +111,21 @@ public class Controller extends AppCompatActivity implements DisplaySearchUI.Lis
                 });
 
     }
+
+    //
+//    private String loadCourseData() {
+//        StringBuilder sb = new StringBuilder();
+//        try (InputStream is = getAssets().open("courses.txt");
+//             BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
+//            String line;
+//            while ((line = br.readLine()) != null) {
+//                sb.append(line).append("\n");
+//            }
+//        } catch (IOException e) {
+//            Log.e("Controller", "Error loading course data", e);
+//        }
+//        return sb.toString();
+//    }
 
     public Controller() {
 
