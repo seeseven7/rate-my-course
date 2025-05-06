@@ -51,7 +51,7 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     private PersistenceFacade persistenceFacade; // data persistence delegate
     private FirebaseFirestore db = FirebaseFirestore.getInstance();
     private String userID;
-    private User curUser = new User(); // keeps track of who the currently logged-on user is
+    private User currUser = new User(); // keeps track of who the currently logged-on user is
 
     User user1 = new User("Teacher'sPet", "alpaca", "Vassar");
     User user2 = new User("SleepySloth", "wonder!", "Vassar");
@@ -152,10 +152,10 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     @Override
     public void onAddReview(String header, int score, String message, List<String> tags, AddReviewUI ui) {
         if (currCourse != null) {
-            String author = defaultUser.getUsername();
+            String author = currUser.getUsername();
 
             Review review = currCourse.addReview(author, header, score, message, tags);
-            defaultUser.addUserReview(currCourse, review);
+            currUser.addUserReview(currCourse, review);
 
             Map<String, Object> newReview = new HashMap<>();
             newReview.put("Course", currCourse.getKey());
@@ -268,7 +268,7 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
             public void onDataReceived(String docID, @NonNull User user) { // user exists
                 userID = docID;
                 if (user.validatePassword(password) && user.validateSchool(school)){ // is the password correct?
-                    Controller.this.curUser = user;
+                    Controller.this.currUser = user;
                     Controller.this.onReturn();
                 } else ui.onInvalidCredentials(); // incorrect password
             }
@@ -407,7 +407,9 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         ViewUserProfileFragment userfrag = new ViewUserProfileFragment();
 
         Bundle args = new Bundle();
-        args.putString("username", defaultUser.getUsername());
+        args.putString("username", currUser.getUsername());
+        args.putString("password", currUser.getPassword());
+        args.putString("school", currUser.getSchool());
         userfrag.setArguments(args);
 
         userfrag.setListener(this);
@@ -429,7 +431,7 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     }
 
     /**
-     * Fins the review in the course and updates it
+     * Finds the review in the course and updates it
      * @param course the course being entered
      * @param review the updated review
      */
@@ -453,6 +455,7 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     @Override
     public Map<Course, Review> onGetUserReviews(String username) {
         return courses.getUserReviews(username);
+//        return currUser.getUserReviews();
     }
     public void onChangeUsername(String username, ViewUserProfileUI ui){
 

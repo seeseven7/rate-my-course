@@ -73,7 +73,26 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
 
         if (username != null && listener != null) {
             this.user_reviews = listener.onGetUserReviews(username);
+
+            // Set hint for usernameText field
+            ViewUserProfileFragment.this.binding.usernameText.setHint("Current: " + username);
         }
+
+        String password = getArguments() != null ?
+                getArguments().getString("password") : null;
+        if (password != null && listener != null) {
+            // Set hint for passwordText field
+            ViewUserProfileFragment.this.binding.passwordText.setHint("Current: " + password);
+        }
+
+        String school = getArguments() != null ?
+                getArguments().getString("school") : null;
+        if (school != null && listener != null) {
+            // Set hint for schoolText field
+            ViewUserProfileFragment.this.binding.schoolText.setHint("Current: " + school);
+        }
+
+
 
         // initialize RecyclerView once
         binding.userReviewsRecView.setLayoutManager(new LinearLayoutManager(getContext()));
