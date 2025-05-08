@@ -14,10 +14,10 @@ public class Course implements Serializable {
     public String department;
     public String courseCode;
     public String title;
-    String days;
-    String time;
+    public String days;
+    public String time;
     public String instructor;
-    List<Review> reviews;
+    public List<Review> reviews;
     float avgScore;
 
     /**

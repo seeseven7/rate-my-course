@@ -88,6 +88,8 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
                 listener.onUserProfileClicked();
             }
         });
+
+        binding.courseCodeSearch.setHint("e.g. CMPU, CMPU-240-51, or Rui Meireles");
     }
 
     /**
@@ -106,7 +108,8 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
      */
     private void performSmartSearch() {
         // sanitizes input; no more case sensitive issues and such
-        String query = binding.courseCodeSearch.getText().toString().trim().toUpperCase();
+        String query = binding.courseCodeSearch.getText().toString().trim();
+        String queryUpper = query.toUpperCase();
 
         // validates input
         if (query.isEmpty()) {
@@ -118,17 +121,18 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
         binding.searchResultsRecyclerView.setVisibility(View.VISIBLE);
 
         // overly-complicated implementation
-        if (query.matches("[A-Z]+-\\d+-\\d+")) { // full course code
-            listener.onSearchByCourseCode(query);
+        if (queryUpper.matches("[A-Z]+-\\d+-\\d+")) { // full course code
+            listener.onSearchByCourseCode(queryUpper);
         }
-        else if (query.matches("[A-Z]+-\\d+")) { // department + number
-            listener.onSearchByDepartmentAndNumber(query);
+        else if (queryUpper.matches("[A-Z]+-\\d+")) { // department + number
+            listener.onSearchByDepartmentAndNumber(queryUpper);
         }
-        else if (query.matches("[A-Z]+")) { // department only
-            listener.onSearchByDepartment(query);
+        else if (queryUpper.matches("[A-Z]+")) { // department only
+            listener.onSearchByDepartment(queryUpper);
         }
         else {
-            displayError("Use format: DEPT (ART), DEPT-NUM (ART-106), or DEPT-NUM-SEC (ART-106-51)");
+            // assume instructor search if not matching above patterns
+            listener.onSearchByInstructor(query);
         }
     }
 
@@ -244,7 +248,8 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
     @Override
     public void displaySearchResults(List<Course> results) {
         if (results.isEmpty()) {
-            displayError("No courses found");
+            // TEMP COMMENT OUT
+            // displayError("No courses found");
         } else {
             SearchResultsAdapter adapter = new SearchResultsAdapter(results, course -> {
                 if (listener != null) {

@@ -9,28 +9,17 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
-import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.SetOptions;
-import com.google.firebase.firestore.Source;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
-import edu.vassar.cmpu203.rate_my_course.controller.model.CourseLoader;
-import edu.vassar.cmpu203.rate_my_course.controller.model.CourseParser;
 import edu.vassar.cmpu203.rate_my_course.controller.model.CourseRegister;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.controller.model.User;
@@ -73,14 +62,14 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         this.getSupportFragmentManager().setFragmentFactory(new NgpFragFactory(this));
         super.onCreate(savedInstanceState);
 
-        // load courses from file
-        String rawData = CourseLoader.loadFromAssets(this);
-        List<Course> parsedCourses = CourseParser.parse(rawData);
-
-        // add to course register
-        for (Course course : parsedCourses) {
-            courses.addCourse(course.getKey(), course);
-        }
+//        // load courses from file
+//        String rawData = CourseLoader.loadFromAssets(this);
+//        List<Course> parsedCourses = CourseParser.parse(rawData);
+//
+//        // add to course register
+//        for (Course course : parsedCourses) {
+//            courses.addCourse(course.getKey(), course);
+//        }
 
         this.mainUI = new MainUI(this);
 
@@ -120,24 +109,22 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
 //                    }
 //                });
 
-
-
     }
 
 
-    private String loadCourseData() {
-        StringBuilder sb = new StringBuilder();
-        try (InputStream is = getAssets().open("courses.txt");
-             BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                sb.append(line).append("\n");
-            }
-        } catch (IOException e) {
-            Log.e("Controller", "Error loading course data", e);
-        }
-        return sb.toString();
-    }
+//    private String loadCourseData() {
+//        StringBuilder sb = new StringBuilder();
+//        try (InputStream is = getAssets().open("courses.txt");
+//             BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
+//            String line;
+//            while ((line = br.readLine()) != null) {
+//                sb.append(line).append("\n");
+//            }
+//        } catch (IOException e) {
+//            Log.e("Controller", "Error loading course data", e);
+//        }
+//        return sb.toString();
+//    }
 
     public Controller() {
 
@@ -154,6 +141,9 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         cmpu20351.addReview("Teacher'sPet","A lot of work but transformational", 9, "Learned so much about Java development you have no idea", List.of("hands-on", "awesomesauce"));
         cmpu20351.addReview("Optimist69","Great professor", 8, "Prof. Meireles makes complex topics approachable.", List.of("engaging", "clear-lectures"));
 
+        Course cmpu20352 = new Course("CMPU", "203-52", "Software Design", "MWF", "10:30-11:45", "Rui Meireles");
+        cmpu20352.addReview("Evil One","Ye", 9, "Awesomesauce", List.of("hands-on"));
+
         Course cmpu24151 = new Course("CMPU", "241-51", "Analysis of Algorithms", "MWF", "9:00-10:15", "Someone Else");
         cmpu24151.addReview("SleepySloth","He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
         cmpu24151.addReview("Wildcard","Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
@@ -169,6 +159,7 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         this.courses.addCourse(cmpu240.getKey(), cmpu240);
         this.courses.addCourse(cmpu24052.getKey(), cmpu24052);
         this.courses.addCourse(cmpu20351.getKey(), cmpu20351);
+        this.courses.addCourse(cmpu20352.getKey(), cmpu20352);
         this.courses.addCourse(cmpu24151.getKey(), cmpu24151);
         this.courses.addCourse(art106.getKey(), art106);
         this.courses.addCourse(cmpu10151.getKey(), cmpu10151);
@@ -412,7 +403,6 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         }
     }
 
-
     /**
      * Recieves a course selection from search results and creates DisplayCourseFragment and populates course page information
      * @param course
@@ -446,14 +436,38 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     }
 
     /**
+     * Handles instructor searches, taking in the instructor name and helping to populate display with their courses
+     */
+    @Override
+    public void onSearchByInstructor(String instructorQuery) {
+        List<Course> results = courses.getCoursesByInstructor(instructorQuery);
+        runOnUiThread(() -> {
+            Fragment current = this.mainUI.getCurrentFragment();
+            if (current instanceof DisplaySearchUI) {
+                ((DisplaySearchUI) current).displaySearchResults(results);
+            }
+        });
+    }
+
+    /**
      * Helper method for transitioning to the course Page, acting as handles navigation
      * @param course contains the course information for the display
      */
     private void navigateToCourseDetails(Course course) {
         this.currCourse = course;
+        // aggregate reviews from all courses with the same instructor
+        List<Course> sameInstructorCourses = courses.getCoursesByInstructor(course.getInstructor());
+        List<Review> allReviews = new ArrayList<>();
+        for (Course c : sameInstructorCourses) {
+            allReviews.addAll(c.getReviews());
+        }
+        // create a copy of the course to display, but with all reviews
+        Course displayCourse = new Course(course.department, course.courseCode, course.title, course.days, course.time, course.instructor);
+        displayCourse.reviews = allReviews;
+        displayCourse.setAvgScore();
         DisplayCourseFragment fragment = new DisplayCourseFragment();
         Bundle args = new Bundle();
-        args.putSerializable("course", course);
+        args.putSerializable("course", displayCourse);
         fragment.setArguments(args);
         fragment.setListener(this);
         mainUI.displayFragment(fragment);

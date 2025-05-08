@@ -78,6 +78,20 @@ public class CourseRegister implements Serializable {
     }
 
     /**
+     * Returns a list of courses taught by an instructor whose name matches the query (case-insensitive, partial match)
+     */
+    public List<Course> getCoursesByInstructor(String instructorQuery) {
+        List<Course> results = new ArrayList<>();
+        String queryLower = instructorQuery.toLowerCase();
+        for (Course course : courses.values()) {
+            if (course.instructor != null && course.instructor.toLowerCase().contains(queryLower)) {
+                results.add(course);
+            }
+        }
+        return results;
+    }
+
+    /**
      * Creates and returns a textual representation of the ledger.
      *
      * @return a textual representation of the ledger
