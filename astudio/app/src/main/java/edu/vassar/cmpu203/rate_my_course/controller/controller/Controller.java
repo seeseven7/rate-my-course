@@ -19,19 +19,12 @@ import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.SetOptions;
 import com.google.firebase.firestore.Source;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import edu.vassar.cmpu203.rate_my_course.R;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
-import edu.vassar.cmpu203.rate_my_course.controller.model.CourseLoader;
-import edu.vassar.cmpu203.rate_my_course.controller.model.CourseParser;
 import edu.vassar.cmpu203.rate_my_course.controller.model.CourseRegister;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.controller.model.User;
@@ -115,7 +108,6 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
 
     }
 
-    //
 //    private String loadCourseData() {
 //        StringBuilder sb = new StringBuilder();
 //        try (InputStream is = getAssets().open("courses.txt");
@@ -207,7 +199,6 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     /**
      * Adds a new review to the current course and delegates review creation to addReview
      */
-
     @Override
     public void onAddReview(String header, int score, String message, List<String> tags, AddReviewUI ui) {
         if (currCourse != null) {
@@ -385,7 +376,6 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         }
     }
 
-
     /**
      * Recieves a course selection from search results and creates DisplayCourseFragment and populates course page information
      * @param course
@@ -416,12 +406,39 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     }
 
     /**
+     * Handles instructor searches, taking in the instructor name and helping to populate display with their courses
+     */
+    @Override
+    public void onSearchByInstructor(String instructorQuery) {
+        List<Course> results = courses.getCoursesByInstructor(instructorQuery);
+        runOnUiThread(() -> {
+            Fragment current = this.mainUI.getCurrentFragment();
+            if (current instanceof DisplaySearchUI) {
+                ((DisplaySearchUI) current).displaySearchResults(results);
+            }
+        });
+    }
+
+    /**
      * Helper method for transitioning to the course Page, acting as handles navigation
      * @param course contains the course information for the display
      */
     private void navigateToCourseDetails(Course course) {
         this.currCourse = course;
+        // aggregate reviews from all courses with the same instructor
+        List<Course> sameInstructorCourses = courses.getCoursesByInstructor(course.getInstructor());
+        List<Review> allReviews = new ArrayList<>();
+        for (Course c : sameInstructorCourses) {
+            allReviews.addAll(c.getReviews());
+        }
+        // create a copy of the course to display, but with all reviews
+        Course displayCourse = new Course(course.department, course.courseCode, course.title, course.days, course.time, course.instructor);
+        displayCourse.reviews = allReviews;
+        displayCourse.setAvgScore();
         DisplayCourseFragment fragment = new DisplayCourseFragment(this.currCourse);
+        Bundle args = new Bundle();
+        args.putSerializable("course", displayCourse);
+        fragment.setArguments(args);
         fragment.setListener(this);
         mainUI.displayFragment(fragment);
     }

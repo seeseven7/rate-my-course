@@ -37,6 +37,13 @@ public interface DisplaySearchUI extends UI{
          * Called when clicking on the UserProfile button, allowing for transition to the ViewUserProfileFragment
          */
         void onUserProfileClicked();
+
+        /**
+         * Called when searching for courses by instructor name, passing on a string to the controller
+         *
+         * @param instructorQuery
+         */
+        void onSearchByInstructor(String instructorQuery);
     }
 
     /**
