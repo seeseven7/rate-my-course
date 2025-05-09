@@ -141,8 +141,11 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         cmpu20351.addReview("Teacher'sPet","A lot of work but transformational", 9, "Learned so much about Java development you have no idea", List.of("hands-on", "awesomesauce"));
         cmpu20351.addReview("Optimist69","Great professor", 8, "Prof. Meireles makes complex topics approachable.", List.of("engaging", "clear-lectures"));
 
-        Course cmpu20352 = new Course("CMPU", "203-52", "Software Design", "MWF", "10:30-11:45", "Rui Meireles");
+        Course cmpu20352 = new Course("CMPU", "203-52", "Software Design", "MWF", "12:00-13:15", "Rui Meireles");
         cmpu20352.addReview("Evil One","Ye", 9, "Awesomesauce", List.of("hands-on"));
+
+        // empty course page to test out having no reviews
+        Course cmpu20353 = new Course("CMPU", "203-53", "Software Design", "MWF", "19:00-20:15", "Rui Meireles");
 
         Course cmpu24151 = new Course("CMPU", "241-51", "Analysis of Algorithms", "MWF", "9:00-10:15", "Someone Else");
         cmpu24151.addReview("SleepySloth","He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
@@ -156,13 +159,14 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         art106.addReview("SleepySloth","Fantastic overview", 10, "Loved the Rococo art deep dive!", List.of("visual-learning", "historical"));
         art106.addReview("Frankenstein","Too much reading", 5, "Interesting content but workload was heavy.", List.of("reading-intensive", "time-consuming"));
 
-        this.courses.addCourse(cmpu240.getKey(), cmpu240);
-        this.courses.addCourse(cmpu24052.getKey(), cmpu24052);
+        this.courses.addCourse(cmpu10151.getKey(), cmpu10151);
         this.courses.addCourse(cmpu20351.getKey(), cmpu20351);
         this.courses.addCourse(cmpu20352.getKey(), cmpu20352);
+        this.courses.addCourse(cmpu20353.getKey(), cmpu20353);
+        this.courses.addCourse(cmpu240.getKey(), cmpu240);
+        this.courses.addCourse(cmpu24052.getKey(), cmpu24052);
         this.courses.addCourse(cmpu24151.getKey(), cmpu24151);
         this.courses.addCourse(art106.getKey(), art106);
-        this.courses.addCourse(cmpu10151.getKey(), cmpu10151);
     }
 
 
@@ -455,11 +459,17 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
      */
     private void navigateToCourseDetails(Course course) {
         this.currCourse = course;
-        // aggregate reviews from all courses with the same instructor
-        List<Course> sameInstructorCourses = courses.getCoursesByInstructor(course.getInstructor());
+        // extract department and course number (ignore section)
+        String department = course.department;
+        String courseNumber = course.courseCode.split("-")[0];
+        String instructor = course.getInstructor();
+        // aggregate reviews from all courses with same department, course number, and instructor
+        // WIP; not working for some reason
         List<Review> allReviews = new ArrayList<>();
-        for (Course c : sameInstructorCourses) {
-            allReviews.addAll(c.getReviews());
+        for (Course c : courses.getCoursesByInstructor(instructor)) {
+            if (c.department.equals(department) && c.courseCode.startsWith(courseNumber + "-")) {
+                allReviews.addAll(c.getReviews());
+            }
         }
         // create a copy of the course to display, but with all reviews
         Course displayCourse = new Course(course.department, course.courseCode, course.title, course.days, course.time, course.instructor);

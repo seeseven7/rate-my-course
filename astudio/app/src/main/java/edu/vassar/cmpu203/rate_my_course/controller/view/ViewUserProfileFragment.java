@@ -68,6 +68,19 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // back functionality should work fine now
+        requireActivity().getOnBackPressedDispatcher().addCallback(
+            getViewLifecycleOwner(),
+            new androidx.activity.OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
+                    if (listener != null) {
+                        listener.onReturn();
+                    }
+                }
+            }
+        );
+
         String username = getArguments() != null ?
                 getArguments().getString("username") : null;
 

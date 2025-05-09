@@ -58,9 +58,22 @@ public class AddReviewFragment extends Fragment implements AddReviewUI{
      * @param view the layout's root view
      * @param savedInstanceState any saved state information to be restored (null if none exists).
      */
+    @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // back functionality should work fine now
+        requireActivity().getOnBackPressedDispatcher().addCallback(
+            getViewLifecycleOwner(),
+            new androidx.activity.OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
+                    if (listener != null) {
+                        listener.onGoBackFromAddReview();
+                    }
+                }
+            }
+        );
 
         this.binding.createButton.setOnClickListener(new View.OnClickListener() {
             @Override

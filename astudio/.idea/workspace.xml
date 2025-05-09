@@ -63,12 +63,13 @@
   <component name="ChangeListManager">
     <list default="true" id="422e8dba-7fad-4978-8f75-06c055506af3" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/controller/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/controller/Controller.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/Course.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/Course.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/CourseRegister.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/CourseRegister.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/DisplaySearchFragment.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/DisplaySearchFragment.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/DisplaySearchUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/DisplaySearchUI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/fragment_display_search.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/fragment_display_search.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/AddReviewFragment.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/AddReviewFragment.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/DisplayCourseFragment.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/DisplayCourseFragment.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/fragment_view_user_profile.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/fragment_view_user_profile.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -523,12 +524,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java</url>
-          <line>74</line>
-          <option name="timeStamp" value="11" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java</url>
-          <line>77</line>
+          <line>90</line>
           <option name="timeStamp" value="13" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
@@ -551,6 +547,11 @@
           <line>158</line>
           <option name="timeStamp" value="18" />
         </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java</url>
+          <line>86</line>
+          <option name="timeStamp" value="20" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
@@ -559,12 +560,12 @@
       <map>
         <entry key="edu.vassar.cmpu203.rate_my_course">
           <value>
-            <CheckInfo lastCheckTimestamp="1746472645152" />
+            <CheckInfo lastCheckTimestamp="1746733634477" />
           </value>
         </entry>
         <entry key="edu.vassar.cmpu203.rate_my_course.test">
           <value>
-            <CheckInfo lastCheckTimestamp="1746472645152" />
+            <CheckInfo lastCheckTimestamp="1746733634479" />
           </value>
         </entry>
       </map>
