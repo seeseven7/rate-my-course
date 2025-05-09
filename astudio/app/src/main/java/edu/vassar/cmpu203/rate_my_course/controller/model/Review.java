@@ -4,6 +4,7 @@ package edu.vassar.cmpu203.rate_my_course.controller.model;
 import androidx.annotation.NonNull;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -107,7 +108,7 @@ public class Review implements Serializable {
         map.put("flagged", this.flagged);
         map.put("message", this.message);
         map.put("tags", this.tags);
-        map.put("liked_by_users", this.likedByUsers);
+        map.put("liked_by_users", new ArrayList<>(this.likedByUsers));
 
         return map;
     }
@@ -127,9 +128,14 @@ public class Review implements Serializable {
         boolean flagged = (boolean) map.get("flagged");
         String message = (String) map.get("message");
         List<String> tags = (List<String>) map.get("tags");
-        Set<String> likedByUsers = (Set<String>) map.get("liked_by_users");
+        List<String> likedByUsersList = (List<String>) map.get("liked_by_users");
+        Set<String> likedByUsers = likedByUsersList != null ? new HashSet<>(likedByUsersList) : new HashSet<>();
 
-        return new Review(course, author, header, score, message,tags);
+        Review review = new Review(course, author, header, score, message, tags);
+        review.likes = likes;
+        review.flagged = flagged;
+        review.likedByUsers = likedByUsers;
+        return review;
     }
 
 }

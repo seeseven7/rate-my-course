@@ -257,7 +257,9 @@ public class DisplayCourseFragment extends Fragment implements DisplayCourseUI {
 
     // WIP, helper method to return to search display fragment; implemented in controller
     private void returnToSearch() {
-        
+        if (listener != null) {
+            listener.returnToSearch();
+        }
     }
 
     /**

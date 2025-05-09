@@ -141,58 +141,43 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
 
 //        // sample courses with reviews
 //        Course cmpu240 = new Course("CMPU", "240-51", "Theory of Computation", "MWF", "10:30-11:45", "Luke Hunsberger");
-////        cmpu240.addReview("Teacher'sPet", "Challenging but rewarding", 9, "The automata theory section was tough but eye-opening.", List.of("theoretical", "proof-heavy"));
-////        cmpu240.addReview("SleepySloth","Great professor", 8, "Dr. Hunsberger makes complex topics approachable.", List.of("engaging", "clear-lectures"));
-//        cmpu240.setAvgScore();
+//        cmpu240.addReview("Teacher'sPet", "Challenging but rewarding", 9, "The automata theory section was tough but eye-opening.", List.of("theoretical", "proof-heavy"));
+//        cmpu240.addReview("SleepySloth","Great professor", 8, "Dr. Hunsberger makes complex topics approachable.", List.of("engaging", "clear-lectures"));
 //
 //        Course cmpu24052 = new Course("CMPU", "240-52", "Theory of Computation", "MWF", "9:00-10:15", "Thomas Wood");
-////        cmpu24052.addReview("Wildcard","He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
-////        cmpu24052.addReview("SleepySloth","Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
-//        cmpu24052.setAvgScore();
+//        cmpu24052.addReview("Wildcard","He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
+//        cmpu24052.addReview("SleepySloth","Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
 //
 //        Course cmpu20351 = new Course("CMPU", "203-51", "Software Design", "MWF", "10:30-11:45", "Rui Meireles");
-////        cmpu20351.addReview("Teacher'sPet","A lot of work but transformational", 9, "Learned so much about Java development you have no idea", List.of("hands-on", "awesomesauce"));
-////        cmpu20351.addReview("Optimist69","Great professor", 8, "Prof. Meireles makes complex topics approachable.", List.of("engaging", "clear-lectures"));
-//        cmpu20351.setAvgScore();
+//        cmpu20351.addReview("Teacher'sPet","A lot of work but transformational", 9, "Learned so much about Java development you have no idea", List.of("hands-on", "awesomesauce"));
+//        cmpu20351.addReview("Optimist69","Great professor", 8, "Prof. Meireles makes complex topics approachable.", List.of("engaging", "clear-lectures"));
+//
+//        Course cmpu20352 = new Course("CMPU", "203-52", "Software Design", "MWF", "12:00-13:15", "Rui Meireles");
+//        cmpu20352.addReview("Evil One","Ye", 9, "Awesomesauce", List.of("hands-on"));
+//
+//        // empty course page to test out having no reviews
+//        Course cmpu20353 = new Course("CMPU", "203-53", "Software Design", "MWF", "19:00-20:15", "Rui Meireles");
 //
 //        Course cmpu24151 = new Course("CMPU", "241-51", "Analysis of Algorithms", "MWF", "9:00-10:15", "Someone Else");
-////        cmpu24151.addReview("SleepySloth","He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
-////        cmpu24151.addReview("Wildcard","Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
-//        cmpu24151.setAvgScore();
+//        cmpu24151.addReview("SleepySloth","He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
+//        cmpu24151.addReview("Wildcard","Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
 //
 //        Course cmpu10151 = new Course("CMPU", "101-51", "Intro to Computer Science", "MWF", "9:00-10:15", "Marc Smith");
-////        cmpu10151.addReview("PeanutButter","Changed my life", 9, "I didn't know Computer Science could be so fun!", List.of("theoretical", "proofs", "easy tests"));
-////        cmpu10151.addReview("Wildcard","Too hard", 6, "Yeah I took this for my quantitative req and I really can't get python", List.of("not-a-cs-major", "wrong-place"));
-//        cmpu10151.setAvgScore();
+//        cmpu10151.addReview("PeanutButter","Changed my life", 9, "I didn't know Computer Science could be so fun!", List.of("theoretical", "proofs", "easy tests"));
+//        cmpu10151.addReview("Wildcard","Too hard", 6, "Yeah I took this for my quantitative req and I really can't get python", List.of("not-a-cs-major", "wrong-place"));
 //
 //        Course art106 = new Course("ART", "106-51", "Introduction to Art History", "MWF", "12:00-12:50", "Brian Lukacher");
-////        art106.addReview("SleepySloth","Fantastic overview", 10, "Loved the Rococo art deep dive!", List.of("visual-learning", "historical"));
-////        art106.addReview("Frankenstein","Too much reading", 5, "Interesting content but workload was heavy.", List.of("reading-intensive", "time-consuming"));
-//        art106.setAvgScore();
+//        art106.addReview("SleepySloth","Fantastic overview", 10, "Loved the Rococo art deep dive!", List.of("visual-learning", "historical"));
+//        art106.addReview("Frankenstein","Too much reading", 5, "Interesting content but workload was heavy.", List.of("reading-intensive", "time-consuming"));
 //
+//        this.courses.addCourse(cmpu10151.getKey(), cmpu10151);
+//        this.courses.addCourse(cmpu20351.getKey(), cmpu20351);
+//        this.courses.addCourse(cmpu20352.getKey(), cmpu20352);
+//        this.courses.addCourse(cmpu20353.getKey(), cmpu20353);
 //        this.courses.addCourse(cmpu240.getKey(), cmpu240);
 //        this.courses.addCourse(cmpu24052.getKey(), cmpu24052);
-//        this.courses.addCourse(cmpu20351.getKey(), cmpu20351);
 //        this.courses.addCourse(cmpu24151.getKey(), cmpu24151);
 //        this.courses.addCourse(art106.getKey(), art106);
-//        this.courses.addCourse(cmpu10151.getKey(), cmpu10151);
-//
-//        CollectionReference coursesRef = db.collection("courses");
-//
-//        DocumentReference course1 = coursesRef.document(cmpu240.getId());
-//        DocumentReference course2 = coursesRef.document(cmpu24052.getId());
-//        DocumentReference course3 = coursesRef.document(cmpu20351.getId());
-//        DocumentReference course4 = coursesRef.document(cmpu24151.getId());
-//        DocumentReference course5 = coursesRef.document(art106.getId());
-//        DocumentReference course6 = coursesRef.document(cmpu10151.getId());
-//
-//        course1.set(cmpu240.toMap(), SetOptions.merge());
-//        course2.set(cmpu24052.toMap(), SetOptions.merge());
-//        course3.set(cmpu20351.toMap(), SetOptions.merge());
-//        course4.set(cmpu24151.toMap(), SetOptions.merge());
-//        course5.set(art106.toMap(), SetOptions.merge());
-//        course6.set(cmpu10151.toMap(), SetOptions.merge());
-
     }
 
 
@@ -425,11 +410,17 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
      */
     private void navigateToCourseDetails(Course course) {
         this.currCourse = course;
-        // aggregate reviews from all courses with the same instructor
-        List<Course> sameInstructorCourses = courses.getCoursesByInstructor(course.getInstructor());
+        // extract department and course number (ignore section)
+        String department = course.department;
+        String courseNumber = course.courseCode.split("-")[0];
+        String instructor = course.getInstructor();
+        // aggregate reviews from all courses with same department, course number, and instructor
+        // WIP; not working for some reason
         List<Review> allReviews = new ArrayList<>();
-        for (Course c : sameInstructorCourses) {
-            allReviews.addAll(c.getReviews());
+        for (Course c : courses.getCoursesByInstructor(instructor)) {
+            if (c.department.equals(department) && c.courseCode.startsWith(courseNumber + "-")) {
+                allReviews.addAll(c.getReviews());
+            }
         }
         // create a copy of the course to display, but with all reviews
         Course displayCourse = new Course(course.department, course.courseCode, course.title, course.days, course.time, course.instructor);

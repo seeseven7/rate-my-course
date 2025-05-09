@@ -16,6 +16,8 @@ import android.widget.TextView;
 
 import com.google.android.material.snackbar.Snackbar;
 
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -74,6 +76,19 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
         String authKey = user.getAuthKey();
         String school = user.getSchool();
         Map<Course, Review> userReviews = user.getUserReviews();
+
+        // back functionality should work fine now
+        requireActivity().getOnBackPressedDispatcher().addCallback(
+            getViewLifecycleOwner(),
+            new androidx.activity.OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
+                    if (listener != null) {
+                        listener.onReturn();
+                    }
+                }
+            }
+        );
 
         binding.usernameLayout.setHint("Username:   " + username);
         binding.passwordLayout.setHint("Password:   " + authKey);

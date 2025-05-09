@@ -139,6 +139,16 @@
             android:layout_margin="6dp"
             android:background="?android:attr/listDivider" />
 
+        <TextView
+            android:id="@+id/yourReviewsLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Your reviews:"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/userReviewsRecView"
             android:layout_width="match_parent"

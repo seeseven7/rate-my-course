@@ -92,6 +92,9 @@ public class Course implements Serializable {
     }
 
     public double getAvgScore() {
+        if (this.reviews == null || this.reviews.isEmpty()) {
+            return -1;
+        }
         return this.avgScore;
     }
 
