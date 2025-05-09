@@ -52,7 +52,7 @@ public class FirestoreFacade implements PersistenceFacade {
      */
     @Override
     public void saveReview(User user, Course currCourse, @NonNull final Review review){
-        DocumentReference courseRef = courses.document(currCourse.getKey());
+        DocumentReference courseRef = courses.document(currCourse.getId());
         CollectionReference arRef = courseRef.collection("reviews");
         DocumentReference docref = arRef.document();
         String docid = docref.getId();
