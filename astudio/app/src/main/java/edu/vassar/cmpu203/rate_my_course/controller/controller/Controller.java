@@ -9,10 +9,15 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.SetOptions;
+import com.google.firebase.firestore.Source;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -40,6 +45,9 @@ import edu.vassar.cmpu203.rate_my_course.controller.view.ViewUserProfileUI;
 
 public class Controller extends AppCompatActivity implements AuthUI.Listener, DisplaySearchUI.Listener, DisplayCourseUI.Listener, AddReviewUI.Listener, ViewUserProfileUI.Listener {
 
+    private static final String CUR_REVIEW  = "currReview";
+    private static final String CUR_STATE = "currState";
+    private static final String CUR_USER = "currUser";
     public MainUI mainUI;
     private CourseRegister courses = new CourseRegister();
     private Course currCourse;
@@ -81,36 +89,24 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
 
         this.persistenceFacade = new FirestoreFacade(); // init persistence facade
 
+        // load CourseRegister with deferred processing
+        this.persistenceFacade.loadCourseRegister(new PersistenceFacade.DataListener<CourseRegister>() {
+            @Override
+            public void onDataReceived(String id, @NonNull CourseRegister ledger) {
+                Log.i("rate_my_course", "CourseRegister received by controller");
+                Controller.this.courses = ledger;
+            }
+
+            @Override
+            public void onNoDataFound() {}
+        });
+
         if (savedInstanceState == null) { // indicates first activity launch
             this.onAuth();
         }
 
-//        Map<String, Object> user1Map = new HashMap<>();
-//        user1Map.put("username", "thissucks!");
-//        user1Map.put("password", "why!!!");
-//        user1Map.put("school", "Vassar");
-//
-//        CollectionReference userRef = db.collection("users");
-//        DocumentReference docref = userRef.document();
-//        String docid = docref.getId();
-//        userID = docid;
-//
-//        Log.i("rate_my_course", docid);
-//        docref.set(user1Map, SetOptions.merge()).addOnSuccessListener(new OnSuccessListener<Void>() {
-//                    @Override
-//                    public void onSuccess(@NonNull Void avoid) {
-//                        Log.d("rate_my_course", "User updated successfully");
-//                    }
-//                })
-//                .addOnFailureListener(new OnFailureListener() {
-//                    @Override
-//                    public void onFailure(@NonNull Exception e) {
-//                        Log.w("rate_my_course", "Error updating user", e);
-//                    }
-//                });
 
     }
-
 
 //    private String loadCourseData() {
 //        StringBuilder sb = new StringBuilder();
@@ -126,47 +122,62 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
 //        return sb.toString();
 //    }
 
+    /**
+     * Called before activity destruction to give it an opportunity to store state to help future
+     * reconstruction.
+     *
+     * @param
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(CUR_STATE, this.curState.name());
+        outState.putSerializable(CUR_SALE, this.curSale);
+        outState.putSerializable(CUR_USER, this.curUser);
+    }
+    */
+
     public Controller() {
 
-        // sample courses with reviews
-        Course cmpu240 = new Course("CMPU", "240-51", "Theory of Computation", "MWF", "10:30-11:45", "Luke Hunsberger");
-        cmpu240.addReview("Teacher'sPet", "Challenging but rewarding", 9, "The automata theory section was tough but eye-opening.", List.of("theoretical", "proof-heavy"));
-        cmpu240.addReview("SleepySloth","Great professor", 8, "Dr. Hunsberger makes complex topics approachable.", List.of("engaging", "clear-lectures"));
-
-        Course cmpu24052 = new Course("CMPU", "240-52", "Theory of Computation", "MWF", "9:00-10:15", "Thomas Wood");
-        cmpu24052.addReview("Wildcard","He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
-        cmpu24052.addReview("SleepySloth","Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
-
-        Course cmpu20351 = new Course("CMPU", "203-51", "Software Design", "MWF", "10:30-11:45", "Rui Meireles");
-        cmpu20351.addReview("Teacher'sPet","A lot of work but transformational", 9, "Learned so much about Java development you have no idea", List.of("hands-on", "awesomesauce"));
-        cmpu20351.addReview("Optimist69","Great professor", 8, "Prof. Meireles makes complex topics approachable.", List.of("engaging", "clear-lectures"));
-
-        Course cmpu20352 = new Course("CMPU", "203-52", "Software Design", "MWF", "12:00-13:15", "Rui Meireles");
-        cmpu20352.addReview("Evil One","Ye", 9, "Awesomesauce", List.of("hands-on"));
-
-        // empty course page to test out having no reviews
-        Course cmpu20353 = new Course("CMPU", "203-53", "Software Design", "MWF", "19:00-20:15", "Rui Meireles");
-
-        Course cmpu24151 = new Course("CMPU", "241-51", "Analysis of Algorithms", "MWF", "9:00-10:15", "Someone Else");
-        cmpu24151.addReview("SleepySloth","He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
-        cmpu24151.addReview("Wildcard","Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
-
-        Course cmpu10151 = new Course("CMPU", "101-51", "Intro to Computer Science", "MWF", "9:00-10:15", "Marc Smith");
-        cmpu10151.addReview("PeanutButter","Changed my life", 9, "I didn't know Computer Science could be so fun!", List.of("theoretical", "proofs", "easy tests"));
-        cmpu10151.addReview("Wildcard","Too hard", 6, "Yeah I took this for my quantitative req and I really can't get python", List.of("not-a-cs-major", "wrong-place"));
-
-        Course art106 = new Course("ART", "106-51", "Introduction to Art History", "MWF", "12:00-12:50", "Brian Lukacher");
-        art106.addReview("SleepySloth","Fantastic overview", 10, "Loved the Rococo art deep dive!", List.of("visual-learning", "historical"));
-        art106.addReview("Frankenstein","Too much reading", 5, "Interesting content but workload was heavy.", List.of("reading-intensive", "time-consuming"));
-
-        this.courses.addCourse(cmpu10151.getKey(), cmpu10151);
-        this.courses.addCourse(cmpu20351.getKey(), cmpu20351);
-        this.courses.addCourse(cmpu20352.getKey(), cmpu20352);
-        this.courses.addCourse(cmpu20353.getKey(), cmpu20353);
-        this.courses.addCourse(cmpu240.getKey(), cmpu240);
-        this.courses.addCourse(cmpu24052.getKey(), cmpu24052);
-        this.courses.addCourse(cmpu24151.getKey(), cmpu24151);
-        this.courses.addCourse(art106.getKey(), art106);
+//        // sample courses with reviews
+//        Course cmpu240 = new Course("CMPU", "240-51", "Theory of Computation", "MWF", "10:30-11:45", "Luke Hunsberger");
+//        cmpu240.addReview("Teacher'sPet", "Challenging but rewarding", 9, "The automata theory section was tough but eye-opening.", List.of("theoretical", "proof-heavy"));
+//        cmpu240.addReview("SleepySloth","Great professor", 8, "Dr. Hunsberger makes complex topics approachable.", List.of("engaging", "clear-lectures"));
+//
+//        Course cmpu24052 = new Course("CMPU", "240-52", "Theory of Computation", "MWF", "9:00-10:15", "Thomas Wood");
+//        cmpu24052.addReview("Wildcard","He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
+//        cmpu24052.addReview("SleepySloth","Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
+//
+//        Course cmpu20351 = new Course("CMPU", "203-51", "Software Design", "MWF", "10:30-11:45", "Rui Meireles");
+//        cmpu20351.addReview("Teacher'sPet","A lot of work but transformational", 9, "Learned so much about Java development you have no idea", List.of("hands-on", "awesomesauce"));
+//        cmpu20351.addReview("Optimist69","Great professor", 8, "Prof. Meireles makes complex topics approachable.", List.of("engaging", "clear-lectures"));
+//
+//        Course cmpu20352 = new Course("CMPU", "203-52", "Software Design", "MWF", "12:00-13:15", "Rui Meireles");
+//        cmpu20352.addReview("Evil One","Ye", 9, "Awesomesauce", List.of("hands-on"));
+//
+//        // empty course page to test out having no reviews
+//        Course cmpu20353 = new Course("CMPU", "203-53", "Software Design", "MWF", "19:00-20:15", "Rui Meireles");
+//
+//        Course cmpu24151 = new Course("CMPU", "241-51", "Analysis of Algorithms", "MWF", "9:00-10:15", "Someone Else");
+//        cmpu24151.addReview("SleepySloth","He does not know how to teach!", 3, "The tests were very convoluted and the lectures were incredibly confusing. I learned more from the textbook then I did from the class.", List.of("theoretical", "proof-heavy", "textbook", "bad tests"));
+//        cmpu24151.addReview("Wildcard","Nice Professor", 6, "The teacher is very nice and is always willing to help students in office hours. He clearly has a passion for the subject, but the lectures are a bit boring.", List.of("office hours necessary", "disconnected lectures"));
+//
+//        Course cmpu10151 = new Course("CMPU", "101-51", "Intro to Computer Science", "MWF", "9:00-10:15", "Marc Smith");
+//        cmpu10151.addReview("PeanutButter","Changed my life", 9, "I didn't know Computer Science could be so fun!", List.of("theoretical", "proofs", "easy tests"));
+//        cmpu10151.addReview("Wildcard","Too hard", 6, "Yeah I took this for my quantitative req and I really can't get python", List.of("not-a-cs-major", "wrong-place"));
+//
+//        Course art106 = new Course("ART", "106-51", "Introduction to Art History", "MWF", "12:00-12:50", "Brian Lukacher");
+//        art106.addReview("SleepySloth","Fantastic overview", 10, "Loved the Rococo art deep dive!", List.of("visual-learning", "historical"));
+//        art106.addReview("Frankenstein","Too much reading", 5, "Interesting content but workload was heavy.", List.of("reading-intensive", "time-consuming"));
+//
+//        this.courses.addCourse(cmpu10151.getKey(), cmpu10151);
+//        this.courses.addCourse(cmpu20351.getKey(), cmpu20351);
+//        this.courses.addCourse(cmpu20352.getKey(), cmpu20352);
+//        this.courses.addCourse(cmpu20353.getKey(), cmpu20353);
+//        this.courses.addCourse(cmpu240.getKey(), cmpu240);
+//        this.courses.addCourse(cmpu24052.getKey(), cmpu24052);
+//        this.courses.addCourse(cmpu24151.getKey(), cmpu24151);
+//        this.courses.addCourse(art106.getKey(), art106);
     }
 
 
@@ -180,67 +191,11 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
 
             Review review = currCourse.addReview(author, header, score, message, tags);
             currUser.addUserReview(currCourse, review);
-
-            Map<String, Object> newReview = new HashMap<>();
-            newReview.put("Course", currCourse.getKey());
-            newReview.put("Author", author);
-            newReview.put("Header", header);
-            newReview.put("Score", score);
-            newReview.put("Message", message);
-            newReview.put("Tags", tags);
-
-            CollectionReference arRef = db.collection("reviews");
-            DocumentReference courseRef = db.collection("courses").document(currCourse.getKey());
-            DocumentReference urRef = db.collection("users").document(userID);
-
-
-            DocumentReference docref = arRef.document();
-            String docid = docref.getId();
-            Log.i("rate_my_course", docid);
-            docref.set(newReview, SetOptions.merge()).addOnSuccessListener(new OnSuccessListener<Void>() {
-                        @Override
-                        public void onSuccess(@NonNull Void avoid) {
-                            Log.d("rate_my_course", "User updated successfully");
-                            onGoBackFromAddReview();
-                        }
-                    })
-                    .addOnFailureListener(new OnFailureListener() {
-                        @Override
-                        public void onFailure(@NonNull Exception e) {
-                            Log.w("rate_my_course", "Error updating user", e);
-                        }
-                    });
-
-            courseRef
-                    .update("reviews", newReview)
-                    .addOnSuccessListener(new OnSuccessListener<Void>() {
-                        @Override
-                        public void onSuccess(Void aVoid) {
-                            Log.d("rate_my_course", "Course reviews successfully updated!");
-                        }
-                    })
-                    .addOnFailureListener(new OnFailureListener() {
-                        @Override
-                        public void onFailure(@NonNull Exception e) {
-                            Log.w("rate_my_course", "Error updating document", e);
-                        }
-                    });
-            urRef
-                    .update("user_reviews", newReview)
-                    .addOnSuccessListener(new OnSuccessListener<Void>() {
-                        @Override
-                        public void onSuccess(Void aVoid) {
-                            Log.d("rate_my_course", "User reviews successfully updated!");
-                        }
-                    })
-                    .addOnFailureListener(new OnFailureListener() {
-                        @Override
-                        public void onFailure(@NonNull Exception e) {
-                            Log.w("rate_my_course", "Error updating document", e);
-                        }
-                    });
+            this.persistenceFacade.saveReview(currUser, currCourse, review);
+            onGoBackFromAddReview();
         }
     }
+
 
     /**
      * Helper method that displays the auth fragment.
@@ -292,6 +247,8 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
             public void onDataReceived(String docID, @NonNull User user) { // user exists
                 userID = docID;
                 if (user.validatePassword(password) && user.validateSchool(school)){ // is the password correct?
+                    Map<Course, Review> userReviews = courses.convertToUserReviews(user.getStringUserReviews());
+                    user.setUserReviews(userReviews);
                     Controller.this.currUser = user;
                     Controller.this.onReturn();
                 } else ui.onInvalidCredentials(); // incorrect password
@@ -320,10 +277,7 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
      */
     @Override
     public void onGoBackFromAddReview() {
-        DisplayCourseFragment drfrag = new DisplayCourseFragment();
-        Bundle args = new Bundle();
-        args.putSerializable("course", this.currCourse);
-        drfrag.setArguments(args);
+        DisplayCourseFragment drfrag = new DisplayCourseFragment(this.currCourse);
         drfrag.setListener(this);
         this.mainUI.displayFragment(drfrag);
     }
@@ -414,10 +368,7 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     @Override
     public void onCourseClickedExample(Course course) {
         this.currCourse = course;
-        DisplayCourseFragment fragment = new DisplayCourseFragment();
-        Bundle args = new Bundle();
-        args.putSerializable("course", course);
-        fragment.setArguments(args);
+        DisplayCourseFragment fragment = new DisplayCourseFragment(this.currCourse);
         fragment.setListener(this);
         mainUI.displayFragment(fragment);
     }
@@ -427,11 +378,11 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
      */
     @Override
     public void onUserProfileClicked(){
-        ViewUserProfileFragment userfrag = new ViewUserProfileFragment();
+        ViewUserProfileFragment userfrag = new ViewUserProfileFragment(currUser);
 
         Bundle args = new Bundle();
         args.putString("username", currUser.getUsername());
-        args.putString("password", currUser.getPassword());
+        args.putString("password", currUser.getAuthKey());
         args.putString("school", currUser.getSchool());
         userfrag.setArguments(args);
 
@@ -475,7 +426,7 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         Course displayCourse = new Course(course.department, course.courseCode, course.title, course.days, course.time, course.instructor);
         displayCourse.reviews = allReviews;
         displayCourse.setAvgScore();
-        DisplayCourseFragment fragment = new DisplayCourseFragment();
+        DisplayCourseFragment fragment = new DisplayCourseFragment(this.currCourse);
         Bundle args = new Bundle();
         args.putSerializable("course", displayCourse);
         fragment.setArguments(args);
@@ -483,35 +434,37 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         mainUI.displayFragment(fragment);
     }
 
-    /**
-     * Finds the review in the course and updates it
-     * @param course the course being entered
-     * @param review the updated review
-     */
-    public void updateReview(Course course, Review review) {
-        // find and update the review in the course
-        for (Review r : course.getReviews()) {
-            if (r.equals(review)) {
-                r.likes = review.likes;
-                r.flagged = review.flagged;
-                r.likedByUsers = review.likedByUsers;
-                break;
-            }
-        }
-    }
+//    /**
+//     * Finds the review in the course and updates it
+//     * @param course the course being entered
+//     * @param review the updated review
+//     */
+//    public void updateReview(Course course, Review review) {
+//        // find and update the review in the course
+//        for (Review r : course.getReviews()) {
+//            if (r.equals(review)) {
+//                r.likes = review.likes;
+//                r.flagged = review.flagged;
+//                r.likedByUsers = review.likedByUsers;Map<Course, Review> onGetUserReviews(String username);
+//                break;
+//            }
+//        }
+//    }
 
-    /**
-     * Retrieves the UserReviews for the designated user with the username
-     * @param username of the user
-     * @return the UserReviews
-     */
-    @Override
-    public Map<Course, Review> onGetUserReviews(String username) {
-        return courses.getUserReviews(username);
-//        return currUser.getUserReviews();
-    }
+
     public void onChangeUsername(String username, ViewUserProfileUI ui){
+        currUser.setUsername(username);
+        this.persistenceFacade.onUpdateUser(userID, currUser);
+    }
 
+    public void onChangePassword(String password, ViewUserProfileUI ui){
+        currUser.setAuthKey(password);
+        this.persistenceFacade.onUpdateUser(userID, currUser);
+    }
+
+    public void onChangeSchool(String school, ViewUserProfileUI ui){
+        currUser.setSchool(school);
+        this.persistenceFacade.onUpdateUser(userID, currUser);
     }
 
 }

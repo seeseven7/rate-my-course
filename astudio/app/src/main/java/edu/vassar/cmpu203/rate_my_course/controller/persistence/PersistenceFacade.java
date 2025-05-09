@@ -4,6 +4,7 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
+import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.model.CourseRegister;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.controller.model.User;
@@ -51,7 +52,7 @@ public interface PersistenceFacade {
      *
      * @param review the sale object to be saved.
      */
-    void saveReview(@NonNull final Review review);
+    void saveReview(User user, Course currCourse, @NonNull final Review review);
 
     /**
      * Issues a ledger retrieval operation.
@@ -79,4 +80,11 @@ public interface PersistenceFacade {
      *                 called.
      */
     void retrieveUser(@NonNull String username, @NonNull DataListener<User> listener);
+
+    /**
+     * Updates user information in underlying persistence subsystem.
+     *
+     * @param user the user being saved to firebase
+     */
+    void onUpdateUser(String userId, @NonNull final User user);
 }

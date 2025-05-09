@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class Course implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -17,8 +18,8 @@ public class Course implements Serializable {
     public String days;
     public String time;
     public String instructor;
-    public List<Review> reviews;
-    float avgScore;
+    public List<Review> reviews = new ArrayList<>();
+    double avgScore;
 
     /**
      * Empty Constructor
@@ -42,7 +43,7 @@ public class Course implements Serializable {
         this.days = days;
         this.time = time;
         this.instructor = instructor;
-        this.reviews = new ArrayList<>();
+        this.avgScore = 0;
     }
 
     /**
@@ -51,6 +52,13 @@ public class Course implements Serializable {
      * @return
      */
     public String getKey (){ return department + "-" + courseCode; }
+
+    /**
+     * Gets course key and the instructor
+     *
+     * @return
+     */
+    public String getId (){ return getKey() + ", " + instructor; }
 
     /**
      * Creates a Review object from the provided header, message, and tags
@@ -83,7 +91,7 @@ public class Course implements Serializable {
         return this.instructor;
     }
 
-    public float getAvgScore() {
+    public double getAvgScore() {
         if (this.reviews == null || this.reviews.isEmpty()) {
             return -1;
         }
@@ -100,7 +108,22 @@ public class Course implements Serializable {
             total += review.score;
             numberReviews ++;
         }
-        this.avgScore = (float) (total / numberReviews);
+        this.avgScore = (double) (total / numberReviews);
+    }
+
+    /**
+     * A helper function intended to find a review based on its id
+     *
+     * @param reviewid the string reviewid used to find the course
+     */
+    public Review getCourseFromID (String reviewid){
+        Review review1 = new Review();
+        for (Review review : reviews) {
+            if (review.getReviewId().equals(reviewid)) {
+                review1 = review;
+            }
+        }
+        return review1;
     }
 
     /**
@@ -163,7 +186,7 @@ public class Course implements Serializable {
         course.days = (String)map.get("days");
         course.time = (String)map.get("time");
         course.instructor = (String)map.get("instructor");
-        course.avgScore = (float)map.get("average_score");
+        course.avgScore = ((Number) Objects.requireNonNull(map.get("average_score"))).doubleValue();
         final List<Map<String,Object>> courseReviews = (List<Map<String,Object>>)map.get("reviews");
 
         for (Map<String,Object> r : courseReviews)

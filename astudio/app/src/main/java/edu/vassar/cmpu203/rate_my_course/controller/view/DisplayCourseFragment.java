@@ -31,6 +31,10 @@ public class DisplayCourseFragment extends Fragment implements DisplayCourseUI {
     private DisplayCourseUI.Listener listener;
     private Course course;
 
+    public DisplayCourseFragment(@NonNull Course course) {
+        this.course = course;
+    }
+
     /**
      * The Adapter class for the Recycler View in the DisplaySearchFragment
      */
@@ -172,14 +176,6 @@ public class DisplayCourseFragment extends Fragment implements DisplayCourseUI {
         }
     }
 
-    public static DisplayCourseFragment newInstance(Course course) {
-        DisplayCourseFragment fragment = new DisplayCourseFragment();
-        Bundle args = new Bundle();
-        args.putSerializable("course", (Serializable) course);
-        fragment.setArguments(args);
-        return fragment;
-    }
-
     /**
      * Called when time to create the view
      *
@@ -211,8 +207,6 @@ public class DisplayCourseFragment extends Fragment implements DisplayCourseUI {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-        Course course = (Course) getArguments().getSerializable("course");
 
         // set course info
         binding.courseName.setText(course.getTitle());
@@ -246,7 +240,7 @@ public class DisplayCourseFragment extends Fragment implements DisplayCourseUI {
         });
 
         // update average score display
-        float avgScore = course.getAvgScore();
+        double avgScore = course.getAvgScore();
         String avgText;
 
         if (avgScore > 0) {

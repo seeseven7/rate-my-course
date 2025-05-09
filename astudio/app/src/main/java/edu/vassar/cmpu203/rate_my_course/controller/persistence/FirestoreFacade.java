@@ -4,14 +4,26 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
+import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.firestore.SetOptions;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.model.CourseRegister;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
 import edu.vassar.cmpu203.rate_my_course.controller.model.User;
@@ -22,8 +34,16 @@ import edu.vassar.cmpu203.rate_my_course.controller.model.User;
  */
 public class FirestoreFacade implements PersistenceFacade {
 
-    private static final String User_COLLECTION = "users";
-    private final CollectionReference usersCref = FirebaseFirestore.getInstance().collection(User_COLLECTION);
+    private static final String USER_COLLECTION = "users";
+    private final CollectionReference usersCref = FirebaseFirestore.getInstance().collection(USER_COLLECTION);
+    private static final String COURSE_REGISTER_COLLECTION = "course-register";
+    private final CollectionReference courseRegisterCref = FirebaseFirestore.getInstance().collection(COURSE_REGISTER_COLLECTION);
+    private final CollectionReference coursesColl = courseRegisterCref.document("vassar-register").collection("courses");
+    private static final String COURSES_COLLECTION = "courses";
+    private final CollectionReference courses = FirebaseFirestore.getInstance().collection(COURSES_COLLECTION);
+
+    private String userID = "";
+
 
     /**
      * Saves new sale to underlying persistence subsystem.
@@ -31,18 +51,125 @@ public class FirestoreFacade implements PersistenceFacade {
      * @param review the sale object to be saved.
      */
     @Override
-    public void saveReview(@NonNull final Review review){
+    public void saveReview(User user, Course currCourse, @NonNull final Review review){
+        DocumentReference courseRef = courses.document(currCourse.getKey());
+        CollectionReference arRef = courseRef.collection("reviews");
+        DocumentReference docref = arRef.document();
+        String docid = docref.getId();
+        Log.i("rate_my_course", docid);
+        docref.set(review.toMap(), SetOptions.merge()).addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(@NonNull Void avoid) {
+                        Log.d("rate_my_course", "Reviews updated successfully");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.w("rate_my_course", "Error updating reviews", e);
+                    }
+                });
 
+        DocumentReference urRef = usersCref.document(userID);
+        urRef
+                .set(user.toMap(), SetOptions.merge())
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        Log.d("rate_my_course", "User successfully updated!");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.w("rate_my_course", "Error updating user information", e);
+                    }
+                });
+
+
+//        Map<String, Object> newReview = new HashMap<>();
+//        newReview.put("Course", currCourse.getId());
+//        newReview.put("Author", author);
+//        newReview.put("Header", header);
+//        newReview.put("Score", score);
+//        newReview.put("Message", message);
+//        newReview.put("Tags", tags);
+//
+//        CollectionReference arRef = db.collection("reviews");
+//        DocumentReference courseRef = db.collection("courses").document(currCourse.getKey());
+//        DocumentReference urRef = db.collection("users").document(userID);
+//
+//
+//        DocumentReference docref = arRef.document();
+//        String docid = docref.getId();
+//        Log.i("rate_my_course", docid);
+//        docref.set(newReview, SetOptions.merge()).addOnSuccessListener(new OnSuccessListener<Void>() {
+//                    @Override
+//                    public void onSuccess(@NonNull Void avoid) {
+//                        Log.d("rate_my_course", "Reviews updated successfully");
+//                        onGoBackFromAddReview();
+//                    }
+//                })
+//                .addOnFailureListener(new OnFailureListener() {
+//                    @Override
+//                    public void onFailure(@NonNull Exception e) {
+//                        Log.w("rate_my_course", "Error updating reviews", e);
+//                    }
+//                });
+//
+//        courseRef
+//                .update("reviews", FieldValue.arrayUnion(docref))
+//                .addOnSuccessListener(new OnSuccessListener<Void>() {
+//                    @Override
+//                    public void onSuccess(Void aVoid) {
+//                        Log.d("rate_my_course", "Course reviews successfully updated!");
+//                    }
+//                })
+//                .addOnFailureListener(new OnFailureListener() {
+//                    @Override
+//                    public void onFailure(@NonNull Exception e) {
+//                        Log.w("rate_my_course", "Error updating document", e);
+//                    }
+//                });
+//        urRef
+//                .update("user_reviews", )
+//                .addOnSuccessListener(new OnSuccessListener<Void>() {
+//                    @Override
+//                    public void onSuccess(Void aVoid) {
+//                        Log.d("rate_my_course", "User reviews successfully updated!");
+//                    }
+//                })
+//                .addOnFailureListener(new OnFailureListener() {
+//                    @Override
+//                    public void onFailure(@NonNull Exception e) {
+//                        Log.w("rate_my_course", "Error updating document", e);
+//                    }
+//                });
     }
 
     /**
-     * Issues a ledger retrieval operation.
+     * Issues a course register retrieval operation.
      *
      * @param listener the observer to be notified of query result.
      */
     @Override
     public void loadCourseRegister(@NonNull final DataListener<CourseRegister> listener){
+        courses
+                .get()
+                .addOnSuccessListener(qsnap -> {
+                    final CourseRegister ledger = new CourseRegister();
 
+                    for (DocumentSnapshot courseDoc : qsnap) {
+                        final Course course = Course.fromMap(Objects.requireNonNull(courseDoc.getData()));
+
+                        ledger.addCourse(course.getId(), course);
+                    }
+
+                    Log.i("rate_my_course", "course register data read successfully");
+                    String collId = courseRegisterCref.getId();
+                    listener.onDataReceived(collId, ledger);
+
+                });
     }
 
     /**
@@ -65,6 +192,7 @@ public class FirestoreFacade implements PersistenceFacade {
                     @Override
                     public void onNoDataFound() { // username doesn't yet exist, so create new user
                         DocumentReference userRef = usersCref.document();
+                        userID = userRef.getId();
                         userRef.set(user.toMap())
                                 .addOnSuccessListener(unused -> listener.onYesResult(userRef.getId()));
                     }
@@ -90,10 +218,16 @@ public class FirestoreFacade implements PersistenceFacade {
                         if (!qsnap.isEmpty()) {
                             DocumentSnapshot dsnap = qsnap.getDocuments().get(0);
                             User user = User.fromMap(dsnap.getData());
+                            userID = dsnap.getId();
                             listener.onDataReceived(dsnap.getId(), user);
                         }
                         else listener.onNoDataFound();
                     }
                 });
+    }
+
+    public void onUpdateUser(String userId, @NonNull User user){
+        this.usersCref.document(userId)
+                .set(user.toMap(), SetOptions.merge());
     }
 }

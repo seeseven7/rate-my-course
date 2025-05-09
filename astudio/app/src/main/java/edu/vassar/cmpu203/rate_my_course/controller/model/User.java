@@ -12,7 +12,8 @@ public class User implements Serializable {
     public String username;
     public AuthKey password; // the authentication key associated with the user
     private String school;
-    Map<Course, Review> userReviews;
+    private Map<Course, Review> userReviews;
+    public Map<String, String> stringUserReviews;
 
     /**
      * Empty Constructor
@@ -31,6 +32,7 @@ public class User implements Serializable {
         this.password = new AuthKey(word);
         this.school = schoolName;
         this.userReviews = new HashMap<>();
+        this.stringUserReviews = new HashMap<>();
     }
 
     /**
@@ -83,21 +85,22 @@ public class User implements Serializable {
     }
 
     /**
-     * Retrieves the password for the user
+     * Retrieves username of user
      *
-     * @return
+     * @return string representing username of user
      */
-    public String getPassword(){ return this.password.getPassword();}
+    public String getAuthKey(){ return this.password.toString();}
 
     /**
-     * Updates the password of user
+     * Sets Auth Key for user
      *
-     * @param newPassword new password
-     * @return returns new password
+     * @param password pass in new password and updates user auth key
+     * @return returns the new auth key
      */
-    public String setPassword(String newPassword) {
-        this.password = new AuthKey(newPassword);
-        return password.getPassword();
+    public String setAuthKey(String password) {
+        AuthKey authKey = new AuthKey(password);
+        this.password = authKey;
+        return password;
     }
 
     /**
@@ -119,21 +122,51 @@ public class User implements Serializable {
     }
 
     /**
-     * Retrieves school for user
+     * Retrieves user reviews for user
      *
      * @return
      */
     public Map<Course, Review> getUserReviews(){ return this.userReviews;}
 
+    /**
+     * Updates userReviews information
+     *
+     * @param newUserReviews updates user review information
+     */
+    public void setUserReviews(Map<Course, Review> newUserReviews){
+        this.userReviews = newUserReviews;
+    }
 
     /**
-     * Generates a formatted string representation of the user
+     * Transform user reviews into a map of CourseIds, ReviewIds
+     *
+     * @return a map of the course, review map, converted to string values
+     */
+    private Map<String, String> convertToStringReviews () {
+        for (Map.Entry<Course, Review> entry : userReviews.entrySet()) {
+            Course key = entry.getKey();
+            Review review = entry.getValue();
+
+            stringUserReviews.put(key.getId(), review.getReviewId());
+        }
+        return stringUserReviews;
+    }
+
+    /**
+     * Retrieves stringUserReviews
+     */
+    public Map<String, String> getStringUserReviews() { return this.stringUserReviews;}
+
+
+    /**
+     * Generates a formatted string rep
+//        return currUser.getUserRevresentation of the user
      */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("Username: ").append(username).append("\n");
-        sb.append("Password: ").append(password.getPassword()).append("\n");
+        sb.append("Authentication Key: ").append(password.toString()).append("\n");
         sb.append("School ").append(school).append("\n");
         if (!userReviews.isEmpty()) {
             sb.append("\n--- User Made Reviews ---\n");
@@ -145,6 +178,12 @@ public class User implements Serializable {
         }
         return sb.toString();
     }
+
+    // Have course refernce like original. Then when saving to firebase transform them
+    // into ids for course and ids for review. So would be Map<String, String>.
+    // Then with courseRegister, have get method that takes in an id and returns a course
+    // So transformation to ids then back into actual references.
+
 
     /**
      * Converts user into key-value map with string keys.
@@ -158,7 +197,7 @@ public class User implements Serializable {
         map.put("username", this.username);
         map.put("password", this.password.toMap());
         map.put("school", this.school);
-        map.put("user_reviews", this.userReviews);
+        map.put("user_reviews", convertToStringReviews());
 
         return map;
     }
@@ -175,7 +214,7 @@ public class User implements Serializable {
         user.username = (String)map.get("username");
         user.password = AuthKey.fromMap((Map<String, Object>) Objects.requireNonNull(map.get("password")));
         user.school = (String)map.get("school");
-        user.userReviews = (Map<Course, Review>)map.get("user_reviews");
+        user.stringUserReviews = (Map<String, String>)map.get("user_reviews");
 
         return user;
     }

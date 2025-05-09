@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * Will translate the information recieved from CourseLoader into course information that the app can understand
+ */
 public class CourseParser {
     private static final Pattern COURSE_LINE_PATTERN = Pattern.compile(
             "^([A-Z]+-\\d+-\\d+)\\s{2,}(.+?)\\s{2,}\\d\\.\\d.*?" +
