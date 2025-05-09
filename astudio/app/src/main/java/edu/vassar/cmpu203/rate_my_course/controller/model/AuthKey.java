@@ -18,7 +18,6 @@ import javax.crypto.spec.PBEKeySpec;
  * Taken from Lecture 25 Code. Class used to create an authentication key for passwords
  */
 public class AuthKey {
-    public String password;
     private static final String SALT = "salt";
     private static final String KEY = "key";
     private String salt; // the random salt added to the password
@@ -36,7 +35,7 @@ public class AuthKey {
      */
     public AuthKey(@NonNull String password) {
         this(AuthKey.generateSalt(), password);
-        this.password = password;
+
     }
 
     /**
@@ -48,13 +47,7 @@ public class AuthKey {
     private AuthKey(@NonNull String salt, @NonNull String password){
         this.salt = salt;
         this.key = AuthKey.generateKey(salt, password);
-        this.password = password;
     }
-
-    /**
-     * Gets the actual string password represented by the salt and key
-     */
-    public String getPassword(){ return this.password;}
 
     /**
      * Tests whether the provided password matches the password used to generate the key

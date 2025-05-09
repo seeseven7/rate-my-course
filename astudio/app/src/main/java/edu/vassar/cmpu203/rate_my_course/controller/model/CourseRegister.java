@@ -61,6 +61,42 @@ public class CourseRegister implements Serializable {
     }
 
     /**
+     * A helper function intended to find a course based on its id
+     *
+     * @param courseid the string courseId used to find the course
+     */
+    public Course getCourseFromID (String courseid){
+        Course course1 = new Course();
+        for (Course course : courses.values()) {
+            if (course.getId().equals(courseid)) {
+                course1 = course;
+            }
+        }
+        return course1;
+    }
+
+
+    /**
+     * Converts Map<courseId, reviewId> into a Map<Course, Review> for the user class
+     *
+     * @param stringUserReviews is a map of string, string representing courseids and reviewids respectively
+     */
+    public Map<Course, Review> convertToUserReviews (Map<String, String> stringUserReviews) {
+        Map<Course, Review> userReviews = new HashMap<>();
+        for (Map.Entry<String, String> entry : stringUserReviews.entrySet()) {
+            String key = entry.getKey();
+            String reviewid = entry.getValue();
+
+            Course course = getCourseFromID(key);
+            Review review = course.getCourseFromID(reviewid);
+
+
+            userReviews.put(course, review);
+        }
+        return userReviews;
+    }
+
+    /**
      * Retrieves reviews for course and puts them into map if made by a certain user
      * @param username designation for the user whose reviews are being searched for
      * @return a map of the UserReviews

@@ -65,8 +65,19 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/controller/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/controller/Controller.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/AuthKey.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/AuthKey.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/Course.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/Course.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/CourseLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/CourseLoader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/CourseParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/CourseParser.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/CourseRegister.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/CourseRegister.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/Review.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/Review.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/persistence/FirestoreFacade.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/persistence/FirestoreFacade.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/persistence/PersistenceFacade.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/persistence/PersistenceFacade.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/DisplayCourseFragment.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/DisplayCourseFragment.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileUI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/fragment_auth.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/fragment_auth.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/fragment_view_user_profile.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/fragment_view_user_profile.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -76,7 +87,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[DeviceId(pluginId=LocalEmulator, isTemplate=false, identifier=path=/usr/local/android/avd/Medium_Phone_3.avd)]" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[DeviceId(pluginId=LocalEmulator, isTemplate=false, identifier=path=/usr/local/android/avd/Pixel_5_2.avd)]" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
       <ProjectState />
@@ -119,7 +130,7 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
-    &quot;Android App.app.executor&quot;: &quot;Debug&quot;,
+    &quot;Android App.app.executor&quot;: &quot;Run&quot;,
     &quot;Android Instrumented Tests.DisplayCourseFragmentTest.executor&quot;: &quot;Run&quot;,
     &quot;Android Instrumented Tests.DisplaySearchFragmentTest.executor&quot;: &quot;Run&quot;,
     &quot;Android Instrumented Tests.ViewUserProfileFragmentTest.executor&quot;: &quot;Run&quot;,
@@ -520,39 +531,9 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/controller/Controller.java</url>
-          <line>457</line>
-          <option name="timeStamp" value="10" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java</url>
-          <line>74</line>
-          <option name="timeStamp" value="11" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java</url>
-          <line>77</line>
-          <option name="timeStamp" value="13" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/User.java</url>
-          <line>89</line>
-          <option name="timeStamp" value="14" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/User.java</url>
-          <line>135</line>
-          <option name="timeStamp" value="15" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/User.java</url>
-          <line>175</line>
-          <option name="timeStamp" value="17" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/User.java</url>
-          <line>158</line>
-          <option name="timeStamp" value="18" />
+          <line>166</line>
+          <option name="timeStamp" value="19" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
@@ -562,12 +543,12 @@
       <map>
         <entry key="edu.vassar.cmpu203.rate_my_course">
           <value>
-            <CheckInfo lastCheckTimestamp="1746472645152" />
+            <CheckInfo lastCheckTimestamp="1746809486217" />
           </value>
         </entry>
         <entry key="edu.vassar.cmpu203.rate_my_course.test">
           <value>
-            <CheckInfo lastCheckTimestamp="1746472645152" />
+            <CheckInfo lastCheckTimestamp="1746809486208" />
           </value>
         </entry>
       </map>

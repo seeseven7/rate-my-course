@@ -10,10 +10,12 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 public class Review implements Serializable {
     private static final long serialVersionUID = 1L;
     public String author;
+    private UUID reviewId;
     public String header;
     public String course;
     public int score;
@@ -23,7 +25,20 @@ public class Review implements Serializable {
     public List<String> tags;
     public Set<String> likedByUsers;
 
+    /**
+     * Empty Constructor
+     */
+    public Review() {}
 
+    /**
+     * Initialize a new review object
+     * @param courseid string id for course
+     * @param author is the author of the post
+     * @param header is the headline for post
+     * @param score is the rating for the course and professor combination
+     * @param message is the body of the post
+     * @param tags is a list of strings representing tags
+     */
     public Review(String courseid, String author, String header, int score, String message, List<String> tags) {
         this.author = author;
         this.likes = 0;
@@ -34,6 +49,14 @@ public class Review implements Serializable {
         this.message = message;
         this.tags = tags;
         this.course = courseid;
+        this.reviewId = UUID.randomUUID();
+    }
+
+    /**
+     * Returns the reviewId combined with the courseID
+     */
+    public String getReviewId () {
+        return this.course + ", " + this.reviewId;
     }
 
     /**

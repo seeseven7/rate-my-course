@@ -7,6 +7,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
+/**
+ * This will access the assets folder containg txt files with ask banner information
+ */
 public class CourseLoader {
     public static String loadFromAssets(Context context) {
         StringBuilder content = new StringBuilder();

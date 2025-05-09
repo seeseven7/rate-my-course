@@ -18,9 +18,28 @@ public interface ViewUserProfileUI extends UI {
          * Used when clicking on return button to return to search fragment
          */
         void onReturn();
-        void onChangeUsername(String username, ViewUserProfileUI ui);
 
-        Map<Course, Review> onGetUserReviews(String username);
+        /**
+         * Used when updating the values in the user class
+         *
+         * @param username
+         * @param ui
+         */
+        void onChangeUsername(String username, ViewUserProfileUI ui);
+        /**
+         * Used when updating the password in the user class
+         *
+         * @param password
+         * @param ui
+         */
+        void onChangePassword(String password, ViewUserProfileUI ui);
+        /**
+         * Used when updating the school in the user class
+         *
+         * @param school
+         * @param ui
+         */
+        void onChangeSchool(String school, ViewUserProfileUI ui);
 
     }
 

@@ -16,23 +16,25 @@ import android.widget.TextView;
 
 import com.google.android.material.snackbar.Snackbar;
 
-import java.util.Arrays;
-import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
 import edu.vassar.cmpu203.rate_my_course.R;
-import edu.vassar.cmpu203.rate_my_course.controller.controller.Controller;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
+import edu.vassar.cmpu203.rate_my_course.controller.model.User;
 import edu.vassar.cmpu203.rate_my_course.databinding.FragmentViewUserProfileBinding;
 
 public class ViewUserProfileFragment extends Fragment implements ViewUserProfileUI {
 
     private FragmentViewUserProfileBinding binding;
     private Listener listener;
-    private Map<Course, Review> user_reviews = new HashMap<>();
+    private User user;
+
+    public ViewUserProfileFragment(User user) {
+        this.user = user;
+    }
 
 
     /**
@@ -49,7 +51,7 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
      * @return
      */
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         binding = FragmentViewUserProfileBinding.inflate(inflater, container, false);
@@ -68,36 +70,24 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        String username = getArguments() != null ?
-                getArguments().getString("username") : null;
+        String username = user.getUsername();
+        String authKey = user.getAuthKey();
+        String school = user.getSchool();
+        Map<Course, Review> userReviews = user.getUserReviews();
 
-        if (username != null && listener != null) {
-            this.user_reviews = listener.onGetUserReviews(username);
-
-            // Set hint for usernameText field
-            ViewUserProfileFragment.this.binding.usernameText.setHint("Current: " + username);
-        }
-
-        String password = getArguments() != null ?
-                getArguments().getString("password") : null;
-        if (password != null && listener != null) {
-            // Set hint for passwordText field
-            ViewUserProfileFragment.this.binding.passwordText.setHint("Current: " + password);
-        }
-
-        String school = getArguments() != null ?
-                getArguments().getString("school") : null;
-        if (school != null && listener != null) {
-            // Set hint for schoolText field
-            ViewUserProfileFragment.this.binding.schoolText.setHint("Current: " + school);
-        }
+        binding.usernameLayout.setHint("Username:   " + username);
+        binding.passwordLayout.setHint("Password:   " + authKey);
+        binding.schoolLayout.setHint("School Name:  " + school);
+//        binding.usernameText.setText(username);
+//        binding.passwordText.setText("Current: " + authKey);
+//        binding.schoolText.setText(school);
 
 
 
         // initialize RecyclerView once
         binding.userReviewsRecView.setLayoutManager(new LinearLayoutManager(getContext()));
         binding.userReviewsRecView.setHasFixedSize(true);
-        binding.userReviewsRecView.setAdapter(new UserReviewsAdapter(user_reviews));
+        binding.userReviewsRecView.setAdapter(new UserReviewsAdapter(userReviews));
 
         this.binding.returnImage.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -237,7 +227,7 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
              * @param review the review to bind the view holder to
              */
             public void bind(Course course, Review review) {
-                courseKey.setText(course.getKey());
+                courseKey.setText(course.getId());
                 reviewHeader.setText(review.header);
                 reviewScore.setText("Score: " + review.score + "/10");
                 reviewBody.setText(review.message);
