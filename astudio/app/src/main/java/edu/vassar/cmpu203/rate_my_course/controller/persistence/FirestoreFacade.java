@@ -41,6 +41,8 @@ public class FirestoreFacade implements PersistenceFacade {
     private final CollectionReference coursesColl = courseRegisterCref.document("vassar-register").collection("courses");
     private static final String COURSES_COLLECTION = "courses";
     private final CollectionReference courses = FirebaseFirestore.getInstance().collection(COURSES_COLLECTION);
+    private static final String REVIEWS_COLLECTION = "reviews";
+    private final CollectionReference reviews = FirebaseFirestore.getInstance().collection(REVIEWS_COLLECTION);
 
     private String userID = "";
 
@@ -52,9 +54,7 @@ public class FirestoreFacade implements PersistenceFacade {
      */
     @Override
     public void saveReview(User user, Course currCourse, @NonNull final Review review){
-        DocumentReference courseRef = courses.document(currCourse.getKey());
-        CollectionReference arRef = courseRef.collection("reviews");
-        DocumentReference docref = arRef.document();
+        DocumentReference docref = reviews.document();
         String docid = docref.getId();
         Log.i("rate_my_course", docid);
         docref.set(review.toMap(), SetOptions.merge()).addOnSuccessListener(new OnSuccessListener<Void>() {
@@ -67,6 +67,22 @@ public class FirestoreFacade implements PersistenceFacade {
                     @Override
                     public void onFailure(@NonNull Exception e) {
                         Log.w("rate_my_course", "Error updating reviews", e);
+                    }
+                });
+
+        DocumentReference courseRef = courses.document(currCourse.getId());
+        courseRef
+                .set(currCourse.toMap(), SetOptions.merge())
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        Log.d("rate_my_course", "Course successfully updated!");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.w("rate_my_course", "Error updating course information", e);
                     }
                 });
 
