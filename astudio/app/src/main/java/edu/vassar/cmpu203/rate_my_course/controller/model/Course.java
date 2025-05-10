@@ -187,11 +187,17 @@ public class Course implements Serializable {
         course.time = (String)map.get("time");
         course.instructor = (String)map.get("instructor");
         course.avgScore = ((Number) Objects.requireNonNull(map.get("average_score"))).doubleValue();
-        final List<Map<String,Object>> courseReviews = (List<Map<String,Object>>)map.get("reviews");
-
-        for (Map<String,Object> r : courseReviews)
-            course.reviews.add(Review.fromMap(r));
-
+        Object reviewsObj = map.get("reviews");
+        if (reviewsObj instanceof List<?>) {
+            for (Object r : (List<?>) reviewsObj) {
+                if (r instanceof Map) {
+                    // noinspection unchecked
+                    course.reviews.add(Review.fromMap((Map<String, Object>) r));
+                } else {
+                    // could log or handle the error
+                }
+            }
+        }
         return course;
     }
 }

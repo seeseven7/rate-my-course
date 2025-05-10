@@ -63,7 +63,9 @@
   <component name="ChangeListManager">
     <list default="true" id="422e8dba-7fad-4978-8f75-06c055506af3" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/persistence/FirestoreFacade.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/persistence/FirestoreFacade.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/Course.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/Course.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/Review.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/model/Review.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,7 +75,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[DeviceId(pluginId=LocalEmulator, isTemplate=false, identifier=path=/usr/local/android/avd/Pixel_5_2.avd)]" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[DeviceId(pluginId=LocalEmulator, isTemplate=false, identifier=path=/Users/frankieballa/.android/avd/Medium_Phone.avd)]" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
       <ProjectState />
@@ -512,17 +514,6 @@
         </entry>
       </map>
     </option>
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/app/src/main/java/edu/vassar/cmpu203/rate_my_course/controller/view/ViewUserProfileFragment.java</url>
-          <line>166</line>
-          <option name="timeStamp" value="19" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
