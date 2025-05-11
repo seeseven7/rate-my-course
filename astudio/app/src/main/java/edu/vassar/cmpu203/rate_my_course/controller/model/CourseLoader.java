@@ -8,7 +8,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 
 /**
- * This will access the assets folder containg txt files with ask banner information
+ * This will access the assets folder containing txt files with ask banner information
  */
 public class CourseLoader {
     public static String loadFromAssets(Context context) {
