@@ -246,7 +246,12 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
                 reviewHeader.setText(review.header);
                 reviewScore.setText("Score: " + review.score + "/10");
                 reviewBody.setText(review.message);
-                reviewTags.setText("Tags: " + String.join(", ", review.tags));
+                // null-safe tag display
+                if (review.tags != null && !review.tags.isEmpty()) {
+                    reviewTags.setText("Tags: " + String.join(", ", review.tags));
+                } else {
+                    reviewTags.setText("Tags: None");
+                }
                 reviewLikes.setText(review.likes + " likes");
             }
         }

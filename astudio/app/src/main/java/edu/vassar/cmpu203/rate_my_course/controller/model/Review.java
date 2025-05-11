@@ -109,6 +109,7 @@ public class Review implements Serializable {
         map.put("message", this.message);
         map.put("tags", this.tags);
         map.put("liked_by_users", new ArrayList<>(this.likedByUsers));
+        map.put("reviewId", this.reviewId != null ? this.reviewId.toString() : null);
 
         return map;
     }
@@ -123,18 +124,22 @@ public class Review implements Serializable {
         String author = (String) map.get("author");
         String header = (String) map.get("header");
         String course = (String) map.get("course");
-        int score = (int) map.get("score");
-        int likes = (int) map.get("likes");
+        int score = ((Number) map.get("score")).intValue();
+        int likes = ((Number) map.get("likes")).intValue();
         boolean flagged = (boolean) map.get("flagged");
         String message = (String) map.get("message");
         List<String> tags = (List<String>) map.get("tags");
         List<String> likedByUsersList = (List<String>) map.get("liked_by_users");
         Set<String> likedByUsers = likedByUsersList != null ? new HashSet<>(likedByUsersList) : new HashSet<>();
-
+        String reviewIdStr = (String) map.get("reviewId");
         Review review = new Review(course, author, header, score, message, tags);
         review.likes = likes;
         review.flagged = flagged;
         review.likedByUsers = likedByUsers;
+        // reviewId is now stored in firestore correctly!!
+        if (reviewIdStr != null) {
+            review.reviewId = java.util.UUID.fromString(reviewIdStr);
+        }
         return review;
     }
 
