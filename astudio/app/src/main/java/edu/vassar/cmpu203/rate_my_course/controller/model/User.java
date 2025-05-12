@@ -190,10 +190,8 @@ public class User implements Serializable {
             Course key = entry.getKey();
             Review value = entry.getValue();
 
-            if (value == review){
+            if (value.equals(review)){
                 this.userReviews.remove(key, value);
-                if (userReviews == null)
-                    this.userReviews = new HashMap<>();
                 String reviewid = key.getKey() + ", " + review.getReviewId();
                 this.stringUserReviews.remove(key.getId(), reviewid);
                 return true;

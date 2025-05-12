@@ -105,7 +105,7 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
         // initialize RecyclerView once
         binding.userReviewsRecView.setLayoutManager(new LinearLayoutManager(getContext()));
         binding.userReviewsRecView.setHasFixedSize(true);
-        binding.userReviewsRecView.setAdapter(new UserReviewsAdapter(userReviews));
+        binding.userReviewsRecView.setAdapter(this.userReviewsAdapter);
 
         this.binding.returnImage.setOnClickListener(new View.OnClickListener() {
             @Override
