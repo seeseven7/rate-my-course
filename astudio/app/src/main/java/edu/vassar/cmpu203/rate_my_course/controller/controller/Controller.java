@@ -455,16 +455,38 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     public void onChangeUsername(String username, ViewUserProfileUI ui){
         currUser.setUsername(username);
         this.persistenceFacade.onUpdateUser(userID, currUser);
+        ui.updateUserDisplay(this.currUser);
     }
 
     public void onChangePassword(String password, ViewUserProfileUI ui){
         currUser.setAuthKey(password);
         this.persistenceFacade.onUpdateUser(userID, currUser);
+        ui.updateUserDisplay(this.currUser);
     }
 
     public void onChangeSchool(String school, ViewUserProfileUI ui){
         currUser.setSchool(school);
         this.persistenceFacade.onUpdateUser(userID, currUser);
+        ui.updateUserDisplay(this.currUser);
+    }
+
+    /**
+     * Called when the user wants to delete an item from the sale.
+     *
+     * @param review the position of the element to be deleted, within the sale's line items.
+     * @param ui the view that generated this notification.
+     */
+    @Override
+    public void onDeleteReview(Review review, ViewUserProfileUI ui) {
+        String courseid = this.currUser.getUserReviewId(review);
+        Course course = courses.getCourseFromID(courseid);
+        course.deleteCourseReview(review);
+
+        this.currUser.deleteUserReview(review);
+
+
+        this.persistenceFacade.deleteReview(currUser, course, review);
+        ui.updateUserDisplay(this.currUser);
     }
 
 }

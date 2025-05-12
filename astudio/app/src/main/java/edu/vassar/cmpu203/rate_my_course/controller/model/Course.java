@@ -77,6 +77,24 @@ public class Course implements Serializable {
     }
 
     /**
+     * Deletes a review from the reviews list
+     *
+     * @param review is the review to be deleted
+     * @return
+     */
+    public boolean deleteCourseReview (Review review){
+        for (Review r : reviews){
+            if (r == review) {
+                this.reviews.remove(r);
+                if (reviews == null)
+                    this.reviews = new ArrayList<>();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Returns the list of reviews for the course
      * 
      * @return
@@ -104,11 +122,17 @@ public class Course implements Serializable {
     public void setAvgScore (){
         double total = 0;
         double numberReviews = 0;
-        for (Review review : reviews){
-            total += review.score;
-            numberReviews ++;
+        if (reviews.isEmpty()){
+            this.avgScore = 0;
         }
-        this.avgScore = (double) (total / numberReviews);
+        else{
+            for (Review review : reviews){
+                total += review.score;
+                numberReviews ++;
+            }
+            this.avgScore = (double) (total / numberReviews);
+        }
+
     }
 
     /**
@@ -116,10 +140,10 @@ public class Course implements Serializable {
      *
      * @param reviewid the string reviewid used to find the course
      */
-    public Review getCourseFromID (String reviewid){
+    public Review getReviewFromID (String reviewid){
         Review review1 = new Review();
         for (Review review : reviews) {
-            if (review.getReviewId().equals(reviewid)) {
+            if (review.getCourseAndReviewId().equals(reviewid)) {
                 review1 = review;
             }
         }

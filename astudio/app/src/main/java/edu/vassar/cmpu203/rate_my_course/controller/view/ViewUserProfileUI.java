@@ -7,6 +7,7 @@ import java.util.Map;
 
 import edu.vassar.cmpu203.rate_my_course.controller.model.Course;
 import edu.vassar.cmpu203.rate_my_course.controller.model.Review;
+import edu.vassar.cmpu203.rate_my_course.controller.model.User;
 
 public interface ViewUserProfileUI extends UI {
     /**
@@ -41,6 +42,15 @@ public interface ViewUserProfileUI extends UI {
          */
         void onChangeSchool(String school, ViewUserProfileUI ui);
 
+        void onDeleteReview(Review review, ViewUserProfileUI ui);
+
     }
+
+    /**
+     * Updates display to reflect contents of the user passed as an argument.
+     *
+     * @param user the user to be displayed.
+     */
+    void updateUserDisplay(final User user);
 
 }

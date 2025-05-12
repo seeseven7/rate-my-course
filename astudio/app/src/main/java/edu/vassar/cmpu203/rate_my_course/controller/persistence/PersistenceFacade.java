@@ -55,6 +55,15 @@ public interface PersistenceFacade {
     void saveReview(User user, Course currCourse, @NonNull final Review review);
 
     /**
+     * Deletes review information from underlying persistence subsytem.
+     *
+     * @param user is the user whose review information is being updated
+     * @param currCourse is the course being updated
+     * @param review is the review being deleted
+     */
+    void deleteReview(User user, Course currCourse, @NonNull final Review review);
+
+    /**
      * Issues a ledger retrieval operation.
      *
      * @param listener the observer to be notified of query result.

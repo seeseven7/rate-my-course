@@ -88,7 +88,7 @@ public class CourseRegister implements Serializable {
             String reviewid = entry.getValue();
 
             Course course = getCourseFromID(key);
-            Review review = course.getCourseFromID(reviewid);
+            Review review = course.getReviewFromID(reviewid);
 
 
             userReviews.put(course, review);
