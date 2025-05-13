@@ -101,66 +101,75 @@ public class FirestoreFacade implements PersistenceFacade {
                         Log.w("rate_my_course", "Error updating user information", e);
                     }
                 });
+    }
 
+    /**
+     * Updates users, courses, and reviews when deleting a review
+     *
+     * @param user
+     * @param currCourse
+     * @param review
+     */
+    // Course updated. Reviews updated. However, in course the average score is not updated again, though probably won't be a problem if multiple reviews in the course.
+    // User is not updated, so still has the map in the class.
+    @Override
+    public void deleteReview(User user, Course currCourse, @NonNull final Review review){
+        reviews.whereEqualTo("reviewId", review.getReviewId())
+                .limit(1)
+                .get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+                    @Override
+                    public void onSuccess(QuerySnapshot qsnap) {
+                        if (!qsnap.isEmpty()) {
+                            DocumentSnapshot dsnap = qsnap.getDocuments().get(0);
+                            DocumentReference docref = dsnap.getReference();
 
-//        Map<String, Object> newReview = new HashMap<>();
-//        newReview.put("Course", currCourse.getId());
-//        newReview.put("Author", author);
-//        newReview.put("Header", header);
-//        newReview.put("Score", score);
-//        newReview.put("Message", message);
-//        newReview.put("Tags", tags);
-//
-//        CollectionReference arRef = db.collection("reviews");
-//        DocumentReference courseRef = db.collection("courses").document(currCourse.getKey());
-//        DocumentReference urRef = db.collection("users").document(userID);
-//
-//
-//        DocumentReference docref = arRef.document();
-//        String docid = docref.getId();
-//        Log.i("rate_my_course", docid);
-//        docref.set(newReview, SetOptions.merge()).addOnSuccessListener(new OnSuccessListener<Void>() {
-//                    @Override
-//                    public void onSuccess(@NonNull Void avoid) {
-//                        Log.d("rate_my_course", "Reviews updated successfully");
-//                        onGoBackFromAddReview();
-//                    }
-//                })
-//                .addOnFailureListener(new OnFailureListener() {
-//                    @Override
-//                    public void onFailure(@NonNull Exception e) {
-//                        Log.w("rate_my_course", "Error updating reviews", e);
-//                    }
-//                });
-//
-//        courseRef
-//                .update("reviews", FieldValue.arrayUnion(docref))
-//                .addOnSuccessListener(new OnSuccessListener<Void>() {
-//                    @Override
-//                    public void onSuccess(Void aVoid) {
-//                        Log.d("rate_my_course", "Course reviews successfully updated!");
-//                    }
-//                })
-//                .addOnFailureListener(new OnFailureListener() {
-//                    @Override
-//                    public void onFailure(@NonNull Exception e) {
-//                        Log.w("rate_my_course", "Error updating document", e);
-//                    }
-//                });
-//        urRef
-//                .update("user_reviews", )
-//                .addOnSuccessListener(new OnSuccessListener<Void>() {
-//                    @Override
-//                    public void onSuccess(Void aVoid) {
-//                        Log.d("rate_my_course", "User reviews successfully updated!");
-//                    }
-//                })
-//                .addOnFailureListener(new OnFailureListener() {
-//                    @Override
-//                    public void onFailure(@NonNull Exception e) {
-//                        Log.w("rate_my_course", "Error updating document", e);
-//                    }
-//                });
+                            docref.delete().addOnSuccessListener(new OnSuccessListener<Void>() {
+                                        @Override
+                                        public void onSuccess(@NonNull Void avoid) {
+                                            Log.d("rate_my_course", "Review deleted successfully");
+                                        }
+                                    })
+                                    .addOnFailureListener(new OnFailureListener() {
+                                        @Override
+                                        public void onFailure(@NonNull Exception e) {
+                                            Log.w("rate_my_course", "Error deleting review", e);
+                                        }
+                                    });
+                        }
+                    }
+                });
+
+        DocumentReference courseRef = courses.document(currCourse.getId());
+        courseRef
+                .set(currCourse.toMap(), SetOptions.merge())
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        Log.d("rate_my_course", "Course successfully updated!");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.w("rate_my_course", "Error updating course information", e);
+                    }
+                });
+
+        DocumentReference urRef = usersCref.document(userID);
+        urRef
+                .set(user.toMap())
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        Log.d("rate_my_course", "User successfully updated!");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.w("rate_my_course", "Error updating user information", e);
+                    }
+                });
     }
 
     /**

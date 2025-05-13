@@ -54,10 +54,24 @@ public class Review implements Serializable {
     }
 
     /**
-     * Returns the reviewId combined with the courseID
+     * Returns the reviewId
      */
     public String getReviewId () {
+        return String.valueOf(this.reviewId);
+    }
+
+    /**
+     * Returns the reviewId combined with the courseID
+     */
+    public String getCourseAndReviewId () {
         return this.course + ", " + this.reviewId;
+    }
+
+    /**
+     * Returns the reviewId combined with the courseID
+     */
+    public String getAuthor () {
+        return this.author;
     }
 
     /**

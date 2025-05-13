@@ -12,6 +12,7 @@ import android.text.Editable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import com.google.android.material.snackbar.Snackbar;
@@ -33,9 +34,11 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
     private FragmentViewUserProfileBinding binding;
     private Listener listener;
     private User user;
+    private final UserReviewsAdapter userReviewsAdapter;
 
     public ViewUserProfileFragment(User user) {
         this.user = user;
+        userReviewsAdapter = new UserReviewsAdapter(user.getUserReviews());
     }
 
 
@@ -102,7 +105,7 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
         // initialize RecyclerView once
         binding.userReviewsRecView.setLayoutManager(new LinearLayoutManager(getContext()));
         binding.userReviewsRecView.setHasFixedSize(true);
-        binding.userReviewsRecView.setAdapter(new UserReviewsAdapter(userReviews));
+        binding.userReviewsRecView.setAdapter(this.userReviewsAdapter);
 
         this.binding.returnImage.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -129,6 +132,42 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
                 }
             }
         });
+        this.binding.changePassword.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                final Editable password = ViewUserProfileFragment.this.binding.passwordText.getText();
+                final String name = password.toString();
+
+                if (name.isBlank()) {
+                    Snackbar.make(v, "There are no changes to the existing Password. Please enter the new password", Snackbar.LENGTH_SHORT).show();
+                }
+
+                if (ViewUserProfileFragment.this.listener != null) {
+                    ViewUserProfileFragment.this.listener.onChangePassword(name, ViewUserProfileFragment.this);
+
+                    password.clear();
+                }
+            }
+        });
+        this.binding.changeSchool.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                final Editable school = ViewUserProfileFragment.this.binding.schoolText.getText();
+                final String name = school.toString();
+
+                if (name.isBlank()) {
+                    Snackbar.make(v, "There are no changes to the existing School. Please enter the new school", Snackbar.LENGTH_SHORT).show();
+                }
+
+                if (ViewUserProfileFragment.this.listener != null) {
+                    ViewUserProfileFragment.this.listener.onChangeSchool(name, ViewUserProfileFragment.this);
+
+                    school.clear();
+                }
+            }
+        });
     }
 
     /**
@@ -141,7 +180,20 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
         if (listener instanceof ViewUserProfileUI.Listener) this.listener = (ViewUserProfileUI.Listener) listener;
     }
 
+    @Override
+    public void updateUserDisplay(User user) {
+        this.user = user;
+        String username = user.getUsername();
+        String authKey = user.getAuthKey();
+        String school = user.getSchool();
 
+        binding.usernameLayout.setHint("Username:   " + username);
+        binding.passwordLayout.setHint("Password:   " + authKey);
+        binding.schoolLayout.setHint("School Name:  " + school);
+        Map<Course, Review> userReviews = user.getUserReviews();
+
+        this.userReviewsAdapter.updateData(userReviews);
+    }
 
     /**
      * Provides a conversion between a list of reviews and the graphical views that
@@ -149,7 +201,7 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
      */
     private class UserReviewsAdapter extends RecyclerView.Adapter<ViewUserProfileFragment.UserReviewsAdapter.ViewHolder> {
 
-        private final Map<Course, Review> userReviews;
+        private Map<Course, Review> userReviews;
         private final List<Course> courses = new LinkedList<>();
         private final List<Review> reviews = new LinkedList<>();
 
@@ -209,6 +261,25 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
         }
 
         /**
+         * Notifies the adapter of changes in the data set to be displayed.
+         *
+         * @param userReviews the user reviews to be displayed.
+         */
+        public void updateData(@NonNull Map<Course, Review> userReviews) {
+            this.userReviews = userReviews;
+
+            courses.clear();
+            reviews.clear();
+
+            for (Map.Entry<Course, Review> entry : userReviews.entrySet()) {
+                courses.add(entry.getKey());
+                reviews.add(entry.getValue());
+            }
+
+            this.notifyDataSetChanged();
+        }
+
+        /**
          * Represents a reusable recycler view item and associated metadata.
          */
         class ViewHolder extends RecyclerView.ViewHolder {
@@ -218,6 +289,7 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
             private final TextView reviewBody;
             private final TextView reviewTags;
             private final TextView reviewLikes;
+            private final ImageButton deleteButton;
 
             /**
              * Constructor method.
@@ -232,6 +304,7 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
                 reviewBody = itemView.findViewById(R.id.reviewBody);
                 reviewTags = itemView.findViewById(R.id.reviewTags);
                 reviewLikes = itemView.findViewById(R.id.reviewLikes);
+                deleteButton = itemView.findViewById(R.id.deleteButton);
             }
 
             /**
@@ -253,6 +326,15 @@ public class ViewUserProfileFragment extends Fragment implements ViewUserProfile
                     reviewTags.setText("Tags: None");
                 }
                 reviewLikes.setText(review.likes + " likes");
+
+                deleteButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        if (listener != null) {
+                            listener.onDeleteReview(review, ViewUserProfileFragment.this);
+                        }
+                    }
+                });
             }
         }
     }

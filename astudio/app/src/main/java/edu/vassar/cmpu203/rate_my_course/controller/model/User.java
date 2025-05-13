@@ -3,6 +3,7 @@ package edu.vassar.cmpu203.rate_my_course.controller.model;
 import androidx.annotation.NonNull;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -146,8 +147,9 @@ public class User implements Serializable {
         for (Map.Entry<Course, Review> entry : userReviews.entrySet()) {
             Course key = entry.getKey();
             Review review = entry.getValue();
+            String reviewid = key.getKey() + ", " + review.getReviewId();
 
-            stringUserReviews.put(key.getId(), review.getReviewId());
+            stringUserReviews.put(key.getId(), reviewid);
         }
         return stringUserReviews;
     }
@@ -156,6 +158,48 @@ public class User implements Serializable {
      * Retrieves stringUserReviews
      */
     public Map<String, String> getStringUserReviews() { return this.stringUserReviews;}
+
+    /**
+     * Get the course Id and review id for a review in userReviews
+     *
+     * @param review the review within the userReviews being searched for.
+     * @return true if the review was removed, false if the review was invalid
+     */
+    public String getUserReviewId(Review review) {
+        String courseid = "";
+        for (Map.Entry<Course, Review> entry : userReviews.entrySet()) {
+            Course key = entry.getKey();
+            Review value = entry.getValue();
+
+            if (value == review){
+                courseid = key.getId();
+            }
+        }
+
+        return courseid;
+    }
+
+    /**
+     * Removes a review from the userReviews
+     *
+     * @param review the review within the userReviews to be deleted.
+     * @return true if the review was removed, false if the review was invalid
+     */
+    public boolean deleteUserReview(Review review) {
+        for (Map.Entry<Course, Review> entry : userReviews.entrySet()) {
+            Course key = entry.getKey();
+            Review value = entry.getValue();
+
+            if (value.equals(review)){
+                this.userReviews.remove(key, value);
+                String reviewid = key.getKey() + ", " + review.getReviewId();
+                this.stringUserReviews.remove(key.getId(), reviewid);
+                return true;
+            }
+        }
+
+        return false;
+    }
 
 
     /**
