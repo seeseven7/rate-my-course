@@ -128,6 +128,21 @@ public class CourseRegister implements Serializable {
     }
 
     /**
+     * Returns a list of courses with the same department, course number (without section), and instructor
+     */
+    public List<Course> getCoursesBySharedKey(String department, String courseNum, String instructor) {
+        List<Course> results = new ArrayList<>();
+        for (Course course : courses.values()) {
+            if (course.department.equals(department) &&
+                course.courseCode.startsWith(courseNum + "-") &&
+                course.instructor.equals(instructor)) {
+                results.add(course);
+            }
+        }
+        return results;
+    }
+
+    /**
      * Creates and returns a textual representation of the ledger.
      *
      * @return a textual representation of the ledger

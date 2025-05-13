@@ -16,6 +16,12 @@ public class CourseParser {
                     ".+?\\s{2,}([A-Za-z ,]+)\\s+\\d+$"
     );
 
+    /**
+     * Parses the input string into a list of Course objects.
+     *
+     * @param input the input string containing course information
+     * @return a list of Course objects parsed from the input
+     */
     public static List<Course> parse(String input) {
         List<Course> courses = new ArrayList<>();
         String[] lines = input.split("\\r?\\n");
@@ -59,6 +65,12 @@ public class CourseParser {
         return courses;
     }
 
+    /**
+     * Formats a name from "Last, First" to "First Last" if applicable.
+     *
+     * @param name the name string to format
+     * @return the formatted name
+     */
     private static String formatName(String name) {
         // Convert "Last, First" to "First Last"
         if (name.contains(",")) {

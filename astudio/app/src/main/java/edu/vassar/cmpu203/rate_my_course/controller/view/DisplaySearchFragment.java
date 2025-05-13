@@ -251,6 +251,31 @@ public class DisplaySearchFragment extends Fragment implements DisplaySearchUI {
             // TEMP COMMENT OUT
             // displayError("No courses found");
         } else {
+            // Sort by department, then course number, then section
+            results.sort((c1, c2) -> {
+                int deptCmp = c1.department.compareToIgnoreCase(c2.department);
+                if (deptCmp != 0) return deptCmp;
+                // courseCode is in the form number-section (e.g., 203-51)
+                String[] c1Parts = c1.courseCode.split("-");
+                String[] c2Parts = c2.courseCode.split("-");
+                try {
+                    int numCmp = Integer.compare(Integer.parseInt(c1Parts[0]), Integer.parseInt(c2Parts[0]));
+                    if (numCmp != 0) return numCmp;
+                    // Compare section if present
+                    if (c1Parts.length > 1 && c2Parts.length > 1) {
+                        return Integer.compare(Integer.parseInt(c1Parts[1]), Integer.parseInt(c2Parts[1]));
+                    } else if (c1Parts.length > 1) {
+                        return 1;
+                    } else if (c2Parts.length > 1) {
+                        return -1;
+                    } else {
+                        return 0;
+                    }
+                } catch (NumberFormatException e) {
+                    // fallback to string compare if parsing fails
+                    return c1.courseCode.compareToIgnoreCase(c2.courseCode);
+                }
+            });
             SearchResultsAdapter adapter = new SearchResultsAdapter(results, course -> {
                 if (listener != null) {
                     listener.onCourseClickedExample(course);

@@ -16,6 +16,11 @@ import edu.vassar.cmpu203.rate_my_course.controller.model.CourseParser;
 
 public class CourseUploader {
 
+    /**
+     * Loads course data from assets, parses it, and uploads each course to the Firestore database.
+     *
+     * @param context the context used to access assets
+     */
     public static void uploadCoursesFromAssets(@NonNull Context context) {
         String rawData = CourseLoader.loadFromAssets(context);
         List<Course> courses = CourseParser.parse(rawData);

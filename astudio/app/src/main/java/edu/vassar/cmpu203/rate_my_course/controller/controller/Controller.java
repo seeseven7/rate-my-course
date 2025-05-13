@@ -124,10 +124,17 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
     public void onAddReview(String header, int score, String message, List<String> tags, AddReviewUI ui) {
         if (currCourse != null) {
             String author = currUser.getUsername();
-
-            Review review = currCourse.addReview(author, header, score, message, tags);
-            currUser.addUserReview(currCourse, review);
-            this.persistenceFacade.saveReview(currUser, currCourse, review);
+            // Extract shared key components
+            String department = currCourse.department;
+            String courseNum = currCourse.courseCode.split("-")[0];
+            String instructor = currCourse.instructor;
+            // Get all sections with same instructor and course code
+            List<Course> sharedCourses = courses.getCoursesBySharedKey(department, courseNum, instructor);
+            for (Course course : sharedCourses) {
+                Review review = course.addReview(author, header, score, message, tags);
+                currUser.addUserReview(course, review);
+                this.persistenceFacade.saveReview(currUser, course, review);
+            }
             onGoBackFromAddReview();
         }
     }
@@ -351,12 +358,10 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         String courseNumber = course.courseCode.split("-")[0];
         String instructor = course.getInstructor();
         // aggregate reviews from all courses with same department, course number, and instructor
-        // WIP; not working for some reason
+        List<Course> sharedCourses = courses.getCoursesBySharedKey(department, courseNumber, instructor);
         List<Review> allReviews = new ArrayList<>();
-        for (Course c : courses.getCoursesByInstructor(instructor)) {
-            if (c.department.equals(department) && c.courseCode.startsWith(courseNumber + "-")) {
-                allReviews.addAll(c.getReviews());
-            }
+        for (Course c : sharedCourses) {
+            allReviews.addAll(c.getReviews());
         }
         // create a copy of the course to display, but with all reviews
         Course displayCourse = new Course(course.department, course.courseCode, course.title, course.days, course.time, course.instructor);

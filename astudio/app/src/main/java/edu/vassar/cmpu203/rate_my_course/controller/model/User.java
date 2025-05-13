@@ -58,10 +58,10 @@ public class User implements Serializable {
     }
 
     /**
-     * Tests whether the provided school matches the user's school.
+     * Returns true if the provided school matches the user's school (case-insensitive).
      *
-     * @param school the school to validate against the user's school.
-     * @return true if the passwords match, false otherwise.
+     * @param school the school to validate
+     * @return true if the schools match, false otherwise
      */
     public boolean validateSchool(@NonNull String school){
         return this.school.equalsIgnoreCase(school);
@@ -203,8 +203,9 @@ public class User implements Serializable {
 
 
     /**
-     * Generates a formatted string rep
-//        return currUser.getUserRevresentation of the user
+     * Returns a string representation of the user, including username, authentication key, school, and reviews.
+     *
+     * @return a formatted string representation of the user
      */
     @Override
     public String toString() {
@@ -249,7 +250,8 @@ public class User implements Serializable {
     /**
      * Builds and returns a user from a key-value map with string keys.
      *
-     * @return a user containing the same information as the map.
+     * @param map the map containing user data
+     * @return a user containing the same information as the map
      */
     @NonNull
     public static User fromMap(@NonNull Map<String,Object> map) {

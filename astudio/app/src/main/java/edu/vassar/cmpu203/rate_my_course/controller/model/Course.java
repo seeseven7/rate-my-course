@@ -225,4 +225,9 @@ public class Course implements Serializable {
         }
         return course;
     }
+
+    public String getSharedKey() {
+        String courseNum = courseCode.split("-")[0];
+        return department + "-" + courseNum + "," + instructor;
+    }
 }
