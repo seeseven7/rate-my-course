@@ -188,6 +188,7 @@ public class Course implements Serializable {
         course.instructor = (String)map.get("instructor");
         course.avgScore = ((Number) Objects.requireNonNull(map.get("average_score"))).doubleValue();
         Object reviewsObj = map.get("reviews");
+        // defensive check, ensures every item in reviews is a map
         if (reviewsObj instanceof List<?>) {
             for (Object r : (List<?>) reviewsObj) {
                 if (r instanceof Map) {
