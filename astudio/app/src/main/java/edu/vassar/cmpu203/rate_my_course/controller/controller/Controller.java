@@ -375,23 +375,6 @@ public class Controller extends AppCompatActivity implements AuthUI.Listener, Di
         mainUI.displayFragment(fragment);
     }
 
-//    /**
-//     * Finds the review in the course and updates it
-//     * @param course the course being entered
-//     * @param review the updated review
-//     */
-//    public void updateReview(Course course, Review review) {
-//        // find and update the review in the course
-//        for (Review r : course.getReviews()) {
-//            if (r.equals(review)) {
-//                r.likes = review.likes;
-//                r.flagged = review.flagged;
-//                r.likedByUsers = review.likedByUsers;Map<Course, Review> onGetUserReviews(String username);
-//                break;
-//            }
-//        }
-//    }
-
 
     public void onChangeUsername(String username, ViewUserProfileUI ui){
         currUser.setUsername(username);

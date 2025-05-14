@@ -2,39 +2,32 @@
 
 ## Android Prototype Functionality and Features Implemented
 **Integrated Course Search**
-- By course code (e.g., `CMPU-240-52`), takes you directly to course page
+- By course code (e.g., `CMPU-240-51`), takes you directly to course page
 - By department (e.g., `CMPU`), shows all available courses
+- By instructor (e.g., 'Hunsberger'), shows all courses taught by Prof. Hunsberger
 
 **Review System**
 - Write reviews with headers, messages, and tags
-- Like existing reviews
+- Like and flag existing reviews
 - View all reviews for a course
-- View all reviews written by the user in the profile
+- View and delete all reviews written by the user in the profile
 
-**Sample Data**
-- Preloaded courses in CMPU and ART departments
-- Sample reviews with realistic ratings
+Note: Creating a review when a course has different sections with
+the same instructor displays that review in both pages.
+
+**Data**
+- All courses available from Spring 2025 have been pulled from the AskBanner
+schedule of classes.
+- Sample reviews with realistic ratings in CMPU-203-51 and CMPU-240-52
+- Reviews remain and impact a course's score 
 
 ## Limitations and Assumptions
-- Instructor search is not implemented yet due to time constraints
-- Admin functions are not implemented yet due to lack of authentication
-and data persistence
-- There is no database of classes that the application
-pulls from. Thus, there are sample courses and reviews hard
-coded into the application, while every review added is stored
-in that run's memory
+- Some courses do not have instructors assigned to them because AskBanner
+often had empty slots for instructors.
+- Only Vassar courses are currently available.
 
 
 ## How to Run the Prototype
-Running: __the main function is located in
-the Controller.java class.__
+Running: build through Android Studio
 
-The Android UI makes navigation easy and intuitive. If attempting
-to scroll on a virtual machine (PC), you click and drag similar
-to a touch screen.
-
-## Sample Courses
-- CMPU-240-51, Luke Hunsberger (2 Reviews)
-- CMPU-240-52, Thomas Wood (2 Reviews)
-- Other CMPU Courses (2 reviews each)...
-- ART-106-51, Brian Lukacher (2 Reviews)
+The Android UI makes navigation easy and intuitive.
