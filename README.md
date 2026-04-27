@@ -1,6 +1,4 @@
-# CMPU-203 S25 - Team 2J
-
-## Android Prototype Functionality and Features Implemented
+# Android Prototype Functionality and Features Implemented
 **Integrated Course Search**
 - By course code (e.g., `CMPU-240-51`), takes you directly to course page
 - By department (e.g., `CMPU`), shows all available courses
